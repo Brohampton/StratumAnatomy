@@ -1,0 +1,10 @@
+Female model files in this folder (*.mesh.gz, manifest.json)
+
+Derived from the Human Reference Atlas (HRA) united female reference model v1.5,
+HuBMAP / CCF (https://humanatlas.io/), licensed CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/).
+
+Changes: pregnancy structures and schematic lymph-node interior removed; skin gently smoothed;
+eyelid openings, eyelids, eyelashes, eyebrows, lip colour and a pulled-back hairstyle added;
+overlapping liver, spleen, kidney and bladder surfaces separated; soft shadowing baked in;
+meshes simplified and compressed with meshoptimizer for web display.

@@ -1,4 +1,4 @@
-3D model files in this folder (*.bin.gz, manifest.json)
+Male model files in this folder (*.bin.gz, manifest.json)
 
 Derived from:
 - Z-Anatomy, the libre 3D atlas of anatomy (https://www.z-anatomy.com/), licensed CC BY-SA 4.0,
@@ -8,7 +8,11 @@ Derived from:
   and warped onto the Z-Anatomy skeleton.
 
 Changes: geometry simplified, re-oriented, reclassified into layers and regions, colours added,
-packed into compressed binary buffers for web display.
+eyelid openings cut in the skin, hair lifted onto the scalp, packed into compressed binary
+buffers for web display.
 
 These derived files are shared under Creative Commons Attribution-ShareAlike 4.0
 (https://creativecommons.org/licenses/by-sa/4.0/). Keep this notice if you redistribute them.
+The female model in models/female has its own licence file.
+
+Update: files are now *.mesh.gz (meshoptimizer-compressed, simplified, with baked shadowing); the eyes are in their own layer.

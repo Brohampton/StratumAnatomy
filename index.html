@@ -9,8 +9,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d6f6a'/%3E%3Cpath d='M16 20h32M16 32h32M16 44h32' stroke='%23eef1ef' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -251,6 +257,49 @@ footer p{max-width:80ch}
 .cmd-box input{width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 6px 12px;font-size:19px;outline:none}
 .cmd-box .results{max-height:52vh}
 
+/* ---------- model switch, view tools, exams */
+@media (max-width:460px){.brand{font-size:0;gap:0}.top{gap:8px}.sexsw{margin-left:auto}}
+.stage.narrow .views{top:auto;bottom:10px;right:8px;max-width:calc(100% - 16px)}
+.stage.narrow .stage-hint{display:none}
+.stage.narrow ~ .lesson-info,.stage.narrow .lesson-info{bottom:52px}
+.sexsw{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:auto;flex:none}
+.sexsw button{border:0;background:var(--panel);padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.sexsw button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.top-search{margin-left:10px}
+.vtools{position:absolute;left:10px;top:10px;display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100% - 20px);z-index:2}
+.vtools button{border:1px solid rgba(255,255,255,.2);background:rgba(12,20,27,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#e9f0ee;border-radius:6px;padding:7px 10px;font-size:12.5px;font-weight:600}
+.vtools button[aria-pressed="true"]{background:#2bb3c0;border-color:#2bb3c0;color:#06201f}
+.vtools button:disabled{opacity:.45}
+.mode-note{position:absolute;left:50%;top:52px;transform:translateX(-50%);background:rgba(43,179,192,.95);color:#06201f;font:600 12.5px var(--ui);padding:6px 10px;border-radius:6px;display:none;white-space:nowrap;z-index:2}
+.mode-note.on{display:block}
+.covnote{font-size:13.5px;color:var(--ink-2);background:var(--accent-soft);border-radius:var(--r-s);padding:10px 12px;margin:0 0 14px;line-height:1.45}
+.tag{display:inline-block;font:600 11.5px var(--ui);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px;margin-left:8px;vertical-align:middle}
+.ex-prog{height:5px;background:var(--line-2);border-radius:3px;overflow:hidden;margin:6px 0 16px}
+.ex-prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.ex-count{font-size:13px;color:var(--muted);font-weight:600}
+.ex-big{width:100%;padding:14px;font-size:16px}
+.ex-answer{border:1px solid var(--line);background:var(--paper);border-radius:var(--r-m);padding:14px 16px;margin:14px 0}
+.ex-answer b{display:block;font:500 23px/1.2 var(--read);margin-bottom:4px}
+.ex-answer span{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+.ex-answer p{margin:0;font:400 15.5px/1.45 var(--read)}
+.ex-grade{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ex-grade .ok{background:#2e7d4f;border-color:#2e7d4f;color:#fff}
+.ex-grade .no{background:var(--warn);border-color:var(--warn);color:#fff}
+.ex-score{font:500 46px/1 var(--read);margin:6px 0}
+.missed{list-style:none;margin:10px 0 0;padding:0;max-height:32vh;overflow:auto}
+.missed button{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line-2);background:none;padding:8px 4px;font-size:14.5px}
+.missed button:hover{background:var(--line-2)}
+.hist{list-style:none;padding:0;margin:0;font-size:13.5px;color:var(--ink-2)}
+.hist li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line-2)}
+.stack-btns{display:grid;gap:8px;margin-top:14px}
+@media (max-width:900px){
+  .sexsw button{padding:6px 9px;font-size:12.5px}
+  .tool.qz{display:flex;flex-direction:column}
+  .tool.qz .stage-slot{order:0}.tool.qz .side.right{order:1}.tool.qz .side:not(.right){order:2}
+  .stage .views{top:auto;bottom:10px;right:8px;max-width:calc(100% - 16px)}
+  .stage-hint{display:none}
+  .lesson-info{bottom:52px}
+}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -263,8 +312,10 @@ footer p{max-width:80ch}
     <a href="#/explore" data-nav="explore">3D body</a>
     <a href="#/neuro" data-nav="neuro">Nerves &amp; vessels</a>
     <a href="#/quiz" data-nav="quiz">Quiz</a>
+    <a href="#/exam" data-nav="exam">Exams</a>
   </nav>
-  <button class="top-search" id="openCmd" aria-label="Search structures"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search 1,700 structures</span><kbd>/</kbd></button>
+  <div class="sexsw" id="sexsw" role="group" aria-label="Model"><button data-sex="male">Male</button><button data-sex="female">Female</button></div>
+  <button class="top-search" id="openCmd" aria-label="Search structures"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search structures</span><kbd>/</kbd></button>
 </header>
 
 <main id="app">
@@ -341,7 +392,7 @@ footer p{max-width:80ch}
 
   <!-- QUIZ -->
   <section class="page" data-page="quiz">
-    <div class="tool">
+    <div class="tool qz">
       <aside class="side">
         <div class="grp show">
           <h3>Region</h3>
@@ -367,6 +418,28 @@ footer p{max-width:80ch}
       </aside>
     </div>
   </section>
+
+  <!-- EXAMS -->
+  <section class="page" data-page="exam">
+    <div class="tool qz">
+      <aside class="side">
+        <div class="grp show">
+          <h3>Exam type</h3>
+          <div class="seg" id="exMode"><button data-v="random">Random 25</button><button data-v="custom">Custom</button></div>
+          <p class="help" style="margin-top:10px" id="exModeHelp"></p>
+        </div>
+        <div class="grp show" id="exBuilder" hidden>
+          <h3>Regions</h3><div class="chips" id="exRegions"></div>
+          <h3 style="margin-top:16px">Structure types</h3><div class="chips" id="exTypes"></div>
+          <p class="help" style="margin-top:12px" id="exAvail"></p>
+          <button class="btn primary" id="exStartCustom" style="width:100%;justify-content:center">Start custom exam</button>
+        </div>
+        <div class="grp show"><h3>Recent results</h3><ul class="hist" id="exHist"></ul></div>
+      </aside>
+      <div class="stage-slot" data-slot="exam"></div>
+      <aside class="side right"><div class="grp show" id="exPanel"></div></aside>
+    </div>
+  </section>
 </main>
 
 <div class="cmd" id="cmd" role="dialog" aria-modal="true" aria-label="Search structures">
@@ -380,6 +453,8 @@ footer p{max-width:80ch}
   <div class="stage" id="stage">
     <canvas id="gl" aria-label="Interactive 3D anatomy model. Drag to rotate, pinch or scroll to zoom, tap a structure to identify it."></canvas>
     <div class="label3d" id="label3d"><b></b><i></i></div>
+    <div class="vtools" id="vtools"><button data-vt="xray" aria-pressed="false" title="Show the highlighted structure through everything in front of it">See-through</button><button data-vt="remove" aria-pressed="false" title="Tap structures to take them out of the way">Remove parts</button><button data-vt="restore" disabled>Restore</button></div>
+    <div class="mode-note" id="modeNote">Tap anything in the way to remove it</div>
     <div class="tip" id="tip"></div>
     <div class="views" id="views">
       <button data-view="front">Front</button><button data-view="back">Back</button><button data-view="right">Right</button><button data-view="left">Left</button><button data-view="top">Top</button><button data-view="bottom">Sole</button><button data-view="reset" aria-label="Reset view">Reset</button>
@@ -389,7 +464,204 @@ footer p{max-width:80ch}
     <div class="fail" id="fail"><div><p><b>3D view could not start.</b></p><p id="failMsg">This browser does not support WebGL 2. Try the latest Chrome, Safari or Firefox.</p></div></div>
   </div>
 </div>
-<script type="module">
+<script type="module">// This file is part of meshoptimizer library and is distributed under the terms of MIT License.
+// Copyright (C) 2016-2026, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)
+var MeshoptDecoder = (function () {
+	// Built with clang version 22.1.0-wasi-sdk
+	// Built from meshoptimizer 1.3
+	var wasm_base =
+		'b9H79Tebbbe8Fv9Gbb9Gvuuuuueu9Giuuub9Geueu9Giuuueuixkbeeeddddillviebeoweuecj:Gdkr;Neqo9TW9T9VV95dbH9F9F939H79T9F9J9H229F9Jt9VV7bb8A9TW79O9V9Wt9F9KW9J9V9KW9wWVtW949c919M9MWVbeY9TW79O9V9Wt9F9KW9J9V9KW69U9KW949c919M9MWVbdE9TW79O9V9Wt9F9KW9J9V9KW69U9KW949tWG91W9U9JWbiL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9p9JtblK9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9r919HtbvL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVT949WboY9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVJ9V29VVbrl79IV9Rbwq;X8:kdbk:kYi5ud9:du8Jjjjjbcjq9Rgv8Kjjjjbc9:hodnalTmbcuhoaiRbbgrc;WeGc:Ge9hmbarcsGgwce0mbc9:hoalcufadcd4cbawEgDadfgrcKcaawEgqaraq0Egk6mbaicefhxcj;abad9Uc;WFbGcjdadca0EhmaialfgPar9Rgoadfhsavaoadz:jjjjbgzceVhHcbhOdndninaeaO9nmeaPax9RaD6mdamaeaO9RaOamfgoae6EgAcsfglc9WGhCaAcethXaxaDfhiaOaeaoaeao6E9RhQalcl4cifcd4hLazcjdfaAfhKcbhYabaOad2fg8AhEaHh3incbh5dnawTmbaxaYcd4fRbbh5kcbh8Eazcjdfhqinaih8Fdndndndna5a8Ecet4ciGgoc9:fPdebdkaPa8F9RaA6mrazcjdfa8EaA2fa8FaAz:jjjjb8Aa8FaAfhixdkazcjdfa8EaA2fcbaAz:kjjjb8Aa8FhixekaPa8F9RaL6mva8FaLfhidnaCTmbaPai9RcK6mbaocdtc:q:G:cjbfcj:G:cjbawEhaczhrcbhlinargoc9Wfghaqfhrdndndndndndnaaa8Fahco4fRbbalcoG4ciGcdtfydbPDbedvivvvlvkar9cb83bwar9cb83bbxlkarcbaiRbdai8Xbb9c:c:qj:bw9:9c:q;c1:I1e:d9c:b:c:e1z9:gg9cjjjjjz:dg8J9qE86bbaqaofgrcGfcbaicdfa8J9c8N1:NfghRbbag9cjjjjjw:dg8J9qE86bbarcVfcbaha8J9c8M1:NfghRbbag9cjjjjjl:dg8J9qE86bbarc7fcbaha8J9c8L1:NfghRbbag9cjjjjjd:dg8J9qE86bbarctfcbaha8J9c8K1:NfghRbbag9cjjjjje:dg8J9qE86bbarc91fcbaha8J9c8J1:NfghRbbag9cjjjj;ab:dg8J9qE86bbarc4fcbaha8J9cg1:NfghRbbag9cjjjja:dg8J9qE86bbarc93fcbaha8J9ch1:NfghRbbag9cjjjjz:dgg9qE86bbarc94fcbahag9ca1:NfghRbbai8Xbe9c:c:qj:bw9:9c:q;c1:I1e:d9c:b:c:e1z9:gg9cjjjjjz:dg8J9qE86bbarc95fcbaha8J9c8N1:NfgiRbbag9cjjjjjw:dg8J9qE86bbarc96fcbaia8J9c8M1:NfgiRbbag9cjjjjjl:dg8J9qE86bbarc97fcbaia8J9c8L1:NfgiRbbag9cjjjjjd:dg8J9qE86bbarc98fcbaia8J9c8K1:NfgiRbbag9cjjjjje:dg8J9qE86bbarc99fcbaia8J9c8J1:NfgiRbbag9cjjjj;ab:dg8J9qE86bbarc9:fcbaia8J9cg1:NfgiRbbag9cjjjja:dg8J9qE86bbarcufcbaia8J9ch1:NfgiRbbag9cjjjjz:dgg9qE86bbaiag9ca1:NfhixikaraiRblaiRbbghco4g8Ka8KciSg8KE86bbaqaofgrcGfaiclfa8Kfg8KRbbahcl4ciGg8La8LciSg8LE86bbarcVfa8Ka8Lfg8KRbbahcd4ciGg8La8LciSg8LE86bbarc7fa8Ka8Lfg8KRbbahciGghahciSghE86bbarctfa8Kahfg8KRbbaiRbeghco4g8La8LciSg8LE86bbarc91fa8Ka8Lfg8KRbbahcl4ciGg8La8LciSg8LE86bbarc4fa8Ka8Lfg8KRbbahcd4ciGg8La8LciSg8LE86bbarc93fa8Ka8Lfg8KRbbahciGghahciSghE86bbarc94fa8Kahfg8KRbbaiRbdghco4g8La8LciSg8LE86bbarc95fa8Ka8Lfg8KRbbahcl4ciGg8La8LciSg8LE86bbarc96fa8Ka8Lfg8KRbbahcd4ciGg8La8LciSg8LE86bbarc97fa8Ka8Lfg8KRbbahciGghahciSghE86bbarc98fa8KahfghRbbaiRbigico4g8Ka8KciSg8KE86bbarc99faha8KfghRbbaicl4ciGg8Ka8KciSg8KE86bbarc9:faha8KfghRbbaicd4ciGg8Ka8KciSg8KE86bbarcufaha8KfgrRbbaiciGgiaiciSgiE86bbaraifhixdkaraiRbwaiRbbghcl4g8Ka8KcsSg8KE86bbaqaofgrcGfaicwfa8Kfg8KRbbahcsGghahcsSghE86bbarcVfa8KahfghRbbaiRbeg8Kcl4g8La8LcsSg8LE86bbarc7faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarctfaha8KfghRbbaiRbdg8Kcl4g8La8LcsSg8LE86bbarc91faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc4faha8KfghRbbaiRbig8Kcl4g8La8LcsSg8LE86bbarc93faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc94faha8KfghRbbaiRblg8Kcl4g8La8LcsSg8LE86bbarc95faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc96faha8KfghRbbaiRbvg8Kcl4g8La8LcsSg8LE86bbarc97faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc98faha8KfghRbbaiRbog8Kcl4g8La8LcsSg8LE86bbarc99faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc9:faha8KfghRbbaiRbrgicl4g8Ka8KcsSg8KE86bbarcufaha8KfgrRbbaicsGgiaicsSgiE86bbaraifhixekarai8Pbw83bwarai8Pbb83bbaiczfhikdnaoaC9pmbalcdfhlaoczfhraPai9RcL0mekkaoaC6moaimexokaCmva8FTmvkaqaAfhqa8Ecefg8Ecl9hmbkdndndndnawTmbasaYcd4fRbbgociGPlbedrbkaATmdazaYfh8Fazcjdfhhcbh8EaEhaina8FRbbhraahocbhlinaoahalfRbbgqce4cbaqceG9R7arfgr86bbaoadfhoaAalcefgl9hmbkaacefhaa8Fcefh8FahaAfhha8Ecefg8Ecl9hmbxikkaATmeazaYfhaazcjdfhhcbhoceh8EaKh8FinaEaofhlaa8Vbbhrcbhoinala8FaofRbbcwtahaofRbbgqVc;:FiGce4cbaqceG9R7arfgr87bbaladfhlaQaocefgofmbka8FaXfh8FcdhoaacdfhaahaXfhha8EceGhlcbh8EalmbxdkkaATmbaocl4h8EazaYfRbbhqcwhoa3hlinalRbbaotaqVhqalcefhlaocwfgoca9hmbkcbhhaEh8FaKhainazcjdfahfRbbhrcwhoaahlinalRbbaotarVhralaAfhlaocwfgoca9hmbkara8E94aq7hqcbhoa8Fhlinalaqao486bbalcefhlaocwfgoca9hmbka8Fadfh8FaacefhaahcefghaA9hmbkkaEclfhEa3clfh3aYclfgYad6mbkaza8AaAcufad2fadz:jjjjb8AaAaOfhOaihxaimbkc9:hoxdkcbc99aPax9RakSEhoxekc9:hokavcjqf8Kjjjjbaok:bsesu8Jjjjjbc;ae9Rgv8Kjjjjbc9:hodnalaeci9UgrcHf6mbcuhoaiRbbgwc;WeGc;Ge9hmbawcsGgwce0mbavc;abfcFecjez:kjjjb8Aav9cu83iUav9cu83i8Wav9cu83iyav9cu83iaav9cu83iKav9cu83izav9cu83iwav9cu83ibaialfc9WfhDaicefgiarfhqdndnaeci9pmbaqhexekcmcsawceSEhkcbhxcbhmaqhecbhlcbhoindndnaiRbbgrc;Ve0mbavc;abfaoarcu7gPcl4fcsGcitfgwydlhsawydbhzdndnarcsGgwak9pmbavalaPfcsGcdtfydbaxawEhraxawTgHfhxxekdnaeaD9nmbc9:hoxokdndnawcsSmbcehHamawcetfcWfhrxekaecefhrae8SbbgwcFeGhPdndnawcu9mmbarhexekaecvfheaPcFbGhPcrhwdninar8SbbgHcFbGawtaPVhPaHcu9kmearcefhrawcrfgwc8J9hmbxdkkarcefhekcehHaPce4cbaPceG9R7amfhrkarhmkavc;abfaocitfgwarBdbawasBdlavalcdtfarBdbavc;abfaocefcsGcitfgwazBdbawarBdlaocdfhoaHalfhldnadcd9hmbabar87elabas87edabaz87ebabcofhbxdkabarBdwabasBdlabazBdbabcxfhbxekdnarcpe0mbavalaDarcsGfRbbgwcl4gP9RcsGcdtfydbaxcefgsaPEhravalaw9RcsGcdtfydbasaPTgzfgsawcsGgPEhwaPThPdndnadcd9hmbabaw87elabar87edabax87ebcohHxekabawBdwabarBdlabaxBdbcxhHkavalcdtfaxBdbavc;abfaocitfgOarBdbaOaxBdlavalcefglcsGcdtfarBdbavc;abfaocefcsGcitfgOawBdbaOarBdlavalazfglcsGcdtfawBdbavc;abfaocdfcsGcitfgraxBdbarawBdlaocifhoabaHfhbalaPfhlasaPfhxxekdnaeaD9nmbc9:hoxlkaxcbaeRbbgwEgHarc;:eSgrfhsawcsGhOdndnawcl4gAmbascefhzxekashzavalaA9RcsGcdtfydbhskdndnaOmbazcefhxxekazhxavalaw9RcsGcdtfydbhzkdndnarTmbaecefhrxekaecdfhrae8SbegPcFeGhwdnaPcu9kmbaecofhHawcFbGhwcrhedninar8SbbgPcFbGaetawVhwaPcu9kmearcefhraecrfgec8J9hmbkaHhrxekarcefhrkawce4cbawceG9R7amfgmhHkdndnaAcsSmbarhwxekarcefhwar8SbbgecFeGhPdnaecu9kmbarcvfhsaPcFbGhPcrhedninaw8SbbgrcFbGaetaPVhParcu9kmeawcefhwaecrfgec8J9hmbkashwxekawcefhwkaPce4cbaPceG9R7amfgmhskdndnaOcsSmbawhexekawcefheaw8SbbgrcFeGhPdnarcu9kmbawcvfhzaPcFbGhPcrhrdninae8SbbgwcFbGartaPVhPawcu9kmeaecefhearcrfgrc8J9hmbkazhexekaecefhekaPce4cbaPceG9R7amfgmhzkdndnadcd9hmbabaz87elabas87edabaH87ebcohrxekabazBdwabasBdlabaHBdbcxhrkavc;abfaocitfgwasBdbawaHBdlavalcdtfaHBdbavc;abfaocefcsGcitfgwazBdbawasBdlavalcefglcsGcdtfasBdbavc;abfaocdfcsGcitfgwaHBdbawazBdlavalaATaAcsSVfglcsGcdtfazBdbalaOTaOcsSVfhlaocifhoabarfhbkaocsGhoalcsGhlaicefgiaq6mbkkcbc99aeaDSEhokavc;aef8Kjjjjbaok:clevu8Jjjjjbcz9Rhvdnalaecvf9pmbc9:skdnaiRbbc;:eGc;qeSmbcuskav9cb83iwaicefhoaialfc98fhrdnaeTmbdnadcdSmbcbhwindnaoar6mbc9:skaocefhlao8SbbgicFeGhddndnaicu9mmbalhoxekaocvfhoadcFbGhdcrhidninal8SbbgDcFbGaitadVhdaDcu9kmealcefhlaicrfgic8J9hmbxdkkalcefhokabawcdtfadc8Etc8F91adcd47avcwfadceGcdtVglydbfgiBdbalaiBdbawcefgwae9hmbxdkkcbhwindnaoar6mbc9:skaocefhlao8SbbgicFeGhddndnaicu9mmbalhoxekaocvfhoadcFbGhdcrhidninal8SbbgDcFbGaitadVhdaDcu9kmealcefhlaicrfgic8J9hmbxdkkalcefhokabawcetfadc8Etc8F91adcd47avcwfadceGcdtVglydbfgi87ebalaiBdbawcefgwae9hmbkkcbc99aoarSEk:Lvoeue99dud99eud99dndnadcl9hmbaeTmeindndnabcdfgd8Sbb:Yab8Sbbgi:Ygl:l:tabcefgv8Sbbgo:Ygr:l:tgwJbb;:9cawawNJbbbbawawJbbbb9GgDEgq:mgkaqaicb9iEalMgwawNakaqaocb9iEarMgqaqNMM:r:vglNJbbbZJbbb:;aDEMgr:lJbbb9p9DTmbar:Ohixekcjjjj94hikadai86bbdndnaqalNJbbbZJbbb:;aqJbbbb9GEMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkavad86bbdndnawalNJbbbZJbbb:;awJbbbb9GEMgw:lJbbb9p9DTmbaw:Ohdxekcjjjj94hdkabad86bbabclfhbaecufgembxdkkaeTmbindndnabclfgd8Ueb:Yab8Uebgi:Ygl:l:tabcdfgv8Uebgo:Ygr:l:tgwJb;:FSawawNJbbbbawawJbbbb9GgDEgq:mgkaqaicb9iEalMgwawNakaqaocb9iEarMgqaqNMM:r:vglNJbbbZJbbb:;aDEMgr:lJbbb9p9DTmbar:Ohixekcjjjj94hikadai87ebdndnaqalNJbbbZJbbb:;aqJbbbb9GEMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkavad87ebdndnawalNJbbbZJbbb:;awJbbbb9GEMgw:lJbbb9p9DTmbaw:Ohdxekcjjjj94hdkabad87ebabcwfhbaecufgembkkk:4ioiue99dud99dud99dnaeTmbcbhiabhlindndnal8Uebgv:YgoJ:ji:1Salcof8UebgrciVgw:Y:vgDNJbbbZJbbb:;avcu9kEMgq:lJbbb9p9DTmbaq:Ohkxekcjjjj94hkkalclf8Uebhvalcdf8UebhxalarcefciGcetfak87ebdndnax:YgqaDNJbbbZJbbb:;axcu9kEMgm:lJbbb9p9DTmbam:Ohxxekcjjjj94hxkabaiarciGgkfcd7cetfax87ebdndnav:YgmaDNJbbbZJbbb:;avcu9kEMgP:lJbbb9p9DTmbaP:Ohvxekcjjjj94hvkalarcufciGcetfav87ebdndnawaw2:ZgPaPMaoaoN:taqaqN:tamamN:tgoJbbbbaoJbbbb9GE:raDNJbbbZMgD:lJbbb9p9DTmbaD:Ohrxekcjjjj94hrkalakcetfar87ebalcwfhlaiclfhiaecufgembkkk9mbdnadcd4ae2gdTmbinababydbgecwtcw91:Yaece91cjjj98Gcjjj;8if::NUdbabclfhbadcufgdmbkkk:Tvirud99eudndnadcl9hmbaeTmeindndnabRbbgiabcefgl8Sbbgvabcdfgo8Sbbgrf9R:YJbbuJabcifgwRbbgdce4adVgDcd4aDVgDcl4aDVgD:Z:vgqNJbbbZMgk:lJbbb9p9DTmbak:Ohxxekcjjjj94hxkaoax86bbdndnaraif:YaqNJbbbZMgk:lJbbb9p9DTmbak:Ohoxekcjjjj94hokalao86bbdndnavaifar9R:YaqNJbbbZMgk:lJbbb9p9DTmbak:Ohixekcjjjj94hikabai86bbdndnaDadcetGadceGV:ZaqNJbbbZMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkawad86bbabclfhbaecufgembxdkkaeTmbindndnab8Vebgiabcdfgl8Uebgvabclfgo8Uebgrf9R:YJbFu9habcofgw8Vebgdce4adVgDcd4aDVgDcl4aDVgDcw4aDVgD:Z:vgqNJbbbZMgk:lJbbb9p9DTmbak:Ohxxekcjjjj94hxkaoax87ebdndnaraif:YaqNJbbbZMgk:lJbbb9p9DTmbak:Ohoxekcjjjj94hokalao87ebdndnavaifar9R:YaqNJbbbZMgk:lJbbb9p9DTmbak:Ohixekcjjjj94hikabai87ebdndnaDadcetGadceGV:ZaqNJbbbZMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkawad87ebabcwfhbaecufgembkkk9teiucbcbyd:K:G:cjbgeabcifc98GfgbBd:K:G:cjbdndnabZbcztgd9nmbcuhiabad9RcFFifcz4nbcuSmekaehikaik;LeeeudndnaeabVciGTmbabhixekdndnadcz9pmbabhixekabhiinaiaeydbBdbaiclfaeclfydbBdbaicwfaecwfydbBdbaicxfaecxfydbBdbaeczfheaiczfhiadc9Wfgdcs0mbkkadcl6mbinaiaeydbBdbaeclfheaiclfhiadc98fgdci0mbkkdnadTmbinaiaeRbb86bbaicefhiaecefheadcufgdmbkkabk;aeedudndnabciGTmbabhixekaecFeGc:b:c:ew2hldndnadcz9pmbabhixekabhiinaialBdbaicxfalBdbaicwfalBdbaiclfalBdbaiczfhiadc9Wfgdcs0mbkkadcl6mbinaialBdbaiclfhiadc98fgdci0mbkkdnadTmbinaiae86bbaicefhiadcufgdmbkkabkk83dbcj:Gdk8Kbbbbdbbblbbbwbbbbbbbebbbdbbblbbbwbbbbc:K:Gdkl8W:qbb'; // embed! base
+	var wasm_simd =
+		'b9H79TebbbeKl9Gbb9Gvuuuuueu9Giuuub9Geueuixkbbebeeddddilve9Weeeviebeoweuecj:Gdkr;Neqo9TW9T9VV95dbH9F9F939H79T9F9J9H229F9Jt9VV7bb8A9TW79O9V9Wt9F9KW9J9V9KW9wWVtW949c919M9MWVbdY9TW79O9V9Wt9F9KW9J9V9KW69U9KW949c919M9MWVblE9TW79O9V9Wt9F9KW9J9V9KW69U9KW949tWG91W9U9JWbvL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9p9JtboK9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9r919HtbrL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVT949WbwY9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVJ9V29VVbDl79IV9Rbqq:I9Dklbzik94evu8Jjjjjbcz9Rhbcbheincbhdcbhiinabcwfadfaicjuaead4ceGglE86bbaialfhiadcefgdcw9hmbkaeai86b:q:W:cjbaecitab8Piw83i:q:G:cjbaecefgecjd9hmbkk:SBlEud97dur978Jjjjjbcj;kb9Rgv8Kjjjjbc9:hodnalTmbcuhoaiRbbgrc;WeGc:Ge9hmbarcsGgwce0mbc9:hoalcufadcd4cbawEgDadfgrcKcaawEgqaraq0Egk6mbaialfgxar9RhodnadTgmmbavaoad;8qbbkaicefhPcj;abad9Uc;WFbGcjdadca0EhsdndndnadTmbaoadfhzcbhHinaeaH9nmdaxaP9RaD6miabaHad2fgOavcjdfasaeaH9RaHasfae6EgAaAcsfgoc9WGgCSEhXaPaDfhQaocl4cifcd4hLavcj;cbfaCcetfhKavcj;cbfaCci2fhYavcj;cbfaCfh8AcbhEaoc;ab6h3incbh5dnawTmbaPaEcd4fRbbh5kcbh8Eavcj;cbfh8Findndndndna5a8Ecet4ciGgoc9:fPdebdkaxaQ9RaC6mwdnaCTmbavcj;cbfa8EaC2faQaC;8qbbkaQaAfhQxdkaCTmeavcj;cbfa8EaC2fcbaC;8kbxekaxaQ9RaL6moaoclVcbawEhraQaLfhocbhidna3mbaxao9Rc;Gb6mbcbhlina8FalfhidndndndndndnaQalco4fRbbgqciGarfPDbedibledibkaipxbbbbbbbbbbbbbbbbpklbxlkaiaopbblaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLgacdp:meaapmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9oghpxiiiiiiiiiiiiiiiip8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Nggcitpbi:q:G:cjbagRb:q:W:cjbggpsaap5e9cjF;8;4;W;G;ab9:9cU1:Ng8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spklbagaoclffa8JRb:q:W:cjbfhoxikaiaopbbwaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLpxssssssssssssssssp9oghpxssssssssssssssssp8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Nggcitpbi:q:G:cjbagRb:q:W:cjbggpsaap5e9cjF;8;4;W;G;ab9:9cU1:Ng8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spklbagaocwffa8JRb:q:W:cjbfhoxdkaiaopbbbpklbaoczfhoxekaiaopbbdaoRbbggcitpbi:q:G:cjbagRb:q:W:cjbggpsaoRbeg8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPpklbagaocdffa8JRb:q:W:cjbfhokdndndndndndnaqcd4ciGarfPDbedibledibkaiczfpxbbbbbbbbbbbbbbbbpklbxlkaiczfaopbblaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLgacdp:meaapmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9oghpxiiiiiiiiiiiiiiiip8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Nggcitpbi:q:G:cjbagRb:q:W:cjbggpsaap5e9cjF;8;4;W;G;ab9:9cU1:Ng8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spklbagaoclffa8JRb:q:W:cjbfhoxikaiczfaopbbwaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLpxssssssssssssssssp9oghpxssssssssssssssssp8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Nggcitpbi:q:G:cjbagRb:q:W:cjbggpsaap5e9cjF;8;4;W;G;ab9:9cU1:Ng8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spklbagaocwffa8JRb:q:W:cjbfhoxdkaiczfaopbbbpklbaoczfhoxekaiczfaopbbdaoRbbggcitpbi:q:G:cjbagRb:q:W:cjbggpsaoRbeg8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPpklbagaocdffa8JRb:q:W:cjbfhokdndndndndndnaqcl4ciGarfPDbedibledibkaicafpxbbbbbbbbbbbbbbbbpklbxlkaicafaopbblaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLgacdp:meaapmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9oghpxiiiiiiiiiiiiiiiip8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Nggcitpbi:q:G:cjbagRb:q:W:cjbggpsaap5e9cjF;8;4;W;G;ab9:9cU1:Ng8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spklbagaoclffa8JRb:q:W:cjbfhoxikaicafaopbbwaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLpxssssssssssssssssp9oghpxssssssssssssssssp8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Nggcitpbi:q:G:cjbagRb:q:W:cjbggpsaap5e9cjF;8;4;W;G;ab9:9cU1:Ng8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spklbagaocwffa8JRb:q:W:cjbfhoxdkaicafaopbbbpklbaoczfhoxekaicafaopbbdaoRbbggcitpbi:q:G:cjbagRb:q:W:cjbggpsaoRbeg8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPpklbagaocdffa8JRb:q:W:cjbfhokdndndndndndnaqco4arfPDbedibledibkaic8Wfpxbbbbbbbbbbbbbbbbpklbxlkaic8Wfaopbblaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLgacdp:meaapmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9oghpxiiiiiiiiiiiiiiiip8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Ngicitpbi:q:G:cjbaiRb:q:W:cjbgipsaap5e9cjF;8;4;W;G;ab9:9cU1:Ngqcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spklbaiaoclffaqRb:q:W:cjbfhoxikaic8Wfaopbbwaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLpxssssssssssssssssp9oghpxssssssssssssssssp8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Ngicitpbi:q:G:cjbaiRb:q:W:cjbgipsaap5e9cjF;8;4;W;G;ab9:9cU1:Ngqcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spklbaiaocwffaqRb:q:W:cjbfhoxdkaic8Wfaopbbbpklbaoczfhoxekaic8WfaopbbdaoRbbgicitpbi:q:G:cjbaiRb:q:W:cjbgipsaoRbegqcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPpklbaiaocdffaqRb:q:W:cjbfhokalc;abfhialcjefaC0meaihlaxao9Rc;Fb0mbkkdnaiaC9pmbaici4hlinaxao9RcK6mwa8FaifhqdndndndndndnaQaico4fRbbalcoG4ciGarfPDbedibledibkaqpxbbbbbbbbbbbbbbbbpkbbxlkaqaopbblaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLgacdp:meaapmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9oghpxiiiiiiiiiiiiiiiip8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Nggcitpbi:q:G:cjbagRb:q:W:cjbggpsaap5e9cjF;8;4;W;G;ab9:9cU1:Ng8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spkbbagaoclffa8JRb:q:W:cjbfhoxikaqaopbbwaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLpxssssssssssssssssp9oghpxssssssssssssssssp8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Nggcitpbi:q:G:cjbagRb:q:W:cjbggpsaap5e9cjF;8;4;W;G;ab9:9cU1:Ng8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spkbbagaocwffa8JRb:q:W:cjbfhoxdkaqaopbbbpkbbaoczfhoxekaqaopbbdaoRbbggcitpbi:q:G:cjbagRb:q:W:cjbggpsaoRbeg8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPpkbbagaocdffa8JRb:q:W:cjbfhokalcdfhlaiczfgiaC6mbkkaohQaoTmoka8FaCfh8Fa8Ecefg8Ecl9hmbkdndndndnawTmbazaEcd4fRbbglciGPlbedwbkaCTmdaXaEfhlavaEfpbdbh8Kcbhoinalavcj;cbfaofpblbg8La8Aaofpblbg8MpmbzeHdOiAlCvXoQrLg8NaKaofpblbgyaYaofpblbg8PpmbzeHdOiAlCvXoQrLgIpmbezHdiOAlvCXorQLgacep9Taapxeeeeeeeeeeeeeeeeghp9op9Hp9rgaa8Kp9Ug8Kp9Abbbaladfgla8Kaaaapmlvorlvorlvorlvorp9Ug8Kp9Abbbaladfgla8KaaaapmwDqkwDqkwDqkwDqkp9Ug8Kp9Abbbaladfgla8KaaaapmxmPsxmPsxmPsxmPsp9Ug8Kp9Abbbaladfgla8Ka8NaIpmwDKYqk8AExm35Ps8E8Fgacep9Taaahp9op9Hp9rgap9Ug8Kp9Abbbaladfgla8Kaaaapmlvorlvorlvorlvorp9Ug8Kp9Abbbaladfgla8KaaaapmwDqkwDqkwDqkwDqkp9Ug8Kp9Abbbaladfgla8KaaaapmxmPsxmPsxmPsxmPsp9Ug8Kp9Abbbaladfgla8Ka8La8MpmwKDYq8AkEx3m5P8Es8Fg8Laya8PpmwKDYq8AkEx3m5P8Es8Fg8MpmbezHdiOAlvCXorQLgacep9Taaahp9op9Hp9rgap9Ug8Kp9Abbbaladfgla8Kaaaapmlvorlvorlvorlvorp9Ug8Kp9Abbbaladfgla8KaaaapmwDqkwDqkwDqkwDqkp9Ug8Kp9Abbbaladfgla8KaaaapmxmPsxmPsxmPsxmPsp9Ug8Kp9Abbbaladfgla8Ka8La8MpmwDKYqk8AExm35Ps8E8Fgacep9Taaahp9op9Hp9rgap9Ughp9Abbbaladfglahaaaapmlvorlvorlvorlvorp9Ughp9AbbbaladfglahaaaapmwDqkwDqkwDqkwDqkp9Ughp9AbbbaladfglahaaaapmxmPsxmPsxmPsxmPsp9Ug8Kp9AbbbaladfhlaoczfgoaC6mbxikkaCTmeaXaEfhlavaEfpbdbh8Kcbhoinalavcj;cbfaofpblbg8La8Aaofpblbg8MpmbzeHdOiAlCvXoQrLg8NaKaofpblbgyaYaofpblbg8PpmbzeHdOiAlCvXoQrLgIpmbezHdiOAlvCXorQLgacep:neaapxebebebebebebebebghp9op:bep9rgaa8Kp:oeg8Kp9Abbbaladfgla8Kaaaapmlvorlvorlvorlvorp:oeg8Kp9Abbbaladfgla8KaaaapmwDqkwDqkwDqkwDqkp:oeg8Kp9Abbbaladfgla8KaaaapmxmPsxmPsxmPsxmPsp:oeg8Kp9Abbbaladfgla8Ka8NaIpmwDKYqk8AExm35Ps8E8Fgacep:neaaahp9op:bep9rgap:oeg8Kp9Abbbaladfgla8Kaaaapmlvorlvorlvorlvorp:oeg8Kp9Abbbaladfgla8KaaaapmwDqkwDqkwDqkwDqkp:oeg8Kp9Abbbaladfgla8KaaaapmxmPsxmPsxmPsxmPsp:oeg8Kp9Abbbaladfgla8Ka8La8MpmwKDYq8AkEx3m5P8Es8Fg8Laya8PpmwKDYq8AkEx3m5P8Es8Fg8MpmbezHdiOAlvCXorQLgacep:neaaahp9op:bep9rgap:oeg8Kp9Abbbaladfgla8Kaaaapmlvorlvorlvorlvorp:oeg8Kp9Abbbaladfgla8KaaaapmwDqkwDqkwDqkwDqkp:oeg8Kp9Abbbaladfgla8KaaaapmxmPsxmPsxmPsxmPsp:oeg8Kp9Abbbaladfgla8Ka8La8MpmwDKYqk8AExm35Ps8E8Fgacep:neaaahp9op:bep9rgap:oeghp9Abbbaladfglahaaaapmlvorlvorlvorlvorp:oeghp9AbbbaladfglahaaaapmwDqkwDqkwDqkwDqkp:oeghp9AbbbaladfglahaaaapmxmPsxmPsxmPsxmPsp:oeg8Kp9AbbbaladfhlaoczfgoaC6mbxdkkaCTmbaXaEfhrcbhocbalcl4gl9Rc8FGhiavaEfpbdbhhinaravcj;cbfaofpblbg8Ka8Aaofpblbg8LpmbzeHdOiAlCvXoQrLg8MaKaofpblbg8NaYaofpblbgypmbzeHdOiAlCvXoQrLg8PpmbezHdiOAlvCXorQLgaaip:Reaaalp:Tep9qgaahp9rghp9Abbbaradfgrahaaaapmlvorlvorlvorlvorp9rghp9AbbbaradfgrahaaaapmwDqkwDqkwDqkwDqkp9rghp9AbbbaradfgrahaaaapmxmPsxmPsxmPsxmPsp9rghp9Abbbaradfgraha8Ma8PpmwDKYqk8AExm35Ps8E8Fgaaip:Reaaalp:Tep9qgap9rghp9Abbbaradfgrahaaaapmlvorlvorlvorlvorp9rghp9AbbbaradfgrahaaaapmwDqkwDqkwDqkwDqkp9rghp9AbbbaradfgrahaaaapmxmPsxmPsxmPsxmPsp9rghp9Abbbaradfgraha8Ka8LpmwKDYq8AkEx3m5P8Es8Fg8Ka8NaypmwKDYq8AkEx3m5P8Es8Fg8LpmbezHdiOAlvCXorQLgaaip:Reaaalp:Tep9qgap9rghp9Abbbaradfgrahaaaapmlvorlvorlvorlvorp9rghp9AbbbaradfgrahaaaapmwDqkwDqkwDqkwDqkp9rghp9AbbbaradfgrahaaaapmxmPsxmPsxmPsxmPsp9rghp9Abbbaradfgraha8Ka8LpmwDKYqk8AExm35Ps8E8Fgaaip:Reaaalp:Tep9qgap9rghp9Abbbaradfgrahaaaapmlvorlvorlvorlvorp9rghp9AbbbaradfgrahaaaapmwDqkwDqkwDqkwDqkp9rghp9AbbbaradfgrahaaaapmxmPsxmPsxmPsxmPsp9rghp9AbbbaradfhraoczfgoaC6mbkkaEclfgEad6mbkdnaXavcjdf9hmbaAad2goTmbaOavcjdfao;8qbbkdnammbavaXaAcufad2fad;8qbbkaAaHfhHc9:hoaQhPaQmbxlkkaeTmbaDalfhrcbhocuhlinaralaD9RglfaD6mdasaeao9Raoasfae6Eaofgoae6mbkaial9RhPkcbc99axaP9RakSEhoxekc9:hokavcj;kbf8Kjjjjbaokwbz:bjjjbkpPesu8Jjjjjbc;ae9Rgv8Kjjjjbc9:hodnalaeci9UgrcHf6mbcuhoaiRbbgwc;WeGc;Ge9hmbawcsGgwce0mbavc;abfcFecje;8kbav9cu83iUav9cu83i8Wav9cu83iyav9cu83iaav9cu83iKav9cu83izav9cu83iwav9cu83ibaialfc9WfhDaicefgiarfhqdndnaeci9pmbaqhexekcmcsawceSEhkcbhxcbhmaqhecbhlcbhoindndnaiRbbgrc;Ve0mbavc;abfaoarcu7gPcl4fcsGcitfgwydlhsawydbhzdndnarcsGgwak9pmbavalaPfcsGcdtfydbaxawEhraxawTgHfhxxekdnaeaD9nmbc9:hoxokdndnawcsSmbcehHamawcetfcWfhrxekaecefhrae8SbbgwcFeGhPdndnawcu9mmbarhexekaecvfheaPcFbGhPcrhwdninar8SbbgHcFbGawtaPVhPaHcu9kmearcefhrawcrfgwc8J9hmbxdkkarcefhekcehHaPce4cbaPceG9R7amfhrkarhmkavc;abfaocitfgwarBdbawasBdlavalcdtfarBdbavc;abfaocefcsGcitfgwazBdbawarBdlaocdfhoaHalfhldnadcd9hmbabar87elabas87edabaz87ebabcofhbxdkabarBdwabasBdlabazBdbabcxfhbxekdnarcpe0mbavalaDarcsGfRbbgwcl4gP9RcsGcdtfydbaxcefgsaPEhravalaw9RcsGcdtfydbasaPTgzfgsawcsGgPEhwaPThPdndnadcd9hmbabaw87elabar87edabax87ebcohHxekabawBdwabarBdlabaxBdbcxhHkavalcdtfaxBdbavc;abfaocitfgOarBdbaOaxBdlavalcefglcsGcdtfarBdbavc;abfaocefcsGcitfgOawBdbaOarBdlavalazfglcsGcdtfawBdbavc;abfaocdfcsGcitfgraxBdbarawBdlaocifhoabaHfhbalaPfhlasaPfhxxekdnaeaD9nmbc9:hoxlkaxcbaeRbbgwEgHarc;:eSgrfhsawcsGhOdndnawcl4gAmbascefhzxekashzavalaA9RcsGcdtfydbhskdndnaOmbazcefhxxekazhxavalaw9RcsGcdtfydbhzkdndnarTmbaecefhrxekaecdfhrae8SbegPcFeGhwdnaPcu9kmbaecofhHawcFbGhwcrhedninar8SbbgPcFbGaetawVhwaPcu9kmearcefhraecrfgec8J9hmbkaHhrxekarcefhrkawce4cbawceG9R7amfgmhHkdndnaAcsSmbarhwxekarcefhwar8SbbgecFeGhPdnaecu9kmbarcvfhsaPcFbGhPcrhedninaw8SbbgrcFbGaetaPVhParcu9kmeawcefhwaecrfgec8J9hmbkashwxekawcefhwkaPce4cbaPceG9R7amfgmhskdndnaOcsSmbawhexekawcefheaw8SbbgrcFeGhPdnarcu9kmbawcvfhzaPcFbGhPcrhrdninae8SbbgwcFbGartaPVhPawcu9kmeaecefhearcrfgrc8J9hmbkazhexekaecefhekaPce4cbaPceG9R7amfgmhzkdndnadcd9hmbabaz87elabas87edabaH87ebcohrxekabazBdwabasBdlabaHBdbcxhrkavc;abfaocitfgwasBdbawaHBdlavalcdtfaHBdbavc;abfaocefcsGcitfgwazBdbawasBdlavalcefglcsGcdtfasBdbavc;abfaocdfcsGcitfgwaHBdbawazBdlavalaATaAcsSVfglcsGcdtfazBdbalaOTaOcsSVfhlaocifhoabarfhbkaocsGhoalcsGhlaicefgiaq6mbkkcbc99aeaDSEhokavc;aef8Kjjjjbaok:clevu8Jjjjjbcz9Rhvdnalaecvf9pmbc9:skdnaiRbbc;:eGc;qeSmbcuskav9cb83iwaicefhoaialfc98fhrdnaeTmbdnadcdSmbcbhwindnaoar6mbc9:skaocefhlao8SbbgicFeGhddndnaicu9mmbalhoxekaocvfhoadcFbGhdcrhidninal8SbbgDcFbGaitadVhdaDcu9kmealcefhlaicrfgic8J9hmbxdkkalcefhokabawcdtfadc8Etc8F91adcd47avcwfadceGcdtVglydbfgiBdbalaiBdbawcefgwae9hmbxdkkcbhwindnaoar6mbc9:skaocefhlao8SbbgicFeGhddndnaicu9mmbalhoxekaocvfhoadcFbGhdcrhidninal8SbbgDcFbGaitadVhdaDcu9kmealcefhlaicrfgic8J9hmbxdkkalcefhokabawcetfadc8Etc8F91adcd47avcwfadceGcdtVglydbfgi87ebalaiBdbawcefgwae9hmbkkcbc99aoarSEk;Toio97eue97aec98Ghedndnadcl9hmbaeTmecbhdinababpbbbgicKp:RecKp:Sep;6eglaicwp:RecKp:Sep;6ealp;Geaiczp:RecKp:Sep;6egvp;Gep;Kep;Legopxbbbbbbbbbbbbbbbbp:2egralpxbbbjbbbjbbbjbbbjgwp9op9rp;Keglpxbb;:9cbb;:9cbb;:9cbb;:9calalp;Meaoaop;Meavaravawp9op9rp;Keglalp;Mep;Kep;Kep;Jep;Negvp;Mepxbbn0bbn0bbn0bbn0grp;KepxFbbbFbbbFbbbFbbbp9oaipxbbbFbbbFbbbFbbbFp9op9qalavp;Mearp;Kecwp:RepxbFbbbFbbbFbbbFbbp9op9qaoavp;Mearp;Keczp:RepxbbFbbbFbbbFbbbFbp9op9qpkbbabczfhbadclfgdae6mbxdkkaeTmbcbhdinabczfgDaDpbbbgipxbbbbbbFFbbbbbbFFgwp9oabpbbbgoaipmbediwDqkzHOAKY8AEgvczp:Reczp:Sep;6eglaoaipmlvorxmPsCXQL358E8FpxFubbFubbFubbFubbp9op;6eavczp:Sep;6egvp;Gealp;Gep;Kep;Legipxbbbbbbbbbbbbbbbbp:2egralpxbbbjbbbjbbbjbbbjgqp9op9rp;Keglpxb;:FSb;:FSb;:FSb;:FSalalp;Meaiaip;Meavaravaqp9op9rp;Keglalp;Mep;Kep;Kep;Jep;Negvp;Mepxbbn0bbn0bbn0bbn0grp;KepxFFbbFFbbFFbbFFbbp9oaiavp;Mearp;Keczp:Rep9qgialavp;Mearp;KepxFFbbFFbbFFbbFFbbp9oglpmwDKYqk8AExm35Ps8E8Fp9qpkbbabaoawp9oaialpmbezHdiOAlvCXorQLp9qpkbbabcafhbadclfgdae6mbkkk;2ileue97euo97dnaec98GgiTmbcbheinabcKfpx:ji:1S:ji:1S:ji:1S:ji:1SabpbbbglabczfgvpbbbgopmlvorxmPsCXQL358E8Fgrczp:Segwpxibbbibbbibbbibbbp9qp;6egDp;NegqaDaDp;MegDaDp;KealaopmbediwDqkzHOAKY8AEgDczp:Reczp:Sep;6eglalp;MeaDczp:Sep;6egoaop;Mearczp:Reczp:Sep;6egrarp;Mep;Kep;Kep;Lepxbbbbbbbbbbbbbbbbp:4ep;Jep;Mepxbbn0bbn0bbn0bbn0gDp;KepxFFbbFFbbFFbbFFbbgkp9oaqaop;MeaDp;Keczp:Rep9qgoaqalp;MeaDp;Keakp9oaqarp;MeaDp;Keczp:Rep9qgDpmwDKYqk8AExm35Ps8E8Fglp5eawclp:RegqpEi:T:j83ibavalp5baqpEd:T:j83ibabcwfaoaDpmbezHdiOAlvCXorQLgDp5eaqpEe:T:j83ibabaDp5baqpEb:T:j83ibabcafhbaeclfgeai6mbkkkuee97dnadcd4ae2c98GgeTmbcbhdinababpbbbgicwp:Recwp:Sep;6eaicep:SepxbbjFbbjFbbjFbbjFp9opxbbjZbbjZbbjZbbjZp:Uep;Mepkbbabczfhbadclfgdae6mbkkk:Sodw97euaec98Ghedndnadcl9hmbaeTmecbhdinabpxbbuJbbuJbbuJbbuJabpbbbgicKp:TeglaicYp:Tep9qgvcdp:Teavp9qgvclp:Teavp9qgop;6ep;Negvaicwp:RecKp:SegraipxFbbbFbbbFbbbFbbbgwp9ogDp:Uep;6ep;Mepxbbn0bbn0bbn0bbn0gqp;Kecwp:RepxbFbbbFbbbFbbbFbbp9oavaDarp:Xeaiczp:RecKp:Segip:Uep;6ep;Meaqp;Keawp9op9qavaDaraip:Uep:Xep;6ep;Meaqp;Keczp:RepxbbFbbbFbbbFbbbFbp9op9qavaoalcep:Rep9oalpxebbbebbbebbbebbbp9op9qp;6ep;Meaqp;KecKp:Rep9qpkbbabczfhbadclfgdae6mbxdkkaeTmbcbhdinabczfgkpxbFu9hbFu9hbFu9hbFu9habpbbbglakpbbbgrpmlvorxmPsCXQL358E8Fgvczp:TegqavcHp:Tep9qgicdp:Teaip9qgiclp:Teaip9qgicwp:Teaip9qgop;6ep;NegialarpmbediwDqkzHOAKY8AEgDpxFFbbFFbbFFbbFFbbglp9ograDczp:Segwp:Ueavczp:Reczp:SegDp:Xep;6ep;Mepxbbn0bbn0bbn0bbn0gvp;Kealp9oaiarawaDp:Uep:Xep;6ep;Meavp;Keczp:Rep9qgwaiaoaqcep:Rep9oaqpxebbbebbbebbbebbbp9op9qp;6ep;Meavp;Keczp:ReaiaDarp:Uep;6ep;Meavp;Kealp9op9qgipmwDKYqk8AExm35Ps8E8FpkbbabawaipmbezHdiOAlvCXorQLpkbbabcafhbadclfgdae6mbkkk9teiucbcbydj:G:cjbgeabcifc98GfgbBdj:G:cjbdndnabZbcztgd9nmbcuhiabad9RcFFifcz4nbcuSmekaehikaikkxebcj:Gdklz:zbb'; // embed! simd
+
+	var detector = new Uint8Array([
+		0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 3, 2, 0, 0, 5, 3, 1, 0, 1, 12, 1, 0, 10, 22, 2, 12, 0, 65, 0, 65, 0, 65, 0, 252, 10, 0, 0,
+		11, 7, 0, 65, 0, 253, 15, 26, 11,
+	]);
+	var wasmpack = new Uint8Array([
+		32, 0, 65, 2, 1, 106, 34, 33, 3, 128, 11, 4, 13, 64, 6, 253, 10, 7, 15, 116, 127, 5, 8, 12, 40, 16, 19, 54, 20, 9, 27, 255, 113, 17, 42, 67,
+		24, 23, 146, 148, 18, 14, 22, 45, 70, 69, 56, 114, 101, 21, 25, 63, 75, 136, 108, 28, 118, 29, 73, 115,
+	]);
+
+	if (typeof WebAssembly !== 'object') {
+		return {
+			supported: false,
+		};
+	}
+
+	var wasm = WebAssembly.validate(detector) ? unpack(wasm_simd) : unpack(wasm_base);
+
+	var instance;
+
+	var ready = WebAssembly.instantiate(wasm, {}).then(function (result) {
+		instance = result.instance;
+		instance.exports.__wasm_call_ctors();
+	});
+
+	function unpack(data) {
+		var result = new Uint8Array(data.length);
+		for (var i = 0; i < data.length; ++i) {
+			var ch = data.charCodeAt(i);
+			result[i] = ch > 96 ? ch - 97 : ch > 64 ? ch - 39 : ch + 4;
+		}
+		var write = 0;
+		for (var i = 0; i < data.length; ++i) {
+			result[write++] = result[i] < 60 ? wasmpack[result[i]] : (result[i] - 60) * 64 + result[++i];
+		}
+		return result.buffer.slice(0, write);
+	}
+
+	function decode(instance, fun, target, count, size, source, filter) {
+		var sbrk = instance.exports.sbrk;
+		var count4 = (count + 3) & ~3;
+		var tp = sbrk(count4 * size);
+		var sp = sbrk(source.length);
+		var heap = new Uint8Array(instance.exports.memory.buffer);
+		heap.set(source, sp);
+		var res = fun(tp, count, size, sp, source.length);
+		if (res == 0 && filter) {
+			filter(tp, count4, size);
+		}
+		target.set(heap.subarray(tp, tp + count * size));
+		sbrk(tp - sbrk(0));
+		if (res != 0) {
+			throw new Error('Malformed buffer data: ' + res);
+		}
+	}
+
+	var filters = {
+		NONE: '',
+		OCTAHEDRAL: 'meshopt_decodeFilterOct',
+		QUATERNION: 'meshopt_decodeFilterQuat',
+		EXPONENTIAL: 'meshopt_decodeFilterExp',
+		COLOR: 'meshopt_decodeFilterColor',
+	};
+
+	var decoders = {
+		ATTRIBUTES: 'meshopt_decodeVertexBuffer',
+		TRIANGLES: 'meshopt_decodeIndexBuffer',
+		INDICES: 'meshopt_decodeIndexSequence',
+	};
+
+	var workers = [];
+	var requestId = 0;
+
+	function createWorker(url) {
+		var worker = {
+			object: new Worker(url),
+			pending: 0,
+			requests: {},
+		};
+
+		worker.object.onmessage = function (event) {
+			var data = event.data;
+
+			worker.pending -= data.count;
+			worker.requests[data.id][data.action](data.value);
+			delete worker.requests[data.id];
+		};
+
+		return worker;
+	}
+
+	function initWorkers(count) {
+		var source =
+			'self.ready = WebAssembly.instantiate(new Uint8Array([' +
+			new Uint8Array(wasm) +
+			']), {})' +
+			'.then(function(result) { result.instance.exports.__wasm_call_ctors(); return result.instance; });' +
+			'self.onmessage = ' +
+			workerProcess.name +
+			';' +
+			decode.toString() +
+			workerProcess.toString();
+
+		var blob = new Blob([source], { type: 'text/javascript' });
+		var url = URL.createObjectURL(blob);
+
+		for (var i = workers.length; i < count; ++i) {
+			workers[i] = createWorker(url);
+		}
+
+		for (var i = count; i < workers.length; ++i) {
+			workers[i].object.postMessage({});
+		}
+
+		workers.length = count;
+
+		URL.revokeObjectURL(url);
+	}
+
+	function decodeWorker(count, size, source, mode, filter) {
+		var worker = workers[0];
+
+		for (var i = 1; i < workers.length; ++i) {
+			if (workers[i].pending < worker.pending) {
+				worker = workers[i];
+			}
+		}
+
+		return new Promise(function (resolve, reject) {
+			var data = new Uint8Array(source);
+			var id = ++requestId;
+
+			worker.pending += count;
+			worker.requests[id] = { resolve: resolve, reject: reject };
+			worker.object.postMessage({ id: id, count: count, size: size, source: data, mode: mode, filter: filter }, [data.buffer]);
+		});
+	}
+
+	function workerProcess(event) {
+		var data = event.data;
+		self.ready.then(function (instance) {
+			if (!data.id) {
+				return self.close();
+			}
+			try {
+				var target = new Uint8Array(data.count * data.size);
+				decode(instance, instance.exports[data.mode], target, data.count, data.size, data.source, instance.exports[data.filter]);
+				self.postMessage({ id: data.id, count: data.count, action: 'resolve', value: target }, [target.buffer]);
+			} catch (error) {
+				self.postMessage({ id: data.id, count: data.count, action: 'reject', value: error });
+			}
+		});
+	}
+
+	return {
+		ready: ready,
+		supported: true,
+		useWorkers: function (count) {
+			initWorkers(count);
+		},
+		decodeVertexBuffer: function (target, count, size, source, filter) {
+			decode(instance, instance.exports.meshopt_decodeVertexBuffer, target, count, size, source, instance.exports[filters[filter]]);
+		},
+		decodeIndexBuffer: function (target, count, size, source) {
+			decode(instance, instance.exports.meshopt_decodeIndexBuffer, target, count, size, source);
+		},
+		decodeIndexSequence: function (target, count, size, source) {
+			decode(instance, instance.exports.meshopt_decodeIndexSequence, target, count, size, source);
+		},
+		decodeGltfBuffer: function (target, count, size, source, mode, filter) {
+			decode(instance, instance.exports[decoders[mode]], target, count, size, source, instance.exports[filters[filter]]);
+		},
+		decodeGltfBufferAsync: function (count, size, source, mode, filter) {
+			if (workers.length > 0) {
+				return decodeWorker(count, size, source, decoders[mode], filters[filter]);
+			}
+
+			return ready.then(function () {
+				var target = new Uint8Array(count * size);
+				decode(instance, instance.exports[decoders[mode]], target, count, size, source, instance.exports[filters[filter]]);
+				return target;
+			});
+		},
+	};
+})();
+
+
+
+
 // ================= KNOWLEDGE BASE =================
 // M(origin, insertion, innervation, action, clinical)  N(roots/source, supplies, clinical)
 // A(from, supplies, clinical)  V(drains, into, clinical)  D(description, clinical)
@@ -951,6 +1223,51 @@ const LESSONS=[
  ],
  clin:[['Middle cerebral artery stroke','Weakness and sensory loss of the opposite face and arm, with aphasia when the dominant hemisphere is affected.']]},
 ];
+Object.assign(KB,{
+'Body of uterus':D('Main part of the uterus between the fundus and the cervix, with a thick smooth-muscle wall (myometrium) lined by endometrium. Normally anteverted (tilted forward on the vagina) and anteflexed (bent forward on the cervix), resting on the bladder.','Fibroids (leiomyomas) arise in the myometrium and are the commonest pelvic tumour in women.'),
+'Fundus of uterus':D('Rounded upper part of the uterus above the openings of the uterine tubes.','Fundal height is measured in pregnancy; at 20 weeks the fundus reaches about the umbilicus.'),
+'Lower uterine segment':D('Narrow region between the body and the cervix (the isthmus in the non-pregnant uterus) that thins and expands in late pregnancy.','The usual site of the incision for caesarean section, because it bleeds less and heals more strongly.'),
+'Uterine cervix':D('Lower, narrow cylindrical part of the uterus projecting into the vagina. Its canal runs from the internal os to the external os.','The transformation zone around the external os is where most cervical cancers begin, which is why it is sampled in cervical screening.'),
+'Internal cervical os':D('Upper opening of the cervical canal into the uterine cavity.'),
+'External cervical os':D('Opening of the cervix into the vagina; round in a woman who has not given birth vaginally, slit-like afterward.'),
+'Vagina':D('Fibromuscular tube from the cervix to the vestibule, running upward and backward. The cervix projects into its upper end, creating the anterior, posterior and lateral fornices.','The posterior fornix lies against the rectouterine pouch, the lowest part of the female peritoneal cavity, so fluid there can be sampled through it.'),
+'Uterine tube':D('Paired tube about 10 cm long in the upper edge of the broad ligament. Parts from lateral to medial: infundibulum with fimbriae, ampulla, isthmus and intramural (uterine) part.','Fertilisation usually occurs in the ampulla, which is also the commonest site of ectopic pregnancy. Tubal ligation is done at the isthmus.'),
+'Ovary':D('Almond-shaped gonad on the lateral pelvic wall in the ovarian fossa, attached to the broad ligament by the mesovarium, to the uterus by the ovarian ligament, and to the pelvic wall by the suspensory ligament, which carries the ovarian vessels. Ovarian arteries arise from the abdominal aorta at about L2.','Ovarian pain can be referred to the medial thigh because the obturator nerve lies on the lateral pelvic wall beside the ovary.'),
+'Ovarian ligament':D('Fibrous cord from the ovary to the uterus just below the uterine tube; with the round ligament it is a remnant of the gubernaculum.'),
+'Suspensory ligament of ovary':D('Peritoneal fold from the ovary to the lateral pelvic wall carrying the ovarian artery, vein, lymphatics and nerves (the infundibulopelvic ligament).','Clamped during oophorectomy; the ureter runs close by and must be identified.'),
+'Mesovarium':D('Short peritoneal fold attaching the ovary to the posterior layer of the broad ligament; ovarian vessels enter the ovary through it.'),
+'Mesosalpinx':D('Part of the broad ligament between the uterine tube and the mesovarium.'),
+'Broad ligament of uterus':D('Double layer of peritoneum draped over the uterus and tubes, extending to the lateral pelvic walls. It contains the uterine tube, ovarian and round ligaments, the uterine vessels at its base, and the ureter passing beneath.'),
+'Round ligament of uterus':D('Cord from the uterine cornu through the deep inguinal ring and inguinal canal to the labium majus; helps maintain anteversion. It is the female counterpart of part of the gubernaculum.','Stretching in pregnancy causes sharp groin pain (round ligament pain).'),
+'Cardinal ligament':D('Transverse cervical ligament: condensed fascia from the cervix and upper vagina to the lateral pelvic wall; the main passive support of the uterus. The uterine vessels run in its upper border.','Weakening contributes to uterine prolapse.'),
+'Uterosacral ligament':D('Band from the cervix curving around the rectum to the front of the sacrum; with the cardinal ligament it holds the cervix up and back.'),
+'Uterovesical pouch':D('Shallow peritoneal recess between the uterus and the urinary bladder. Behind the uterus the deeper rectouterine pouch (of Douglas) is the lowest point of the peritoneal cavity when upright.'),
+'Uterine artery':A('Anterior division of the internal iliac artery','Uterus, cervix, upper vagina, and via anastomosis the uterine tube and ovary; runs in the base of the broad ligament and up the side of the uterus','About 2 cm lateral to the cervix it passes over the ureter ("water under the bridge"), where the ureter is at risk when the artery is clamped in hysterectomy.'),
+'Uterine vein':V('Uterine venous plexus in the broad ligament','Internal iliac vein'),
+'Mammary lobe':D('The adult breast contains about 15–20 lobes of glandular tissue, each drained by its own lactiferous duct, arranged radially around the nipple and embedded in fat.','Most breast cancers arise in the ducts and lobules; about 75% of lymph drains to the axillary nodes, so these are examined and sampled (sentinel node) in staging.'),
+'Main lactiferous duct':D('Each lobe drains through one lactiferous duct that opens on the nipple.'),
+'Lactiferous sinus':D('Dilated part of a lactiferous duct just deep to the areola where milk collects during lactation.'),
+'Nipple':D('Projection at the fourth intercostal space in the male and in many young women, pierced by the openings of the lactiferous ducts; contains smooth muscle and is richly innervated by the anterior and lateral cutaneous branches of the fourth intercostal nerve.','New nipple inversion or bloody discharge warrants investigation for underlying carcinoma.'),
+'Areola':D('Pigmented skin around the nipple containing areolar glands (Montgomery tubercles), sebaceous glands that enlarge in pregnancy.'),
+'Areolar tubercle':D('Small elevations on the areola produced by the areolar (Montgomery) glands.'),
+'Suspensory ligament of breast':D('Suspensory (Cooper) ligaments: fibrous bands from the deep fascia over pectoralis major through the breast to the dermis, supporting the glandular lobes.','A carcinoma that involves them pulls on the skin, producing dimpling.'),
+'Interlobar adipose tissue':D('Fat surrounding and separating the glandular lobes; it gives the breast most of its size and shape.'),
+'Ilium':D('Upper, wing-shaped part of the hip bone. In the female pelvis the iliac wings are flared and the greater pelvis is shallower.'),
+'Ischium':D('Posteroinferior part of the hip bone; its tuberosity bears weight in sitting. In the female pelvis the ischial spines are less prominent and further apart, widening the midpelvis for birth.'),
+'Pubis':D('Anterior part of the hip bone; the two pubic bones meet at the pubic symphysis. The female subpubic angle is wide (about 80–90°) compared with the narrower male angle (about 50–60°).'),
+});
+
+LESSONS.push({id:'female-pelvis',title:'Female pelvis and breast',model:'female',region:'pelvis',blurb:'Uterus, uterine tubes, ovaries and their ligaments, the uterine vessels, and the structure of the breast.',
+ intro:'This lesson uses the female reference model from the Human Reference Atlas. It shows the internal reproductive organs in position, the peritoneal folds and ligaments that support them, and the glandular structure of the breast.',
+ sections:[
+ {h:'Uterus and vagina',scene:{peel:3,glass:['skeleton'],region:'pelvis',view:'right'},body:`<p>The uterus has a [[Fundus of uterus|fundus]] above the tubal openings, a muscular [[Body of uterus|body]], a narrow [[Lower uterine segment]] and the [[Uterine cervix|cervix]], whose canal runs from the [[Internal cervical os|internal os]] to the [[External cervical os|external os]] in the [[Vagina]]. It normally tips forward over the [[Fundus of urinary bladder|bladder]], separated from it by the [[Uterovesical pouch]]; the [[Rectum]] lies behind.</p>`},
+ {h:'Uterine tubes and ovaries',scene:{peel:3,glass:['skeleton'],region:'pelvis',view:'front'},body:`<p>Each uterine tube runs from the uterine [[Cornua|cornu]] through the [[Isthmus of right uterine tube|isthmus]] and wide [[Ampulla of right uterine tube|ampulla]] to the funnel-shaped [[Infundibulum of right uterine tube|infundibulum]], fringed by [[Fimbria of right uterine tube|fimbriae]] that sweep over the ovary. The [[Right ovary|ovary]] hangs from the [[Right mesovarium|mesovarium]], is tethered to the uterus by the [[Right ovarian ligament|ovarian ligament]], and receives its vessels through the [[Suspensory ligament of right ovary|suspensory ligament]].</p>`},
+ {h:'Supporting ligaments',scene:{peel:3,glass:['skeleton'],region:'pelvis',view:'top'},body:`<p>The [[Broad ligament of uterus|broad ligament]] drapes peritoneum over the uterus and tubes, with the [[Right mesosalpinx|mesosalpinx]] beneath each tube. The [[Right round ligament of uterus|round ligament]] runs to the deep inguinal ring. The real support of the cervix comes from the [[Cardinal ligament]] and the [[Right uterosacral ligament|uterosacral ligaments]].</p>`},
+ {h:'Uterine vessels and the ureter',scene:{peel:3,sys:['arteries','veins'],glass:['skeleton'],region:'pelvis',view:'front'},body:`<p>The [[Right uterine artery|uterine artery]] reaches the side of the cervix in the base of the broad ligament, crossing above the [[Right ureter|ureter]] on the way. [[Right uterine vein|Uterine veins]] drain to the [[Internal iliac vein]].</p>`},
+ {h:'Breast',scene:{peel:1,region:'thorax',view:'front'},body:`<p>Each breast holds about 15–20 [[Mammary lobe|lobes]] embedded in [[Interlobar adipose tissue of right mammary gland|fat]]. Each lobe drains by a [[Main lactiferous duct|lactiferous duct]] that widens into a [[Lactiferous sinus]] before opening on the [[Right nipple|nipple]]. The [[Right female areola|areola]] carries [[Areolar tubercle|areolar tubercles]]. [[Suspensory ligament of right breast|Suspensory ligaments]] tie the gland to the skin and the fascia over pectoralis major.</p>`},
+ {h:'Bony pelvis',scene:{peel:4,region:'pelvis',view:'front'},body:`<p>The hip bone is formed by the [[Right ilium|ilium]], [[Right ischium|ischium]] and [[Right pubis|pubis]], joined behind to the [[Fused sacrum|sacrum]] and [[Coccyx]]. Compared with the male, the female pelvis has a rounder, wider inlet, a wider subpubic angle and ischial spines set further apart.</p>`},
+ ],
+ clin:[['Ectopic pregnancy','Most ectopic pregnancies implant in the ampulla of the uterine tube and can rupture, causing internal bleeding.'],['Ureteric injury in hysterectomy','The ureter passes just below the uterine artery beside the cervix and can be clamped or cut when the artery is ligated.']]});
 // ================= ENGINE =================
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -958,11 +1275,13 @@ const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOUCH=matchMedia('(pointer: coarse)').matches;
 
 const DEPTHS=[['Skin','#d4a285'],['Superficial muscles','#b03a33'],['Deep muscles','#7e2622'],['Organs & viscera','#c98f86'],['Skeleton','#e8ddc4']];
-const DEPTH_OF={skin:0,muscles_superficial:1,muscles_deep:2,organs:3,cns:3,ligaments:4,skeleton:4};
+const DEPTH_OF={skin:0,eyes:3,muscles_superficial:1,muscles_deep:2,organs:3,cns:3,ligaments:4,skeleton:4};
+const DEF_HIDE=new Set(['Cornea','Anterior chamber of eyeball','Anterior segment of eyeball','Right cornea','Left cornea','Aqueous humor of right eyeball','Aqueous humor of left eyeball','Right bulbar conjunctiva','Left bulbar conjunctiva','Palpebral conjunctiva of right upper eyelid','Palpebral conjunctiva of right lower eyelid','Palpebral conjunctiva of left upper eyelid','Palpebral conjunctiva of left lower eyelid','Right corneoscleral junction','Left corneoscleral junction']);
+const AOS={skin:.9,muscles_superficial:.85,muscles_deep:.85,skeleton:.8,organs:.7};
 const TOGGLE=new Set(['arteries','veins','nerves','lymph','fascia','cns','ligaments']);
 const SYSTEMS=[['arteries','Arteries','#c8222c'],['veins','Veins','#2e57a6'],['nerves','Nerves','#efc235'],['lymph','Lymph nodes','#6caf57'],['cns','Brain & spinal cord','#e2b8ae'],['ligaments','Ligaments & joints','#cfd3bf'],['fascia','Fascia & membranes','#e9e2cf']];
-const GHOST_OP={skin:.16,muscles_superficial:.14,muscles_deep:.14,organs:.2,skeleton:.2,ligaments:.15,cns:.2,fascia:.12,arteries:.3,veins:.3,nerves:.3,lymph:.3};
-const ROUGH={skin:.62,muscles_superficial:.5,muscles_deep:.5,organs:.42,cns:.55,skeleton:.72,ligaments:.55,fascia:.6,arteries:.38,veins:.38,nerves:.45,lymph:.5};
+const GHOST_OP={eyes:.2,skin:.16,muscles_superficial:.14,muscles_deep:.14,organs:.2,skeleton:.2,ligaments:.15,cns:.2,fascia:.12,arteries:.3,veins:.3,nerves:.3,lymph:.3};
+const ROUGH={eyes:.32,skin:.58,muscles_superficial:.5,muscles_deep:.5,organs:.42,cns:.55,skeleton:.72,ligaments:.55,fascia:.6,arteries:.38,veins:.38,nerves:.45,lymph:.5};
 const REGION_PRESETS=[
  ['all','Whole body',0x7ff],['headneck','Head & neck',3],['head','Head',1],['thorax','Thorax',4],['abdomen','Abdomen',8],['pelvis','Pelvis',16],['trunk','Trunk',28],
  ['upper','Upper limb',32|64|128],['arm','Shoulder & arm',32],['forearm','Forearm',64],['hand','Hand',128],
@@ -972,22 +1291,25 @@ const SIDE={both:3,right:1,left:2};
 const VIEWDIR={front:[0,0,1],back:[0,0,-1],right:[-1,0,0],left:[1,0,0],top:[0,1,.18],bottom:[0,-1,.18]};
 
 let THREE_, OrbitControls_;
-const E={man:null,L:{},order:[],ready:false,byName:new Map(),names:[]};
-function defaultState(){return {peel:0,ghost:true,sys:new Set(['cns','ligaments']),glass:new Set(),off:new Set(),region:'all',side:'both',isolate:null,isoLayers:null,selected:new Set(),hidden:new Set(),noLabel:false,noTip:false,noPick:false};}
+const EARLY={}; (()=>{ let w='male'; try{ w=localStorage.getItem('stratumModel')||'male'; }catch(e){} const u=(w==='female'?'models/female/':'models/')+'manifest.json'; EARLY[u]=fetch(u,{cache:'no-cache'}).catch(()=>null); })();
+const MODELS={male:{label:'Male',manifest:'models/manifest.json'},female:{label:'Female',manifest:'models/female/manifest.json'}};
+const E={man:null,L:{},order:[],ready:false,byName:new Map(),names:[],model:'male',gen:0};
+function defaultState(){return {peel:0,ghost:true,sys:new Set(['cns','ligaments']),glass:new Set(),off:new Set(),region:'all',side:'both',isolate:null,isoLayers:null,selected:new Set(),hidden:new Set(),noLabel:false,noTip:false,noPick:false,xray:false,removeMode:false};}
 let S=defaultState();
 
+let BASE_DPR=1,dprScale=1,lastFrame=0,slowAcc=0,idleSince=0,lastDprChange=0;
 let renderer,scene,camera,controls,pickRT,pickScene,canvas,stageEl,U,needs=true,tween=null,autoSpin=false,labelTarget=null;
 const V3=()=>new THREE_.Vector3();
 
 async function initEngine(){
   stageEl=$('#stage'); canvas=$('#gl');
-  const THREE=THREE_=await import('three');
+  const THREE=THREE_=await import('three'); await MeshoptDecoder.ready;
   ({OrbitControls:OrbitControls_}=await import('three/addons/controls/OrbitControls.js'));
   const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
   try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'}); }
   catch(e){ fail('WebGL could not be started on this device.'); throw e; }
   if(!renderer.capabilities.isWebGL2){ fail('This browser does not support WebGL 2. Update Safari or Chrome and try again.'); throw new Error('no webgl2'); }
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,TOUCH?1.75:2));
+  BASE_DPR=Math.min(devicePixelRatio||1,TOUCH?1.6:2); renderer.setPixelRatio(BASE_DPR);
   renderer.setClearColor(0x000000,0);
   scene=new THREE.Scene();
   const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(new RoomEnvironment(renderer),.04).texture;
@@ -1002,34 +1324,47 @@ async function initEngine(){
   controls.addEventListener('start',()=>{autoSpin=false;tween=null;$('#hint').style.display='none';});
   new ResizeObserver(resize).observe(stageEl);
   bindPointer(); loop();
-  // manifest
-  const res=await fetch('models/manifest.json'); if(!res.ok){fail('Could not load models/manifest.json. Upload the models folder next to index.html.');throw new Error('manifest');}
-  E.man=await res.json();
+  let want='male'; try{ want=localStorage.getItem('stratumModel')||'male'; }catch(e){}
+  await loadModel(MODELS[want]?want:'male');
+  frameRegion('all','front',true);
+}
+async function loadModel(sex){
+  E.gen++; const gen=E.gen; E.ready=false; queue.length=0;
+  for(const id of E.order){ const l=E.L[id]; if(l._res) l._res(); for(const o of [l.mesh,l.pick,l.hi]){ if(!o)continue; (o===l.pick?pickScene:scene).remove(o); } if(l.mesh){ l.mesh.geometry.dispose(); l.mat.dispose(); l.hi.material.dispose(); l.pick.material.dispose(); l.tex.dispose(); } }
+  E.L={}; E.order=[]; E.byName=new Map(); E.names=[]; E.skinMat=null; LINKRE=null; labelTarget=null;
+  const url=MODELS[sex].manifest; const res=(EARLY[url]&&await EARLY[url])||await fetch(url,{cache:'no-cache'}); delete EARLY[url];
+  if(!res.ok){fail('Could not load '+url+'. Upload the whole models folder (including models/female) next to index.html.');throw new Error('manifest');}
+  const man=await res.json(); if(gen!==E.gen) return;
+  E.man=man; E.model=sex; try{ localStorage.setItem('stratumModel',sex); }catch(e){}
   E.man.layers.forEach((d,i)=>{E.L[d.id]={def:d,i,status:'idle',mesh:null,pick:null,tex:null,data:null}; E.order.push(d.id);
     d.parts.forEach((p,j)=>{const k=d.id+':'+j; let a=E.byName.get(p[0]); if(!a){a=[];E.byName.set(p[0],a);E.names.push(p[0]);} a.push({layer:d.id,idx:j,key:k,side:p[1]});});});
   E.names.sort((a,b)=>a.localeCompare(b));
-  E.ready=true;
-  frameRegion('all','front',true);
+  S.selected=new Set(); S.hidden=new Set(); S.isolate=null;
+  E.ready=true; kbInit(); applyScene();
 }
 function fail(msg){$('#failMsg').textContent=msg;$('#fail').classList.add('on');}
-function resize(){ if(!renderer)return; const r=stageEl.getBoundingClientRect(); if(r.width<2||r.height<2)return; renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); req(); }
+function resize(){ if(!renderer)return; const r=stageEl.getBoundingClientRect(); if(r.width<2||r.height<2)return; renderer.setSize(r.width,r.height,false); stageEl.classList.toggle('narrow',r.width<640); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); req(); }
 function req(){needs=true;}
 
 // ---------- loading
-const queue=[]; let loadingNow=null;
+const queue=[]; let loadingNow=null; let LINKRE=null;
 function ensure(id){ const l=E.L[id]; if(!l||l.status!=='idle')return l&&l.promise; l.status='queued'; l.promise=new Promise(res=>{l._res=res;}); queue.push(id); pump(); return l.promise; }
 function prioritise(ids){ for(const id of ids){const i=queue.indexOf(id); if(i>0){queue.splice(i,1);queue.unshift(id);}} }
 async function pump(){
   if(loadingNow||!queue.length)return; const id=queue.shift(); loadingNow=id; const l=E.L[id]; l.status='loading';
-  const bar=$('#loadbar'),txt=$('#loadtxt'),fill=$('#loadfill'); bar.classList.add('on'); txt.textContent='Loading '+l.def.label.toLowerCase(); fill.style.width='0%';
+  const gen=E.gen; const bar=$('#loadbar'),txt=$('#loadtxt'),fill=$('#loadfill'); bar.classList.add('on'); txt.textContent='Loading '+l.def.label.toLowerCase(); fill.style.width='0%';
   try{
     const buf=await fetchLayer(l.def,p=>{fill.style.width=Math.round(p*100)+'%';});
-    build(l,buf); l.status='ready'; applyScene(); l._res();
+    if(gen!==E.gen){ loadingNow=null; pump(); return; }
+    build(l,buf);
+    try{ l.mesh.visible=true; if(renderer.extensions.has('KHR_parallel_shader_compile')) await Promise.race([renderer.compileAsync(l.mesh,camera,scene),new Promise(r=>setTimeout(r,1500))]); else renderer.compile(l.mesh,camera,scene); }catch(e){}
+    if(gen!==E.gen){ loadingNow=null; pump(); return; }
+    l.status='ready'; applyScene(); l._res();
   }catch(e){ console.error(e); l.status='error'; txt.textContent='Could not load '+l.def.label.toLowerCase(); setTimeout(()=>bar.classList.remove('on'),4000); loadingNow=null; pump(); return; }
   loadingNow=null; if(!queue.length) bar.classList.remove('on'); pump();
 }
 async function fetchLayer(def,onP){
-  const res=await fetch(def.file); if(!res.ok) throw new Error('HTTP '+res.status+' '+def.file);
+  const res=await fetch(def.file+(E.man.v?'?v='+E.man.v:'')); if(!res.ok) throw new Error('HTTP '+res.status+' '+def.file);
   const total=+res.headers.get('content-length')||def.bytes; let u8;
   if(res.body&&res.body.getReader){ const rd=res.body.getReader(),chunks=[]; let got=0; for(;;){const {done,value}=await rd.read(); if(done)break; chunks.push(value); got+=value.length; onP(Math.min(1,got/total));} u8=new Uint8Array(got); let o=0; for(const c of chunks){u8.set(c,o);o+=c.length;} }
   else u8=new Uint8Array(await res.arrayBuffer());
@@ -1040,39 +1375,52 @@ async function gunzip(u8){
   if('DecompressionStream' in window){ const s=new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip')); return new Uint8Array(await new Response(s).arrayBuffer()); }
   const pako=await import('https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.esm.mjs'); return pako.ungzip(u8);
 }
-function build(l,buf){
-  const THREE=THREE_, d=l.def, o=d.off, nv=d.nv;
-  const g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.BufferAttribute(new Uint16Array(buf,o[0],nv*3),3,true));
-  g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(buf,o[1],nv*3),3,true));
-  g.setAttribute('aReg',new THREE.BufferAttribute(new Uint8Array(buf,o[2],nv),1,false));
-  g.setAttribute('aPid',new THREE.BufferAttribute(new Uint16Array(buf,o[3],nv),1,false));
-  g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf,o[4],d.ni),1));
-  g.boundingSphere=new THREE.Sphere(new THREE.Vector3(.5,.5,.5),.9); g.boundingBox=new THREE.Box3(new THREE.Vector3(),new THREE.Vector3(1,1,1));
-  const n=d.parts.length; l.data=new Uint8Array(n*4);
-  l.tex=new THREE.DataTexture(l.data,n,1,THREE.RGBAFormat,THREE.UnsignedByteType); l.tex.colorSpace=THREE.SRGBColorSpace; l.tex.magFilter=l.tex.minFilter=THREE.NearestFilter; l.tex.generateMipmaps=false;
-  const uPart={value:l.tex};
+function makeMat(d,uPart,only){
+  const THREE=THREE_;
   const m=new THREE.MeshStandardMaterial({roughness:ROUGH[d.id]??.55,metalness:0,side:THREE.DoubleSide,envMapIntensity:.6});
   m.onBeforeCompile=sh=>{
-    Object.assign(sh.uniforms,{uPart,uReg:U.uReg,uSide:U.uSide,uHi:U.uHi});
+    Object.assign(sh.uniforms,{uPart,uReg:U.uReg,uSide:U.uSide,uHi:U.uHi,uAOs:{value:AOS[d.id]??0}});
     sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
-attribute float aPid; attribute float aReg; uniform sampler2D uPart; uniform int uReg; uniform int uSide; varying vec3 vPC; varying float vPS; varying float vVis;`)
+attribute float aPid; attribute float aReg; attribute float aAO; uniform sampler2D uPart; uniform int uReg; uniform int uSide; varying vec3 vPC; varying float vPS; varying float vVis; varying float vAO;`)
     .replace('#include <begin_vertex>',`#include <begin_vertex>
-vec4 pd=texelFetch(uPart,ivec2(int(aPid+.5),0),0); vPC=pd.rgb; vPS=pd.a;
+vec4 pd=texelFetch(uPart,ivec2(int(aPid+.5),0),0); vPC=pd.rgb; vPS=pd.a; vAO=aAO;
 int rc=int(aReg+.5); int rg=rc-(rc/16)*16; int sd=rc/16; bool ok=((uReg>>rg)&1)==1;
 if(sd==1) ok=ok&&((uSide&1)==1); else if(sd==2) ok=ok&&((uSide&2)==2);
 vVis=ok?1.0:0.0;`)
     .replace('#include <project_vertex>',`#include <project_vertex>
-if(pd.a<0.02) gl_Position=vec4(2.0,2.0,2.0,1.0);`);
+if(pd.a<0.02${only?' || !(pd.a>0.7&&pd.a<0.9)':''}) gl_Position=vec4(2.0,2.0,2.0,1.0);`);
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
-uniform vec3 uHi; varying vec3 vPC; varying float vPS; varying float vVis;`)
+uniform vec3 uHi; uniform float uAOs; varying vec3 vPC; varying float vPS; varying float vVis; varying float vAO;`)
     .replace('vec4 diffuseColor = vec4( diffuse, opacity );',`if(vVis<0.999) discard;
 vec3 bc=vPC; if(vPS>0.7&&vPS<0.9){ bc=mix(bc,uHi,0.45); } else if(vPS>0.3&&vPS<0.5){ float gg=dot(bc,vec3(.3,.59,.11)); bc=mix(vec3(gg),bc,.3)*.8; }
 vec4 diffuseColor=vec4(bc,opacity);`)
     .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
-if(vPS>0.7&&vPS<0.9) totalEmissiveRadiance+=uHi*0.28;`);
+if(vPS>0.7&&vPS<0.9) totalEmissiveRadiance+=uHi*0.28;`)
+    .replace('#include <aomap_fragment>',`#include <aomap_fragment>
+float aoS=mix(1.0,smoothstep(0.0,0.92,vAO),uAOs); reflectedLight.indirectDiffuse*=aoS; reflectedLight.indirectSpecular*=aoS; reflectedLight.directDiffuse*=mix(1.0,aoS,0.6); reflectedLight.directSpecular*=aoS;`);
   };
-  m.customProgramCacheKey=()=>'strat-'+d.id;
+  m.customProgramCacheKey=()=>'strat2-'+only;
+  return m;
+}
+function build(l,buf){
+  const THREE=THREE_, d=l.def, o=d.off, nv=d.nv;
+  const g=new THREE.BufferGeometry();
+  const u8=new Uint8Array(buf);
+  const P=new Uint8Array(nv*8); MeshoptDecoder.decodeVertexBuffer(P,nv,8,u8.subarray(o[0],o[0]+o[1]));
+  const Q=new Uint8Array(nv*8); MeshoptDecoder.decodeVertexBuffer(Q,nv,8,u8.subarray(o[2],o[2]+o[3]));
+  const I=new Uint32Array(d.ni); MeshoptDecoder.decodeIndexBuffer(new Uint8Array(I.buffer),d.ni,4,u8.subarray(o[4],o[4]+o[5]));
+  const ip=new THREE.InterleavedBuffer(new Uint16Array(P.buffer),4), iq=new THREE.InterleavedBuffer(new Int8Array(Q.buffer),8);
+  g.setAttribute('position',new THREE.InterleavedBufferAttribute(ip,3,0,true));
+  g.setAttribute('aPid',new THREE.InterleavedBufferAttribute(ip,1,3,false));
+  g.setAttribute('normal',new THREE.InterleavedBufferAttribute(iq,3,0,true));
+  g.setAttribute('aReg',new THREE.InterleavedBufferAttribute(iq,1,3,false));
+  g.setAttribute('aAO',new THREE.InterleavedBufferAttribute(iq,1,4,true));
+  g.setIndex(new THREE.BufferAttribute(I,1));
+  g.boundingSphere=new THREE.Sphere(new THREE.Vector3(.5,.5,.5),.9); g.boundingBox=new THREE.Box3(new THREE.Vector3(),new THREE.Vector3(1,1,1));
+  const n=d.parts.length; l.data=new Uint8Array(n*4);
+  l.tex=new THREE.DataTexture(l.data,n,1,THREE.RGBAFormat,THREE.UnsignedByteType); l.tex.colorSpace=THREE.SRGBColorSpace; l.tex.magFilter=l.tex.minFilter=THREE.NearestFilter; l.tex.generateMipmaps=false;
+  const uPart={value:l.tex};
+  const m=makeMat(d,uPart,0), hm=makeMat(d,uPart,1);
   const mesh=new THREE.Mesh(g,m); const lo=E.man.bbox[0],hi=E.man.bbox[1];
   mesh.position.set(lo[0],lo[1],lo[2]); mesh.scale.set(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2]); mesh.frustumCulled=false; mesh.renderOrder=DEPTH_OF[d.id]??2; mesh.visible=false;
   const pm=new THREE.ShaderMaterial({uniforms:{uPart,uReg:U.uReg,uSide:U.uSide,uLayer:{value:l.i+1}},side:THREE.DoubleSide,
@@ -1084,7 +1432,8 @@ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); if(pd.a<0.02) g
 void main(){ if(vVis<0.999) discard; float id=floor(vId+.5); gl_FragColor=vec4(uLayer/255.,floor(id/256.)/255.,mod(id,256.)/255.,1.0); }`});
   const pmesh=new THREE.Mesh(g,pm); pmesh.position.copy(mesh.position); pmesh.scale.copy(mesh.scale); pmesh.frustumCulled=false; pmesh.visible=false;
   if(d.id==='skin'){ m.polygonOffset=true; m.polygonOffsetFactor=-1; E.skinMat=m; }
-  scene.add(mesh); pickScene.add(pmesh); l.mesh=mesh; l.pick=pmesh; l.mat=m;
+  const hiM=new THREE.Mesh(g,hm); hiM.position.copy(mesh.position); hiM.scale.copy(mesh.scale); hiM.frustumCulled=false; hiM.renderOrder=60; hiM.visible=false;
+  scene.add(mesh); scene.add(hiM); pickScene.add(pmesh); l.mesh=mesh; l.pick=pmesh; l.mat=m; l.hi=hiM;
   paintLayer(l);
 }
 
@@ -1092,6 +1441,7 @@ void main(){ if(vVis<0.999) discard; float id=floor(vId+.5); gl_FragColor=vec4(u
 function layerMode(id){
   if(S.off.has(id)) return 'off';
   if(S.isolate){ if(S.isoLayers.has(id)) return 'solid'; return (id==='skeleton')?'ghost':'off'; }
+  if(S.peel===0&&id!=='skin'&&id!=='eyes'&&!S.xray&&!S.glass.has('skin')&&!S.off.has('skin')&&S.region==='all'&&S.side==='both'&&![...S.hidden].some(k=>k.startsWith('skin:'))) return 'off';
   if(TOGGLE.has(id)&&!S.sys.has(id)) return 'off';
   const d=DEPTH_OF[id]; let m;
   if(d===undefined) m='solid'; else if(d>=S.peel) m='solid'; else if(S.ghost&&d===S.peel-1&&id!=='cns'&&id!=='ligaments') m='ghost'; else m='off';
@@ -1102,8 +1452,8 @@ function paintLayer(l){
   if(!l.data)return; const parts=l.def.parts, id=l.def.id;
   for(let i=0;i<parts.length;i++){
     const c=parts[i][4], k=id+':'+i; let a=255;
-    if(S.isolate) a=S.isolate.has(k)?255:0; else if(S.hidden.has(k)) a=0;
-    if(a&&S.selected.has(k)) a=204;
+    if(S.isolate) a=S.isolate.has(k)?255:0; else if(S.hidden.has(k)||DEF_HIDE.has(parts[i][0])) a=0;
+    if(S.selected.has(k)) a=204;
     l.data[i*4]=(c>>16)&255; l.data[i*4+1]=(c>>8)&255; l.data[i*4+2]=c&255; l.data[i*4+3]=a;
   }
   l.tex.needsUpdate=true; req();
@@ -1112,20 +1462,25 @@ function paintAll(){ for(const id of E.order) paintLayer(E.L[id]); }
 function applyScene(){
   if(!E.ready)return;
   U.uReg.value=RP[S.region]?RP[S.region].mask:0x7ff; U.uSide.value=SIDE[S.side]||3;
-  const need=[];
+  const need=[]; const xr=S.xray&&S.selected.size>0; const selL=new Set([...S.selected].map(k=>k.split(':')[0]));
   for(const id of E.order){
-    const l=E.L[id], mode=layerMode(id);
+    const l=E.L[id]; let mode=layerMode(id);
+    if(xr){ if(selL.has(id)&&mode==='off') mode='ghost'; if(mode==='solid') mode='ghost'; }
     if(mode!=='off'&&l.status==='idle') need.push(id);
     if(mode!=='off'&&(l.status==='idle'||l.status==='queued')) ensure(id);
     if(!l.mesh) continue;
     l.mesh.visible=mode!=='off'; l.pick.visible=mode==='solid';
     const ghost=mode==='ghost', m=l.mat;
     if(m.transparent!==ghost){ m.transparent=ghost; m.depthWrite=!ghost; m.needsUpdate=true; }
-    m.opacity=ghost?(GHOST_OP[id]||.2):1;
+    m.opacity=ghost?(xr?Math.min(.1,GHOST_OP[id]||.1):(GHOST_OP[id]||.2)):1;
+    l.hi.visible=xr&&selL.has(id); if(xr) l.pick.visible=false;
   }
   prioritise(need); req(); syncUI();
 }
 function prefetch(ids){ for(const id of ids) ensure(id); }
+function idlePrefetch(ids){ const c=navigator.connection; if(c&&(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||'')))return; const gen=E.gen;
+  const go=()=>{ if(gen!==E.gen)return; if(queue.length||loadingNow){ setTimeout(go,700); return; } const id=ids.find(i=>E.L[i]&&E.L[i].status==='idle'); if(!id)return; ensure(id); setTimeout(go,300); };
+  setTimeout(()=>(window.requestIdleCallback||(f=>setTimeout(f,1)))(go,{timeout:3000}),1200); }
 
 // ---------- camera
 function regionBox(reg,side){
@@ -1162,6 +1517,9 @@ function loop(){
     camera.position.lerpVectors(tween.p0,tween.p1,e); controls.target.lerpVectors(tween.t0v,tween.t1,e); if(t>=1)tween=null; moving=true; }
   if(autoSpin&&!REDUCED){ controls.autoRotate=true; controls.autoRotateSpeed=.55; } else controls.autoRotate=false;
   if(controls.update()) moving=true;
+  const now=performance.now(), dt=now-lastFrame; lastFrame=now;
+  if(moving){ idleSince=now; if(dt>0&&dt<250){ slowAcc=slowAcc*.85+(dt>22?.15:0); if(slowAcc>.55&&dprScale>.5&&now-lastDprChange>400){ dprScale=Math.max(.5,dprScale-.15); renderer.setPixelRatio(BASE_DPR*dprScale); lastDprChange=now; slowAcc=0; } } }
+  else if(dprScale<1&&now-idleSince>220){ dprScale=1; renderer.setPixelRatio(BASE_DPR); needs=true; slowAcc=0; }
   if(moving||needs){ if(E.skinMat){ const z=camera.position.distanceTo(controls.target)+.2; E.skinMat.polygonOffsetUnits=-Math.min(30000,.005/(z*z/(camera.near*16777216))); } renderer.render(scene,camera); needs=false; placeLabel(); }
 }
 function pickAt(cx,cy){
@@ -1178,17 +1536,25 @@ function bindPointer(){
   canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:performance.now()};});
   canvas.addEventListener('pointerup',e=>{
     if(!down)return; const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y); const dt=performance.now()-down.t; down=null;
-    if(moved>6||dt>600||S.noPick)return; const h=pickAt(e.clientX,e.clientY);
+    if(moved>6||dt>600)return;
+    if(S.removeMode){ const h=pickAt(e.clientX,e.clientY); if(h&&!S.selected.has(h.key)){ S.hidden.add(h.key); paintAll(); onRemoved(h); } return; }
+    if(S.noPick)return; const h=pickAt(e.clientX,e.clientY);
     if(h){ select([h],{name:h.name}); onPicked(h); } else { clearSelection(); onPicked(null); }
   });
+  let hoverT=0;
   canvas.addEventListener('pointermove',e=>{
+    clearTimeout(hoverT);
     if(TOUCH||e.buttons||S.noTip){tip.style.display='none';return;}
-    const now=performance.now(); if(now-lastHover<90)return; lastHover=now;
+    if(tip.style.display==='block'){ const r=stageEl.getBoundingClientRect(); tip.style.left=(e.clientX-r.left)+'px'; tip.style.top=(e.clientY-r.top)+'px'; }
+    const cx=e.clientX, cy=e.clientY; hoverT=setTimeout(()=>hoverPick(cx,cy),110);
+  });
+  function hoverPick(cx,cy){ const e={clientX:cx,clientY:cy};
     const h=pickAt(e.clientX,e.clientY); const r=stageEl.getBoundingClientRect();
     if(h){ tip.textContent=h.name+(h.side==='R'?' (right)':h.side==='L'?' (left)':''); tip.style.left=(e.clientX-r.left)+'px'; tip.style.top=(e.clientY-r.top)+'px'; tip.style.display='block'; canvas.style.cursor='pointer'; }
     else { tip.style.display='none'; canvas.style.cursor=''; }
-  });
-  canvas.addEventListener('pointerleave',()=>{tip.style.display='none';});
+  }
+  canvas.addEventListener('pointerleave',()=>{clearTimeout(hoverT);tip.style.display='none';});
+  canvas.addEventListener('dblclick',e=>{ const h=pickAt(e.clientX,e.clientY); if(!h)return; const [lo,hi]=partsBox([h]); flyTo(lo,hi,null,{pad:2.6,minDist:.2}); });
   $$('#views button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 }
 function placeLabel(){
@@ -1197,7 +1563,7 @@ function placeLabel(){
   if(v.z>1){el.style.display='none';return;}
   const r=canvas.getBoundingClientRect(); el.style.left=((v.x+1)/2*r.width)+'px'; el.style.top=((1-v.y)/2*r.height)+'px'; el.style.display='block';
 }
-let onPicked=()=>{};
+let onPicked=()=>{}; let onRemoved=()=>{};
 
 // ---------- selection
 function visibleHits(hits){ const sm=SIDE[S.side]||3, mask=RP[S.region]?.mask??0x7ff;
@@ -1215,7 +1581,7 @@ function exposeFor(hits){
   let peel=null;
   for(const id of lids){ const d=DEPTH_OF[id];
     if(id==='cns'){ S.sys.add('cns'); S.glass.add('skeleton'); S.off.delete('skeleton'); peel=Math.max(peel??0,3); }
-    else if(d!==undefined){ if(TOGGLE.has(id))S.sys.add(id); peel=peel===null?d:Math.min(peel,d); if(id==='organs'){ S.glass.add('skeleton'); } }
+    else if(d!==undefined){ if(TOGGLE.has(id))S.sys.add(id); peel=peel===null?d:Math.min(peel,d); if(id==='organs'||id==='eyes'){ S.glass.add('skeleton'); } }
     else { S.sys.add(id); if(id!=='fascia') peel=Math.max(peel??3,3); else peel=Math.min(peel??1,1); }
     S.off.delete(id);
   }
@@ -1240,12 +1606,14 @@ function showHidden(){ S.hidden=new Set(); paintAll(); applyScene(); }
 
 // ---------- knowledge base lookup
 const norm=n=>n.toLowerCase().replace(/\((?!(?:i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii|c1|c2)\))[^)]*\)/g,'').replace(/\b(muscles?)\b/g,'').replace(/\s+/g,' ').trim();
-let KBN=null, KBKEYS=null, LINKRE=null, LINKMAP=null;
+let KBN=null, KBKEYS=null, LINKMAP=null;
 function kbInit(){ KBN={}; for(const [k,v] of Object.entries(KB)){ KBN[norm(k)]={...v,title:k}; } KBKEYS=Object.keys(KBN).sort((a,b)=>b.length-a.length);
   const ln=E.names.filter(n=>/nerve|artery|vein|arch|trunk of brachial|cord of brachial/i.test(n)&&n.length>7).sort((a,b)=>b.length-a.length);
   LINKMAP=new Map(ln.map(n=>[n.toLowerCase(),n])); LINKRE=new RegExp('\\b('+ln.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','gi'); }
 function kbFor(name){ if(!KBN)kbInit(); const n=norm(name); if(KBN[n])return {e:KBN[n],exact:true};
-  for(const k of KBKEYS){ if(k.length>5&&(' '+n+' ').includes(' '+k+' '))return {e:KBN[k],exact:false}; } return null; }
+  const n2=n.replace(/^(left|right) /,''); if(KBN[n2])return {e:KBN[n2],exact:true};
+  const n3=n.replace(/\b(left|right|female) /g,'');
+  for(const q of [n,n3]) for(const k of KBKEYS){ if(k.length>5&&(' '+q+' ').includes(' '+k+' '))return {e:KBN[k],exact:false}; } return null; }
 function linkify(t,self){ if(!t)return ''; if(!LINKRE)kbInit(); return esc(t).replace(LINKRE,m=>{const real=LINKMAP.get(m.toLowerCase()); if(!real||real===self)return m; return `<button class="linkish" data-s="${esc(real)}">${m}</button>`;}); }
 const LAYERLBL=id=>E.L[id]?.def.label||id;
 function regionsOf(mask){ return E.man.regions.filter((r,i)=>(mask>>i)&1); }
@@ -1267,7 +1635,7 @@ function infoHTML(name){
 }
 // ================= UI =================
 const CREDITS=`<p><b>Stratum Anatomy</b> is an educational tool, not a clinical reference. Always confirm details against your course texts.</p>
-<p>3D models: <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0), itself built on <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a> © The Database Center for Life Science (CC BY 4.0). Skin, hair and lips from BodyParts3D 4.0, warped onto the Z-Anatomy skeleton. Geometry was simplified and re-packed for the browser; the files in <code>/models</code> are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The model is a single adult male reference body and does not show every structure or normal variation. Rendering by three.js (MIT).</p>`;
+<p>3D models: <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0), itself built on <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a> © The Database Center for Life Science (CC BY 4.0). Skin, hair and lips from BodyParts3D 4.0, warped onto the Z-Anatomy skeleton. Female model: <a href="https://humanatlas.io/" target="_blank" rel="noopener">Human Reference Atlas</a> united female reference v1.5 (HuBMAP, CC BY 4.0), with pregnancy structures removed and meshes simplified; her hair, eyebrows, eyelids and lip colour were modelled for this site. Geometry was simplified and re-packed for the browser; the files in <code>/models</code> are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Each model is a single adult reference body and does not show every structure or normal variation; the female dataset covers fewer systems than the male. Rendering by three.js (MIT).</p>`;
 const pageState={};
 let current=null;
 
@@ -1277,6 +1645,34 @@ function setScene(o){ // o: {peel,sys,glass,off,region,side,ghost}
   if(o.region)S.region=o.region; if(o.side)S.side=o.side; if(o.ghost!==undefined)S.ghost=o.ghost; S.isolate=null;
   applyScene();
 }
+
+function sceneForTarget(name){
+  const hits=E.byName.get(name)||[]; const id=hits[0]?.layer;
+  const base={ghost:false,glass:[],off:[],sys:['cns'],region:'all',side:'both'};
+  const m={skin:{peel:0},muscles_superficial:{peel:1},muscles_deep:{peel:2},fascia:{peel:1,sys:['fascia','cns']},
+    skeleton:{peel:4,sys:[],off:['ligaments']},ligaments:{peel:4,sys:['ligaments']},organs:{peel:3,sys:[],glass:['skeleton']},
+    cns:{peel:3,sys:['cns'],glass:['skeleton']},eyes:{peel:3,sys:[],glass:['skeleton']},arteries:{peel:3,sys:['arteries'],off:['organs']},veins:{peel:3,sys:['veins'],off:['organs']},
+    nerves:{peel:3,sys:['nerves'],off:['organs']},lymph:{peel:3,sys:['lymph'],off:['organs']}}[id]||{};
+  return {...base,...m};
+}
+function syncVtools(){
+  const v=$('#vtools'); if(!v)return;
+  v.querySelector('[data-vt="xray"]').setAttribute('aria-pressed',!!S.xray);
+  v.querySelector('[data-vt="xray"]').disabled=!S.selected.size;
+  v.querySelector('[data-vt="remove"]').setAttribute('aria-pressed',!!S.removeMode);
+  const r=v.querySelector('[data-vt="restore"]'); r.disabled=!S.hidden.size; r.textContent=S.hidden.size?`Restore (${S.hidden.size})`:'Restore';
+  $('#modeNote').classList.toggle('on',!!S.removeMode);
+}
+let XRAY_PREF=false;
+function bindVtools(){
+  $('#vtools').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; const t=b.dataset.vt;
+    if(t==='xray'){ S.xray=!S.xray; XRAY_PREF=S.xray; applyScene(); }
+    else if(t==='remove'){ S.removeMode=!S.removeMode; }
+    else if(t==='restore'){ S.hidden=new Set(); paintAll(); applyScene(); }
+    syncVtools(); });
+  onRemoved=()=>{ syncVtools(); syncUI(); };
+}
+function coverageNote(){ return E.model==='female'?`<p class="covnote">The female model comes from the Human Reference Atlas. It has skin, breasts, eyes, brain and spinal cord, heart, lungs, abdominal and pelvic organs, the spine, hip bones and knees, plus the vessels that dataset models. It does not include the skull, ribs, arm or foot bones, most muscles, or limb nerves, because no open female dataset with those exists yet.</p>`:''; }
 
 // ---------- tool pages (explore + neuro)
 function toolHTML(mode){
@@ -1338,11 +1734,12 @@ function bindTool(root,mode){
 }
 function showInfo(name){
   const root=current&&$('#tool-'+current); if(!root||!root.innerHTML)return;
-  $('[data-info]',root).innerHTML=name?infoHTML(name):'<p class="empty">Tap or click any structure on the model to identify it. Search to jump straight to one.</p>';
+  $('[data-info]',root).innerHTML=name?infoHTML(name):coverageNote()+'<p class="empty">Tap or click any structure on the model to identify it. Search to jump straight to one.</p>';
   syncUI();
   if(name&&matchMedia('(max-width:900px)').matches&&root._setTab) root._setTab('info');
 }
 function syncUI(){
+  syncVtools();
   const root=current&&$('#tool-'+current); if(!root||!root.innerHTML)return;
   $$('[data-peel]',root).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.peel===S.peel));
   const g=$('[data-ghost]',root); if(g)g.checked=S.ghost;
@@ -1373,13 +1770,14 @@ function openCmd(){ $('#cmd').classList.add('on'); const i=$('#cmdInput'); i.val
 function closeCmd(){ $('#cmd').classList.remove('on'); }
 
 // ---------- lessons
-function lessonCount(ls){ const m=RP[ls.region].mask; let n=new Set(); for(const id of E.order){ for(const p of E.L[id].def.parts) if(p[5]&m) n.add(p[0]); } return n.size; }
-function regionListHTML(){ return LESSONS.map(ls=>`<a href="#/atlas/${ls.id}"><b>${esc(ls.title)}</b><em>${E.ready?lessonCount(ls).toLocaleString()+' structures':''}</em><small>${esc(ls.blurb)}</small></a>`).join(''); }
-function renderLesson(id){
+function lessonCount(ls){ const s=ls.body_count; return s; }
+function regionListHTML(){ return LESSONS.map(ls=>`<a href="#/atlas/${ls.id}"><b>${esc(ls.title)}${ls.model==='female'?'<span class="tag">Female model</span>':''}</b><em>${(ls.sections.map(s=>s.body).join('').match(/\[\[/g)||[]).length} linked structures</em><small>${esc(ls.blurb)}</small></a>`).join(''); }
+async function renderLesson(id){
   const i=LESSONS.findIndex(l=>l.id===id); const ls=LESSONS[i]; if(!ls){location.hash='#/atlas';return;}
+  const need=ls.model||'male'; if(E.model!==need){ await switchModel(need,true); }
   const chip=s=>s.replace(/\[\[(.+?)\]\]/g,(m,x)=>{const [n,l]=x.split('|'); return `<button class="s" data-s="${esc(n)}">${esc(l||n)}</button>`;});
   const prev=LESSONS[i-1], next=LESSONS[i+1];
-  $('#lessonBody').innerHTML=`<p class="crumb"><a href="#/atlas">Atlas</a> / ${esc(ls.title)}</p><h1>${esc(ls.title)}</h1><p class="intro">${esc(ls.intro)}</p>
+  $('#lessonBody').innerHTML=`<p class="crumb"><a href="#/atlas">Atlas</a> / ${esc(ls.title)}<span class="tag">${need==='female'?'Female model':'Male model'}</span></p><h1>${esc(ls.title)}</h1><p class="intro">${esc(ls.intro)}</p>
    ${ls.sections.map((s,k)=>`<section><h2>${esc(s.h)}<button class="show3d" data-sec="${k}">Show in 3D</button></h2>${chip(s.body)}</section>`).join('')}
    ${ls.clin?`<section><h2>Clinical notes</h2>${ls.clin.map(c=>`<div class="clin"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join('')}</section>`:''}
    <div class="next">${prev?`<a class="btn" href="#/atlas/${prev.id}">${esc(prev.title)}</a>`:'<span></span>'}${next?`<a class="btn primary" href="#/atlas/${next.id}">${esc(next.title)}</a>`:''}</div>`;
@@ -1405,19 +1803,17 @@ function lessonInfo(name){
 const QZ={region:'lower',type:'muscles',score:0,streak:0,best:+(()=>{try{return localStorage.getItem('stratumBest')||0}catch(e){return 0}})(),answer:null,locked:false};
 const QTYPES=[['muscles','Muscles',['muscles_superficial','muscles_deep']],['skeleton','Bones',['skeleton']],['nerves','Nerves',['nerves']],['arteries','Arteries',['arteries']],['veins','Veins',['veins']]];
 function quizPool(){ const t=QTYPES.find(x=>x[0]===QZ.type), m=RP[QZ.region].mask, out=new Map();
-  for(const id of t[2]) E.L[id].def.parts.forEach((p,j)=>{ const b=p[3], diag=Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2]); if(!(p[5]&m)||diag<.012)return; if(!out.has(p[0])) out.set(p[0],{name:p[0],layer:id}); });
+  for(const id of t[2]) E.L[id]?.def.parts.forEach((p,j)=>{ const b=p[3], diag=Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2]); if(!(p[5]&m)||diag<.012||DEF_HIDE.has(p[0]))return; if(!out.has(p[0])) out.set(p[0],{name:p[0],layer:id}); });
   return [...out.values()]; }
 async function quizNext(){
   const pool=quizPool(); $('#qFeedback').innerHTML=''; QZ.locked=false;
   if(pool.length<4){ $('#qOpts').innerHTML='<p class="empty">Not enough structures of this type in this region. Pick another combination.</p>'; return; }
   const ans=pool[Math.floor(Math.random()*pool.length)]; QZ.answer=ans.name;
   const opts=[ans.name]; while(opts.length<4){ const o=pool[Math.floor(Math.random()*pool.length)].name; if(!opts.includes(o))opts.push(o); } opts.sort(()=>Math.random()-.5);
-  const t=QTYPES.find(x=>x[0]===QZ.type);
-  const peel={muscles:ans.layer==='muscles_deep'?2:1,skeleton:4,nerves:3,arteries:3,veins:3}[QZ.type];
-  setScene({peel,ghost:false,sys:QZ.type==='skeleton'?[]:['cns',...(t[2][0].startsWith('muscles')?[]:t[2])],glass:[],off:QZ.type==='skeleton'?['ligaments']:['organs'].filter(()=>QZ.type!=='muscles'),region:QZ.region,side:'both'});
+  S.hidden=new Set(); S.selected=new Set(); setScene(sceneForTarget(ans.name)); S.xray=XRAY_PREF;
   S.noLabel=true; const hits=E.byName.get(ans.name);
   await Promise.all([...new Set(hits.map(h=>h.layer))].map(id=>ensure(id)||E.L[id].promise));
-  select(hits,{name:ans.name}); const vh=visibleHits(hits); const [lo,hi]=partsBox(vh); flyTo(lo,hi,null,{pad:3.2,minDist:.35});
+  select(hits,{name:ans.name}); applyScene(); const vh=visibleHits(hits); const [lo,hi]=partsBox(vh); flyTo(lo,hi,null,{pad:3.2,minDist:.35});
   $('#qOpts').innerHTML=opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('');
 }
 function quizAnswer(b){
@@ -1438,26 +1834,116 @@ function bindQuiz(){
   $('#qNext').onclick=quizNext; $('#qBest').textContent=QZ.best; sync();
 }
 
+// ---------- exams
+const EX_TYPES=[['muscles','Muscles',['muscles_superficial','muscles_deep']],['skeleton','Bones',['skeleton']],['ligaments','Ligaments & joints',['ligaments']],['nerves','Nerves',['nerves']],['arteries','Arteries',['arteries']],['veins','Veins',['veins']],['organs','Organs',['organs','eyes']],['cns','Brain & spinal cord',['cns']]];
+const EX_REGIONS=['headneck','thorax','abdomen','pelvis','upper','hand','lower','foot'];
+const EX={mode:'random',qs:[],i:0,res:[],revealed:false,prev:new Set(),regions:new Set(EX_REGIONS),types:new Set(EX_TYPES.map(t=>t[0])),done:false};
+function exHist(){ try{return JSON.parse(localStorage.getItem('stratumExams')||'[]')}catch(e){return []} }
+function exPool(regionMask,types){
+  const out=new Map();
+  for(const [tid,,layers] of EX_TYPES){ if(!types.has(tid))continue;
+    for(const id of layers){ const l=E.L[id]; if(!l)continue;
+      l.def.parts.forEach(p=>{ const b=p[3], diag=Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2]); if(!(p[5]&regionMask)||diag<.012||DEF_HIDE.has(p[0]))return;
+        const key=p[0].replace(/^(Left|Right) /,''); if(!out.has(key)) out.set(key,{name:p[0],type:tid,kb:!!kbFor(p[0]),size:diag}); }); } }
+  return [...out.values()];
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function makeExam(pool,n=25){
+  const byType=new Map(); for(const q of shuffle(pool.slice())){ if(!byType.has(q.type))byType.set(q.type,[]); byType.get(q.type).push(q); }
+  const score=q=>(EX.prev.has(q.name)?4:0)+(q.kb?0:2)+(q.size<.025?1:0)+Math.random()*1.5;
+  for(const [t,arr] of byType){ arr.forEach(q=>q._s=score(q)); arr.sort((a,b)=>a._s-b._s); }
+  const out=[]; const types=[...byType.keys()];
+  while(out.length<n&&types.some(t=>byType.get(t).length)){ for(const t of shuffle(types.slice())){ const a=byType.get(t); if(a.length&&out.length<n) out.push(a.shift().name); } }
+  return shuffle(out);
+}
+function exMask(){ return [...EX.regions].reduce((m,r)=>m|RP[r].mask,0); }
+function exStart(mode){
+  EX.mode=mode; const pool=mode==='random'?exPool(0x7ff,new Set(EX_TYPES.map(t=>t[0]))):exPool(exMask(),EX.types);
+  if(pool.length<5){ $('#exPanel').innerHTML=`<p class="empty">Only ${pool.length} structures match that selection in the ${E.model} model. Add more regions or structure types.</p>`; return; }
+  EX.qs=makeExam(pool,25); EX.i=0; EX.res=[]; EX.done=false; EX.prev=new Set(EX.qs); exQuestion();
+}
+async function exQuestion(){
+  EX.revealed=false; const name=EX.qs[EX.i]; const n=EX.qs.length;
+  $('#exPanel').innerHTML=`<div class="ex-count">${EX.mode==='random'?'Random exam':'Custom exam'} · Question ${EX.i+1} of ${n}</div><div class="ex-prog"><i style="width:${EX.i/n*100}%"></i></div>
+    <p class="quiz-q">Name the highlighted structure</p><p class="help" style="color:var(--muted);font-size:14px;margin:-6px 0 14px">Recall it, then reveal. If something is in the way, use See-through or Remove parts on the model.</p>
+    <button class="btn primary ex-big" id="exReveal">Reveal answer</button><div id="exAns"></div>`;
+  $('#exReveal').onclick=exReveal;
+  S.hidden=new Set(); S.selected=new Set(); setScene(sceneForTarget(name)); S.xray=XRAY_PREF; S.noLabel=true;
+  const hits=E.byName.get(name); await Promise.all([...new Set(hits.map(h=>h.layer))].map(id=>ensure(id)||E.L[id].promise));
+  if(EX.qs[EX.i]!==name)return;
+  select(hits,{name}); applyScene(); syncVtools(); const [lo,hi]=partsBox(visibleHits(hits)); flyTo(lo,hi,null,{pad:3.2,minDist:.35});
+}
+function exReveal(){
+  if(EX.revealed)return; EX.revealed=true; const name=EX.qs[EX.i]; S.noLabel=false; req();
+  const hits=E.byName.get(name); const h=hits[0]; const p=E.L[h.layer].def.parts[h.idx]; let mask=0; hits.forEach(x=>mask|=E.L[x.layer].def.parts[x.idx][5]);
+  const k=kbFor(name); let line=''; if(k){const e=k.e; line=e.t==='m'?[e.n&&('Innervation: '+e.n),e.a&&('Action: '+e.a)].filter(Boolean).join(' · '):e.t==='n'?('Supplies: '+(e.s||'')):e.t==='a'?(e.s||''):e.t==='v'?('Drains into: '+(e.to||'')):(e.d||'');}
+  $('#exReveal').remove();
+  $('#exAns').innerHTML=`<div class="ex-answer"><b>${esc(name)}</b><span>${esc(LAYERLBL(h.layer))} · ${esc(regionsOf(mask).join(', '))}</span>${line?`<p>${esc(line)}</p>`:''}</div>
+    <p style="margin:0 0 8px;font-weight:600;font-size:14px">Did you name it correctly?</p><div class="ex-grade"><button class="btn ok" data-g="1">I got it</button><button class="btn no" data-g="0">I missed it</button></div>`;
+  $('#exAns').onclick=e=>{ const b=e.target.closest('[data-g]'); if(!b)return; EX.res.push({name,ok:b.dataset.g==='1'}); EX.i++; if(EX.i>=EX.qs.length) exFinish(); else exQuestion(); };
+}
+function exFinish(){
+  EX.done=true; const ok=EX.res.filter(r=>r.ok).length, n=EX.res.length, pct=Math.round(ok/n*100);
+  const h=exHist(); h.unshift({ok,n,mode:EX.mode,model:E.model,t:Date.now()}); try{localStorage.setItem('stratumExams',JSON.stringify(h.slice(0,12)))}catch(e){}
+  const missed=EX.res.filter(r=>!r.ok);
+  clearSelection(); S.noLabel=false;
+  $('#exPanel').innerHTML=`<div class="ex-count">Exam complete</div><div class="ex-score">${ok}/${n}</div><p style="margin:0 0 12px;color:var(--ink-2)">${pct}% identified correctly.</p>
+    ${missed.length?`<h3 style="font-size:14px;margin:14px 0 4px">To review (${missed.length})</h3><ul class="missed">${missed.map(r=>`<li><button data-s="${esc(r.name)}">${esc(r.name)}</button></li>`).join('')}</ul>`:'<p>No misses. Well done.</p>'}
+    <div class="stack-btns"><button class="btn primary" id="exNext">Start the next ${EX.mode==='random'?'random':'custom'} exam</button>${missed.length?'<button class="btn" id="exRetry">Retake only the missed ones</button>':''}</div>`;
+  $('#exNext').onclick=()=>exStart(EX.mode);
+  const rt=$('#exRetry'); if(rt) rt.onclick=()=>{ EX.qs=shuffle(missed.map(r=>r.name)); EX.i=0; EX.res=[]; exQuestion(); };
+  $('#exPanel .missed').onclick=async e=>{ const b=e.target.closest('[data-s]'); if(!b)return; setScene(sceneForTarget(b.dataset.s)); S.xray=XRAY_PREF; await selectName(b.dataset.s,{expose:false}); applyScene(); };
+  renderExHist();
+}
+function renderExHist(){ const h=exHist(); $('#exHist').innerHTML=h.length?h.map(r=>`<li><span>${r.mode==='random'?'Random':'Custom'} · ${r.model==='female'?'F':'M'} · ${new Date(r.t).toLocaleDateString()}</span><b>${r.ok}/${r.n}</b></li>`).join(''):'<li><span>No exams yet</span></li>'; }
+function bindExam(){
+  $('#exRegions').innerHTML=EX_REGIONS.map(r=>`<button data-r="${r}">${RP[r].label}</button>`).join('');
+  $('#exTypes').innerHTML=EX_TYPES.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
+  const sync=()=>{ $$('#exMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===EX.mode));
+    $('#exBuilder').hidden=EX.mode!=='custom';
+    $('#exModeHelp').textContent=EX.mode==='random'?'25 structures drawn from every region and tissue type. A fresh set is generated each time you finish.':'Choose the regions and structure types to test. Each exam draws up to 25 from your selection.';
+    $$('#exRegions button').forEach(b=>b.setAttribute('aria-pressed',EX.regions.has(b.dataset.r)));
+    $$('#exTypes button').forEach(b=>b.setAttribute('aria-pressed',EX.types.has(b.dataset.t)));
+    if(E.ready){ const n=exPool(exMask(),EX.types).length; $('#exAvail').textContent=`${n} structures available in this selection (${E.model} model).`; } };
+  $('#exMode').onclick=e=>{const b=e.target.closest('button'); if(!b)return; EX.mode=b.dataset.v; sync(); if(EX.mode==='random') exStart('random'); else $('#exPanel').innerHTML='<p class="empty">Pick regions and structure types on the left, then start the exam.</p>'+coverageNote(); };
+  $('#exRegions').onclick=e=>{const b=e.target.closest('button'); if(!b)return; const r=b.dataset.r; EX.regions.has(r)?EX.regions.delete(r):EX.regions.add(r); sync();};
+  $('#exTypes').onclick=e=>{const b=e.target.closest('button'); if(!b)return; const t=b.dataset.t; EX.types.has(t)?EX.types.delete(t):EX.types.add(t); sync();};
+  $('#exStartCustom').onclick=()=>exStart('custom');
+  EX.sync=sync; sync(); renderExHist();
+}
+
+// ---------- model switching
+async function switchModel(sex,quiet){
+  if(E.model===sex&&E.ready)return; const bar=$('#loadbar'); bar.classList.add('on'); $('#loadtxt').textContent='Loading '+MODELS[sex].label.toLowerCase()+' model';
+  for(const k in pageState) delete pageState[k];
+  await loadModel(sex); syncSex(); updateCounts();
+  if(!quiet) route(true);
+}
+function syncSex(){ $$('#sexsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sex===E.model)); }
+function updateCounts(){ $('#statParts').textContent=E.names.length.toLocaleString(); $('#openCmd span').textContent=`Search ${E.names.length.toLocaleString()} structures`; }
+
 // ---------- router
 function saveState(){ if(current&&current!=='lesson'&&current!=='quiz') pageState[current]={S:{...S,sys:new Set(S.sys),glass:new Set(S.glass),off:new Set(S.off),hidden:new Set(S.hidden),selected:new Set(S.selected)},label:labelTarget,cam:camera&&[camera.position.clone(),controls.target.clone()]}; }
 function restoreState(p){ const st=pageState[p]; if(!st)return false; S=st.S; labelTarget=st.label; if(st.cam){camera.position.copy(st.cam[0]);controls.target.copy(st.cam[1]);} applyScene(); paintAll(); return true; }
-async function route(){
-  const h=location.hash.replace(/^#\/?/,''); const [p,arg]=h.split('/'); const page=({'':'home',atlas:arg?'lesson':'atlas',explore:'explore',neuro:'neuro',quiz:'quiz'})[p]||'home';
-  saveState(); closeCmd(); $('#nav').classList.remove('open');
+async function route(again){
+  const h=location.hash.replace(/^#\/?/,''); const [p,arg]=h.split('/'); const page=({'':'home',atlas:arg?'lesson':'atlas',explore:'explore',neuro:'neuro',quiz:'quiz',exam:'exam'})[p]||'home';
+  if(!again) saveState(); closeCmd(); $('#nav').classList.remove('open');
   $$('.page').forEach(s=>s.classList.toggle('on',s.dataset.page===page));
   $$('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===(page==='lesson'?'atlas':page))); $$('.nav a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
-  const prev=current; current=page; autoSpin=false; S.noLabel=false; S.noTip=false; S.noPick=false; $('#lessonInfo')?.classList.remove('on');
+  const prev=current; current=page; autoSpin=false; S.noLabel=false; S.noTip=false; S.noPick=false; S.removeMode=false; $('#lessonInfo')?.classList.remove('on');
+  $('#vtools').style.display=page==='home'?'none':'flex';
   const slot=$(`.stage-slot[data-slot="${page}"]`); if(slot) mountStage(slot);
   $('#views').style.display=page==='home'?'none':'flex'; $('#hint').style.display=page==='home'||page==='explore'?'':'none';
   if(!E.ready){ try{ await engineReady; }catch(e){ return; } }
   if(page!=='home'&&page!=='atlas'&&page!=='lesson') window.scrollTo(0,0);
-  if(page==='home'){ if(!restoreState('home')){ S=defaultState(); S.peel=+$('#heroPeel').value; applyScene(); clearSelection(); heroFrame();} autoSpin=true; S.noPick=true; S.noTip=true; prefetch(['skin','muscles_superficial','muscles_deep','organs','skeleton']); }
-  else if(page==='explore'){ const r=$('#tool-explore'); if(!r.innerHTML)bindTool(r,'explore'); if(!restoreState('explore')){ S=defaultState(); applyScene(); clearSelection(); frameRegion('all','front',prev===null); } syncUI(); prefetch(['skin','muscles_superficial','muscles_deep','organs','skeleton']); }
+  if(page==='home'){ if(!restoreState('home')){ S=defaultState(); S.peel=+$('#heroPeel').value; applyScene(); clearSelection(); heroFrame();} autoSpin=true; S.noPick=true; S.noTip=true; prefetch(['skin','eyes']); idlePrefetch(['muscles_superficial','muscles_deep','organs','skeleton']); }
+  else if(page==='explore'){ const r=$('#tool-explore'); if(!r.innerHTML)bindTool(r,'explore'); if(!restoreState('explore')){ S=defaultState(); applyScene(); clearSelection(); frameRegion('all','front',prev===null); } syncUI(); prefetch(['skin','eyes']); idlePrefetch(['muscles_superficial','skeleton','muscles_deep','organs']); }
   else if(page==='neuro'){ const r=$('#tool-neuro'); if(!r.innerHTML)bindTool(r,'neuro'); if(!restoreState('neuro')){ S=defaultState(); S.peel=4; S.ghost=false; S.sys=new Set(['arteries','veins','nerves','cns']); S.glass=new Set(['skeleton']); S.off=new Set(['organs']); applyScene(); clearSelection(); frameRegion('all','front',true); } syncUI(); }
-  else if(page==='lesson'){ S=defaultState(); renderLesson(arg); }
+  else if(page==='lesson'){ S=defaultState(); await renderLesson(arg); }
   else if(page==='quiz'){ S=defaultState(); S.noTip=true; S.noPick=true; await quizNext(); }
+  else if(page==='exam'){ S=defaultState(); S.noTip=true; S.noPick=true; EX.sync(); if(!EX.qs.length||EX.done||again){ if(EX.mode==='random') exStart('random'); else $('#exPanel').innerHTML='<p class="empty">Pick regions and structure types on the left, then start the exam.</p>'+coverageNote(); } else exQuestion(); }
   else if(page==='atlas'){ $('#atlasRegions').innerHTML=regionListHTML(); }
-  resize();
+  syncVtools(); resize();
 }
 
 function heroFrame(){ const [lo,hi]=regionBox('all','both'); flyTo([lo[0],lo[1]-.2,lo[2]],hi,VIEWDIR.front,{instant:true,pad:1.02}); }
@@ -1473,11 +1959,12 @@ function boot(){
   $('#cmdInput').addEventListener('input',e=>renderResults($('#cmdResults'),e.target.value));
   $('#cmdInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){const f=$('#cmdResults button'); if(f)f.click();} if(e.key==='Escape')closeCmd(); });
   document.addEventListener('keydown',e=>{ if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();openCmd();} if(e.key==='Escape')closeCmd(); });
-  bindQuiz(); bindTool($('#tool-explore'),'explore'); bindTool($('#tool-neuro'),'neuro');
-  engineReady=initEngine().then(()=>{ kbInit(); $('#homeRegions').innerHTML=regionListHTML(); $('#atlasRegions').innerHTML=regionListHTML();
-    $('#statParts').textContent=E.names.length.toLocaleString(); $('#openCmd span').textContent=`Search ${E.names.length.toLocaleString()} structures`; });
+  bindQuiz(); bindTool($('#tool-explore'),'explore'); bindTool($('#tool-neuro'),'neuro'); bindVtools(); bindExam();
+  $('#sexsw').onclick=e=>{ const b=e.target.closest('button'); if(b) switchModel(b.dataset.sex); };
+  engineReady=initEngine().then(()=>{ kbInit(); syncSex(); updateCounts(); EX.sync&&EX.sync(); });
   engineReady.catch(()=>{});
   addEventListener('hashchange',route); route();
+  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 boot();
 </script>
