@@ -5,6 +5,8 @@ Interactive 3D human anatomy atlas. Static site: no server code, no build step.
 ## Files that must be in your repository
 
     index.html
+    site.webmanifest           (lets phones and tablets install the site as an app)
+    icons/                     (4 app icons)
     sw.js                      (offline cache: repeat visits open instantly)
     .nojekyll
     models/manifest.json

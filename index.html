@@ -6,13 +6,22 @@
 <title>Stratum Anatomy · Interactive 3D human anatomy atlas</title>
 <meta name="description" content="Learn human anatomy in 3D. Peel the body from skin to skeleton, isolate any region, and trace every major nerve and vessel. Free, open anatomical data.">
 <meta name="theme-color" content="#1b2833">
+<link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Stratum">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d6f6a'/%3E%3Cpath d='M16 20h32M16 32h32M16 44h32' stroke='%23eef1ef' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js">
@@ -95,7 +104,7 @@ a{color:var(--accent)}
 .views{position:absolute;right:10px;top:10px;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
 .views button,.stage .chipbtn{border:1px solid rgba(255,255,255,.18);background:rgba(12,20,27,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#e9f0ee;border-radius:6px;padding:6px 9px;font-size:12.5px;font-weight:500}
 .views button:hover{background:rgba(12,20,27,.8)}
-.loadbar{position:absolute;left:12px;bottom:12px;display:none;align-items:center;gap:10px;background:rgba(12,20,27,.7);padding:7px 11px;border-radius:7px;font-size:12.5px}
+.loadbar{position:absolute;left:50%;top:52px;transform:translateX(-50%);z-index:3;display:none;align-items:center;gap:10px;background:rgba(12,20,27,.7);padding:7px 11px;border-radius:7px;font-size:12.5px}
 .loadbar.on{display:flex}
 .loadbar .bar{width:110px;height:4px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden}
 .loadbar .bar i{display:block;height:100%;width:0;background:var(--hi);transition:width .15s}
@@ -301,6 +310,25 @@ footer p{max-width:80ch}
   .lesson-info{bottom:52px}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+.lpanel{position:absolute;left:10px;top:50px;z-index:4;width:220px;max-height:calc(100% - 110px);overflow:auto;background:rgba(12,20,27,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:10px 12px;color:#e9f0ee;font-size:13.5px}
+.lpanel[hidden]{display:none}
+.lp-h{margin:4px 0 6px;font-weight:600;font-size:12.5px;color:rgba(233,240,238,.75)}
+.lp-depth{display:grid;gap:3px;margin-bottom:6px}
+.lp-depth button{display:flex;align-items:center;gap:8px;border:1px solid transparent;background:none;color:#e9f0ee;border-radius:6px;padding:7px 8px;text-align:left;font-size:13.5px}
+.lp-depth button[aria-pressed="true"]{border-color:#2bb3c0;background:rgba(43,179,192,.18);font-weight:600}
+.lp-row{display:flex;align-items:center;gap:8px;padding:5px 2px;cursor:pointer}
+.lp-row input{accent-color:#2bb3c0;width:16px;height:16px;margin:0}
+.visb{position:absolute;left:12px;bottom:12px;z-index:3;max-width:min(380px,calc(100% - 24px));display:none;background:rgba(12,20,27,.82);border:1px solid rgba(255,255,255,.16);border-left:4px solid #2bd0dc;color:#eef3f1;font:500 13px/1.35 var(--ui);padding:7px 10px;border-radius:7px;pointer-events:none}
+.visb.on{display:block}.visb.mid{border-left-color:#f0b84a}.visb.deep{border-left-color:#f07a5a}.visb.warn{border-left-color:#f07a5a}
+.stage .views{top:auto;bottom:10px;right:10px}
+.stage .stage-hint{bottom:auto;top:52px}
+.loadbar{top:86px!important}
+.stage:not(.narrow) .visb{max-width:calc(100% - 470px);min-width:220px}
+.stage.narrow .visb{bottom:52px}
+.stage.narrow .lpanel{top:auto;bottom:52px;left:8px;max-height:55%}
+.tipbox h3{font:500 22px/1.2 var(--read);margin:2px 0 10px}.tipbox p{margin:0 0 10px;font-size:15px;color:var(--ink-2)}
+@media (display-mode: standalone){ .top{padding-top:0} }
 </style>
 </head>
 <body>
@@ -328,6 +356,7 @@ footer p{max-width:80ch}
         <div class="cta">
           <a class="btn primary" href="#/explore">Open the 3D body</a>
           <a class="btn" href="#/atlas">Browse the atlas</a>
+          <button class="btn" id="installBtn" hidden>Install the app</button>
         </div>
         <div class="stats">
           <div><b id="statParts">2,900</b>named structures</div>
@@ -442,6 +471,13 @@ footer p{max-width:80ch}
   </section>
 </main>
 
+<div class="cmd" id="installTip" hidden role="dialog" aria-modal="true" aria-label="Install Stratum Anatomy"><div class="cmd-box tipbox">
+  <h3>Add Stratum to your home screen</h3>
+  <p><b>iPhone and iPad (Safari):</b> tap the Share button, then <b>Add to Home Screen</b>.</p>
+  <p><b>Android (Chrome or Samsung Internet):</b> open the browser menu, then <b>Install app</b> or <b>Add to Home screen</b>.</p>
+  <p><b>Computer (Chrome or Edge):</b> click the install icon at the right of the address bar.</p>
+  <p>It then opens full screen like an app, and models you have already viewed keep working offline.</p>
+  <button class="btn primary" data-close>Done</button></div></div>
 <div class="cmd" id="cmd" role="dialog" aria-modal="true" aria-label="Search structures">
   <div class="cmd-box">
     <input id="cmdInput" type="search" placeholder="Search a structure, e.g. tibial nerve" autocomplete="off" spellcheck="false">
@@ -453,14 +489,16 @@ footer p{max-width:80ch}
   <div class="stage" id="stage">
     <canvas id="gl" aria-label="Interactive 3D anatomy model. Drag to rotate, pinch or scroll to zoom, tap a structure to identify it."></canvas>
     <div class="label3d" id="label3d"><b></b><i></i></div>
-    <div class="vtools" id="vtools"><button data-vt="xray" aria-pressed="false" title="Show the highlighted structure through everything in front of it">See-through</button><button data-vt="remove" aria-pressed="false" title="Tap structures to take them out of the way">Remove parts</button><button data-vt="restore" disabled>Restore</button></div>
+    <div class="vtools" id="vtools"><button data-vt="center" disabled title="Centre the view on the selected structure">Center</button><button data-vt="layers" aria-pressed="false" title="Choose which layers and systems are shown">Layers</button><button data-vt="xray" aria-pressed="false" title="Show the highlighted structure through everything in front of it">See-through</button><button data-vt="remove" aria-pressed="false" title="Tap structures to take them out of the way">Remove parts</button><button data-vt="restore" disabled>Restore</button></div>
+    <div class="lpanel" id="lpanel" hidden></div>
+    <div class="visb" id="visBadge" aria-live="polite"></div>
     <div class="mode-note" id="modeNote">Tap anything in the way to remove it</div>
     <div class="tip" id="tip"></div>
     <div class="views" id="views">
-      <button data-view="front">Front</button><button data-view="back">Back</button><button data-view="right">Right</button><button data-view="left">Left</button><button data-view="top">Top</button><button data-view="bottom">Sole</button><button data-view="reset" aria-label="Reset view">Reset</button>
+      <button data-view="front">Front</button><button data-view="back">Back</button><button data-view="right">Right</button><button data-view="left">Left</button><button data-view="top">Top</button><button data-view="bottom">Sole</button><button data-view="reset" aria-label="Reset view">Reset</button><button data-view="zin" aria-label="Zoom in">+</button><button data-view="zout" aria-label="Zoom out">&minus;</button>
     </div>
     <div class="loadbar" id="loadbar"><span id="loadtxt">Loading</span><div class="bar"><i id="loadfill"></i></div></div>
-    <div class="stage-hint" id="hint">Drag to rotate · pinch or scroll to zoom · tap to identify</div>
+    <div class="stage-hint" id="hint">Drag to rotate · pinch or scroll to zoom · double-tap to center</div>
     <div class="fail" id="fail"><div><p><b>3D view could not start.</b></p><p id="failMsg">This browser does not support WebGL 2. Try the latest Chrome, Safari or Firefox.</p></div></div>
   </div>
 </div>
@@ -1260,12 +1298,12 @@ Object.assign(KB,{
 LESSONS.push({id:'female-pelvis',title:'Female pelvis and breast',model:'female',region:'pelvis',blurb:'Uterus, uterine tubes, ovaries and their ligaments, the uterine vessels, and the structure of the breast.',
  intro:'This lesson uses the female reference model from the Human Reference Atlas. It shows the internal reproductive organs in position, the peritoneal folds and ligaments that support them, and the glandular structure of the breast.',
  sections:[
- {h:'Uterus and vagina',scene:{peel:3,glass:['skeleton'],region:'pelvis',view:'right'},body:`<p>The uterus has a [[Fundus of uterus|fundus]] above the tubal openings, a muscular [[Body of uterus|body]], a narrow [[Lower uterine segment]] and the [[Uterine cervix|cervix]], whose canal runs from the [[Internal cervical os|internal os]] to the [[External cervical os|external os]] in the [[Vagina]]. It normally tips forward over the [[Fundus of urinary bladder|bladder]], separated from it by the [[Uterovesical pouch]]; the [[Rectum]] lies behind.</p>`},
+ {h:'Uterus and vagina',scene:{peel:3,glass:['skeleton'],region:'pelvis',view:'right'},body:`<p>The uterus has a [[Fundus of uterus|fundus]] above the tubal openings, a muscular [[Body of uterus|body]], a narrow [[Lower uterine segment]] and the [[Uterine cervix|cervix]], whose canal runs from the [[Internal cervical os|internal os]] to the [[External cervical os|external os]] in the [[Vagina]]. It normally tips forward over the [[Urinary bladder|bladder]], separated from it by the [[Uterovesical pouch]]; the [[Rectum]] lies behind.</p>`},
  {h:'Uterine tubes and ovaries',scene:{peel:3,glass:['skeleton'],region:'pelvis',view:'front'},body:`<p>Each uterine tube runs from the uterine [[Cornua|cornu]] through the [[Isthmus of right uterine tube|isthmus]] and wide [[Ampulla of right uterine tube|ampulla]] to the funnel-shaped [[Infundibulum of right uterine tube|infundibulum]], fringed by [[Fimbria of right uterine tube|fimbriae]] that sweep over the ovary. The [[Right ovary|ovary]] hangs from the [[Right mesovarium|mesovarium]], is tethered to the uterus by the [[Right ovarian ligament|ovarian ligament]], and receives its vessels through the [[Suspensory ligament of right ovary|suspensory ligament]].</p>`},
  {h:'Supporting ligaments',scene:{peel:3,glass:['skeleton'],region:'pelvis',view:'top'},body:`<p>The [[Broad ligament of uterus|broad ligament]] drapes peritoneum over the uterus and tubes, with the [[Right mesosalpinx|mesosalpinx]] beneath each tube. The [[Right round ligament of uterus|round ligament]] runs to the deep inguinal ring. The real support of the cervix comes from the [[Cardinal ligament]] and the [[Right uterosacral ligament|uterosacral ligaments]].</p>`},
- {h:'Uterine vessels and the ureter',scene:{peel:3,sys:['arteries','veins'],glass:['skeleton'],region:'pelvis',view:'front'},body:`<p>The [[Right uterine artery|uterine artery]] reaches the side of the cervix in the base of the broad ligament, crossing above the [[Right ureter|ureter]] on the way. [[Right uterine vein|Uterine veins]] drain to the [[Internal iliac vein]].</p>`},
+ {h:'Uterine vessels and the ureter',scene:{peel:3,sys:['arteries','veins'],glass:['skeleton'],region:'pelvis',view:'front'},body:`<p>The [[Right uterine artery|uterine artery]] reaches the side of the cervix in the base of the broad ligament, crossing above the [[Ureter|ureter]] on the way. [[Right uterine vein|Uterine veins]] drain to the [[Internal iliac vein]].</p>`},
  {h:'Breast',scene:{peel:1,region:'thorax',view:'front'},body:`<p>Each breast holds about 15–20 [[Mammary lobe|lobes]] embedded in [[Interlobar adipose tissue of right mammary gland|fat]]. Each lobe drains by a [[Main lactiferous duct|lactiferous duct]] that widens into a [[Lactiferous sinus]] before opening on the [[Right nipple|nipple]]. The [[Right female areola|areola]] carries [[Areolar tubercle|areolar tubercles]]. [[Suspensory ligament of right breast|Suspensory ligaments]] tie the gland to the skin and the fascia over pectoralis major.</p>`},
- {h:'Bony pelvis',scene:{peel:4,region:'pelvis',view:'front'},body:`<p>The hip bone is formed by the [[Right ilium|ilium]], [[Right ischium|ischium]] and [[Right pubis|pubis]], joined behind to the [[Fused sacrum|sacrum]] and [[Coccyx]]. Compared with the male, the female pelvis has a rounder, wider inlet, a wider subpubic angle and ischial spines set further apart.</p>`},
+ {h:'Bony pelvis',scene:{peel:4,region:'pelvis',view:'front'},body:`<p>The hip bone is formed by the [[Hip bone|ilium]], [[Hip bone|ischium]] and [[Hip bone|pubis]], joined behind to the [[Sacrum|sacrum]] and [[Coccyx]]. In this model the pelvis is widened from the reference skeleton, so treat its shape as approximate. A real female pelvis typically has a rounder, wider inlet, a wider subpubic angle and ischial spines set further apart.</p>`},
  ],
  clin:[['Ectopic pregnancy','Most ectopic pregnancies implant in the ampulla of the uterine tube and can rupture, causing internal bleeding.'],['Ureteric injury in hysterectomy','The ureter passes just below the uterine artery beside the cervix and can be clamped or cut when the artery is ligated.']]});
 // ================= ENGINE =================
@@ -1298,6 +1336,7 @@ function defaultState(){return {peel:0,ghost:true,sys:new Set(['cns','ligaments'
 let S=defaultState();
 
 let BASE_DPR=1,dprScale=1,lastFrame=0,slowAcc=0,idleSince=0,lastDprChange=0;
+let ovScene,ovRig,maskScene,maskRT,visRT,edgeScene,edgeMat,TMPV2,ctlMoving=false;
 let renderer,scene,camera,controls,pickRT,pickScene,canvas,stageEl,U,needs=true,tween=null,autoSpin=false,labelTarget=null;
 const V3=()=>new THREE_.Vector3();
 
@@ -1319,9 +1358,24 @@ async function initEngine(){
   scene.add(new THREE.HemisphereLight(0xffffff,0x3a4652,.35));
   U={uReg:{value:0x7ff},uSide:{value:3},uHi:{value:new THREE.Color('#2bd0dc')}};
   pickScene=new THREE.Scene(); pickRT=new THREE.WebGLRenderTarget(1,1);
-  controls=new OrbitControls_(camera,canvas); controls.enableDamping=true; controls.dampingFactor=.12; controls.minDistance=.08; controls.maxDistance=8; controls.screenSpacePanning=true; controls.rotateSpeed=.8;
+  // focus overlay: the selected structure is redrawn on top of everything and outlined
+  ovScene=new THREE.Scene(); ovScene.environment=scene.environment; ovRig=new THREE.Group(); ovScene.add(ovRig);
+  { const k2=new THREE.DirectionalLight(0xffffff,1.35); k2.position.set(.6,.8,1); ovRig.add(k2); const t2=new THREE.Object3D(); t2.position.set(0,0,-1); ovRig.add(t2); k2.target=t2;
+    const r2=new THREE.DirectionalLight(0xdfe9ff,.45); r2.position.set(-1,.4,-.6); ovRig.add(r2); const t3=new THREE.Object3D(); t3.position.set(0,0,-1); ovRig.add(t3); r2.target=t3;
+    ovScene.add(new THREE.HemisphereLight(0xffffff,0x3a4652,.45)); }
+  maskScene=new THREE.Scene(); maskRT=new THREE.WebGLRenderTarget(2,2); visRT=new THREE.WebGLRenderTarget(96,96); TMPV2=new THREE.Vector2();
+  edgeMat=new THREE.ShaderMaterial({uniforms:{tMask:{value:maskRT.texture},uPx:{value:new THREE.Vector2(1,1)},uCol:{value:new THREE.Color('#2bd0dc')}},transparent:true,depthTest:false,depthWrite:false,
+    vertexShader:'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }',
+    fragmentShader:`uniform sampler2D tMask; uniform vec2 uPx; uniform vec3 uCol; varying vec2 vUv;
+void main(){ if(texture2D(tMask,vUv).r>0.5) discard; float a=0.0,b=0.0;
+ for(int i=0;i<16;i++){ float g=float(i)*0.3927; vec2 d=vec2(cos(g),sin(g))*uPx;
+  a=max(a,max(texture2D(tMask,vUv+d*1.5).r,texture2D(tMask,vUv+d*2.8).r)); b=max(b,texture2D(tMask,vUv+d*5.0).r); }
+ if(a>0.5) gl_FragColor=vec4(uCol,1.0); else if(b>0.5) gl_FragColor=vec4(0.02,0.05,0.07,0.6); else discard; }`});
+  edgeScene=new THREE.Scene(); const eq=new THREE.Mesh(new THREE.PlaneGeometry(2,2),edgeMat); eq.frustumCulled=false; edgeScene.add(eq);
+  controls=new OrbitControls_(camera,canvas); controls.enableDamping=true; controls.dampingFactor=.12; controls.minDistance=.03; controls.maxDistance=6; controls.zoomSpeed=1.1; controls.panSpeed=.9; controls.screenSpacePanning=true; controls.rotateSpeed=.8;
   controls.zoomToCursor=!TOUCH; controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
-  controls.addEventListener('start',()=>{autoSpin=false;tween=null;$('#hint').style.display='none';});
+  controls.addEventListener('start',()=>{autoSpin=false;tween=null;ctlMoving=true;$('#hint').style.display='none';});
+  controls.addEventListener('end',()=>{ctlMoving=false;scheduleVis();});
   new ResizeObserver(resize).observe(stageEl);
   bindPointer(); loop();
   let want='male'; try{ want=localStorage.getItem('stratumModel')||'male'; }catch(e){}
@@ -1343,7 +1397,7 @@ async function loadModel(sex){
   E.ready=true; kbInit(); applyScene();
 }
 function fail(msg){$('#failMsg').textContent=msg;$('#fail').classList.add('on');}
-function resize(){ if(!renderer)return; const r=stageEl.getBoundingClientRect(); if(r.width<2||r.height<2)return; renderer.setSize(r.width,r.height,false); stageEl.classList.toggle('narrow',r.width<640); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); req(); }
+function resize(){ if(!renderer)return; const r=stageEl.getBoundingClientRect(); if(r.width<2||r.height<2)return; renderer.setSize(r.width,r.height,false); stageEl.classList.toggle('narrow',r.width<760); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); req(); }
 function req(){needs=true;}
 
 // ---------- loading
@@ -1433,7 +1487,14 @@ void main(){ if(vVis<0.999) discard; float id=floor(vId+.5); gl_FragColor=vec4(u
   const pmesh=new THREE.Mesh(g,pm); pmesh.position.copy(mesh.position); pmesh.scale.copy(mesh.scale); pmesh.frustumCulled=false; pmesh.visible=false;
   if(d.id==='skin'){ m.polygonOffset=true; m.polygonOffsetFactor=-1; E.skinMat=m; }
   const hiM=new THREE.Mesh(g,hm); hiM.position.copy(mesh.position); hiM.scale.copy(mesh.scale); hiM.frustumCulled=false; hiM.renderOrder=60; hiM.visible=false;
-  scene.add(mesh); scene.add(hiM); pickScene.add(pmesh); l.mesh=mesh; l.pick=pmesh; l.mat=m; l.hi=hiM;
+  const mm=new THREE.ShaderMaterial({uniforms:{uPart,uReg:U.uReg,uSide:U.uSide},side:THREE.DoubleSide,
+    vertexShader:`attribute float aPid; attribute float aReg; uniform sampler2D uPart; uniform int uReg; uniform int uSide; varying float vVis;
+void main(){ vec4 pd=texelFetch(uPart,ivec2(int(aPid+.5),0),0); int rc=int(aReg+.5); int rg=rc-(rc/16)*16; int sd=rc/16; bool ok=((uReg>>rg)&1)==1;
+if(sd==1) ok=ok&&((uSide&1)==1); else if(sd==2) ok=ok&&((uSide&2)==2); vVis=ok?1.0:0.0;
+gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); if(!(pd.a>0.7&&pd.a<0.9)) gl_Position=vec4(2.0,2.0,2.0,1.0); }`,
+    fragmentShader:`varying float vVis; void main(){ if(vVis<0.999) discard; gl_FragColor=vec4(1.0); }`});
+  const mk=new THREE.Mesh(g,mm); mk.position.copy(mesh.position); mk.scale.copy(mesh.scale); mk.frustumCulled=false; mk.visible=false;
+  hiM.renderOrder=0; scene.add(mesh); ovScene.add(hiM); maskScene.add(mk); pickScene.add(pmesh); l.mesh=mesh; l.pick=pmesh; l.mat=m; l.hi=hiM; l.mask=mk;
   paintLayer(l);
 }
 
@@ -1462,7 +1523,7 @@ function paintAll(){ for(const id of E.order) paintLayer(E.L[id]); }
 function applyScene(){
   if(!E.ready)return;
   U.uReg.value=RP[S.region]?RP[S.region].mask:0x7ff; U.uSide.value=SIDE[S.side]||3;
-  const need=[]; const xr=S.xray&&S.selected.size>0; const selL=new Set([...S.selected].map(k=>k.split(':')[0]));
+  const need=[]; const xr=S.xray&&S.selected.size>0; scheduleVis(); const selL=new Set([...S.selected].map(k=>k.split(':')[0]));
   for(const id of E.order){
     const l=E.L[id]; let mode=layerMode(id);
     if(xr){ if(selL.has(id)&&mode==='off') mode='ghost'; if(mode==='solid') mode='ghost'; }
@@ -1473,7 +1534,7 @@ function applyScene(){
     const ghost=mode==='ghost', m=l.mat;
     if(m.transparent!==ghost){ m.transparent=ghost; m.depthWrite=!ghost; m.needsUpdate=true; }
     m.opacity=ghost?(xr?Math.min(.1,GHOST_OP[id]||.1):(GHOST_OP[id]||.2)):1;
-    l.hi.visible=xr&&selL.has(id); if(xr) l.pick.visible=false;
+    l.hi.visible=S.selected.size>0&&S.focus!==false&&selL.has(id)&&mode!=='off'||(xr&&selL.has(id)); l.mask.visible=l.hi.visible; if(xr) l.pick.visible=false;
   }
   prioritise(need); req(); syncUI();
 }
@@ -1514,14 +1575,56 @@ function loop(){
   if(!renderer||!stageEl.isConnected||stageEl.offsetParent===null)return;
   let moving=false;
   if(tween){ const t=Math.min(1,(performance.now()-tween.t0)/tween.dur), e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-    camera.position.lerpVectors(tween.p0,tween.p1,e); controls.target.lerpVectors(tween.t0v,tween.t1,e); if(t>=1)tween=null; moving=true; }
+    camera.position.lerpVectors(tween.p0,tween.p1,e); controls.target.lerpVectors(tween.t0v,tween.t1,e); if(t>=1){tween=null;scheduleVis();} moving=true; }
   if(autoSpin&&!REDUCED){ controls.autoRotate=true; controls.autoRotateSpeed=.55; } else controls.autoRotate=false;
   if(controls.update()) moving=true;
   const now=performance.now(), dt=now-lastFrame; lastFrame=now;
   if(moving){ idleSince=now; if(dt>0&&dt<250){ slowAcc=slowAcc*.85+(dt>22?.15:0); if(slowAcc>.55&&dprScale>.5&&now-lastDprChange>400){ dprScale=Math.max(.5,dprScale-.15); renderer.setPixelRatio(BASE_DPR*dprScale); lastDprChange=now; slowAcc=0; } } }
   else if(dprScale<1&&now-idleSince>220){ dprScale=1; renderer.setPixelRatio(BASE_DPR); needs=true; slowAcc=0; }
-  if(moving||needs){ if(E.skinMat){ const z=camera.position.distanceTo(controls.target)+.2; E.skinMat.polygonOffsetUnits=-Math.min(30000,.005/(z*z/(camera.near*16777216))); } renderer.render(scene,camera); needs=false; placeLabel(); }
+  if(moving||needs){ if(E.skinMat){ const z=camera.position.distanceTo(controls.target)+.2; E.skinMat.polygonOffsetUnits=-Math.min(30000,.005/(z*z/(camera.near*16777216))); } renderer.render(scene,camera); renderFocus(); needs=false; placeLabel(); }
 }
+function renderFocus(){
+  if(!S.selected.size||S.focus===false||!E.order.some(id=>E.L[id].hi&&E.L[id].hi.visible))return;
+  ovRig.position.copy(camera.position); ovRig.quaternion.copy(camera.quaternion);
+  const ac=renderer.autoClear; renderer.autoClear=false; renderer.clearDepth(); renderer.render(ovScene,camera);
+  const sz=renderer.getDrawingBufferSize(TMPV2); if(maskRT.width!==sz.x||maskRT.height!==sz.y) maskRT.setSize(sz.x,sz.y);
+  renderer.setRenderTarget(maskRT); renderer.setClearColor(0,0); renderer.clear(); renderer.render(maskScene,camera); renderer.setRenderTarget(null);
+  edgeMat.uniforms.uPx.value.set(1/sz.x,1/sz.y); renderer.render(edgeScene,camera); renderer.autoClear=ac;
+}
+// how much of the selected structure can actually be seen from here (vs hidden behind other structures)
+let visT=0;
+function scheduleVis(){ clearTimeout(visT); visT=setTimeout(measureVis,280); }
+function measureVis(){
+  const el=$('#visBadge'); if(!el)return;
+  if(!E.ready||!S.selected.size||!renderer){ el.className='visb'; return; }
+  if(tween||ctlMoving){ scheduleVis(); return; }
+  const save=[]; for(const id of E.order){ const l=E.L[id]; if(!l.pick)continue; save.push([l,l.pick.visible,l.mask.visible]); l.pick.visible=l.mesh.visible&&layerMode(id)==='solid'; l.mask.visible=[...S.selected].some(k=>k.startsWith(id+':')); }
+  const px=new Uint8Array(96*96*4); renderer.setRenderTarget(visRT); renderer.setClearColor(0,0);
+  renderer.clear(); renderer.render(pickScene,camera); renderer.readRenderTargetPixels(visRT,0,0,96,96,px);
+  let seen=0; for(let i=0;i<px.length;i+=4){ if(!px[i])continue; const id=E.order[px[i]-1]; if(S.selected.has(id+':'+(px[i+1]*256+px[i+2]))) seen++; }
+  renderer.clear(); renderer.render(maskScene,camera); renderer.readRenderTargetPixels(visRT,0,0,96,96,px); renderer.setRenderTarget(null);
+  let foot=0; for(let i=0;i<px.length;i+=4) if(px[i]>127) foot++;
+  for(const [l,p,m] of save){ l.pick.visible=p; l.mask.visible=m; } req();
+  const r=foot?seen/foot:0; let cls='visb on', txt;
+  if(foot<2){ txt='Off screen. Tap Center to bring it into view.'; cls+=' warn'; }
+  else if(r>0.7) txt='In full view';
+  else if(r>0.15){ txt='Partly hidden behind other structures. The outline shows all of it.'; cls+=' mid'; }
+  else { txt='Hidden inside. It is shown through the structures in front of it.'; cls+=' deep'; }
+  el.className=cls; el.textContent=txt;
+}
+function selHits(){ return [...S.selected].map(k=>{ const i=k.lastIndexOf(':'); const layer=k.slice(0,i), idx=+k.slice(i+1); return {layer,idx,key:k,side:E.L[layer].def.parts[idx][1]}; }); }
+function centerSelected(pad=2.4){ if(!S.selected.size)return; const vh=visibleHits(selHits()); const [lo,hi]=partsBox(vh); flyTo(lo,hi,null,{pad,minDist:.05}); }
+function zoomAt(cx,cy,f){
+  const THREE=THREE_; const off=camera.position.clone().sub(controls.target); const d=off.length();
+  const nd=THREE.MathUtils.clamp(d*f,controls.minDistance,controls.maxDistance); const k=nd/d; if(Math.abs(k-1)<1e-4)return;
+  const r=canvas.getBoundingClientRect(); const v=new THREE.Vector3(((cx-r.left)/r.width)*2-1,-((cy-r.top)/r.height)*2+1,.5).unproject(camera);
+  const dir=v.sub(camera.position).normalize(); const fwd=off.clone().negate().normalize(); const P=camera.position.clone().add(dir.multiplyScalar(d/Math.max(.25,dir.dot(fwd))));
+  const nt=P.clone().add(controls.target.clone().sub(P).multiplyScalar(k)); controls.target.copy(nt); camera.position.copy(nt).add(off.multiplyScalar(k)); controls.update(); req();
+}
+function orbitBy(dx,dy){ const THREE=THREE_; const off=camera.position.clone().sub(controls.target); const s=new THREE.Spherical().setFromVector3(off);
+  s.theta+=dx*.0055; s.phi=THREE.MathUtils.clamp(s.phi+dy*.0055,.03,Math.PI-.03); off.setFromSpherical(s); camera.position.copy(controls.target).add(off); controls.update(); req(); }
+function panBy(dx,dy){ const THREE=THREE_; const d=camera.position.distanceTo(controls.target)*.0011; const R=new THREE.Vector3().setFromMatrixColumn(camera.matrix,0), Up=new THREE.Vector3().setFromMatrixColumn(camera.matrix,1);
+  const m=R.multiplyScalar(dx*d).add(Up.multiplyScalar(-dy*d)); camera.position.add(m); controls.target.add(m); controls.update(); req(); }
 function pickAt(cx,cy){
   const r=canvas.getBoundingClientRect(); if(!E.ready)return null;
   camera.setViewOffset(r.width,r.height,cx-r.left,cy-r.top,1,1);
@@ -1532,11 +1635,26 @@ function pickAt(cx,cy){
   return {layer:id,idx,key:id+':'+idx,name:p[0],side:p[1]};
 }
 function bindPointer(){
-  let down=null, lastHover=0; const tip=$('#tip');
+  let down=null, lastHover=0, lastTap={t:0,x:0,y:0}; const tip=$('#tip');
+  // mouse wheel zooms in steps; trackpad pinch zooms smoothly; two-finger trackpad swipe rotates (Shift+swipe moves)
+  let wMode=null, wLast=0;
+  stageEl.addEventListener('wheel',e=>{
+    if(e.target!==canvas)return; e.preventDefault(); e.stopPropagation(); tween=null; autoSpin=false; $('#hint').style.display='none';
+    const now=performance.now(); let dx=e.deltaX, dy=e.deltaY; if(e.deltaMode===1){dx*=18;dy*=18;} else if(e.deltaMode===2){dx*=400;dy*=400;}
+    if(now-wLast>240||!wMode) wMode=e.ctrlKey?'pinch':(e.deltaMode!==0||(e.deltaX===0&&Math.abs(e.deltaY)>=40&&Number.isInteger(e.deltaY)))?'wheel':'pad';
+    if(e.ctrlKey) wMode='pinch'; wLast=now;
+    if(wMode==='pinch') zoomAt(e.clientX,e.clientY,Math.exp(THREE_.MathUtils.clamp(dy,-60,60)*.011));
+    else if(wMode==='wheel') zoomAt(e.clientX,e.clientY,Math.exp(Math.sign(dy)*Math.min(Math.abs(dy),300)*.0012));
+    else if(e.shiftKey) panBy(dx,dy); else orbitBy(dx,dy);
+    scheduleVis();
+  },{passive:false,capture:true});
+  stageEl.addEventListener('gesturestart',e=>e.preventDefault()); stageEl.addEventListener('gesturechange',e=>e.preventDefault());
+  canvas.addEventListener('contextmenu',e=>e.preventDefault());
   canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:performance.now()};});
   canvas.addEventListener('pointerup',e=>{
     if(!down)return; const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y); const dt=performance.now()-down.t; down=null;
     if(moved>6||dt>600)return;
+    if(e.pointerType!=='mouse'){ const now=performance.now(); if(now-lastTap.t<330&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40){ lastTap.t=0; const h=pickAt(e.clientX,e.clientY); if(h){ const [lo,hi]=partsBox([h]); flyTo(lo,hi,null,{pad:2.6,minDist:.05}); } else if(S.selected.size) centerSelected(); return; } lastTap={t:now,x:e.clientX,y:e.clientY}; }
     if(S.removeMode){ const h=pickAt(e.clientX,e.clientY); if(h&&!S.selected.has(h.key)){ S.hidden.add(h.key); paintAll(); onRemoved(h); } return; }
     if(S.noPick)return; const h=pickAt(e.clientX,e.clientY);
     if(h){ select([h],{name:h.name}); onPicked(h); } else { clearSelection(); onPicked(null); }
@@ -1554,8 +1672,8 @@ function bindPointer(){
     else { tip.style.display='none'; canvas.style.cursor=''; }
   }
   canvas.addEventListener('pointerleave',()=>{clearTimeout(hoverT);tip.style.display='none';});
-  canvas.addEventListener('dblclick',e=>{ const h=pickAt(e.clientX,e.clientY); if(!h)return; const [lo,hi]=partsBox([h]); flyTo(lo,hi,null,{pad:2.6,minDist:.2}); });
-  $$('#views button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+  canvas.addEventListener('dblclick',e=>{ const h=pickAt(e.clientX,e.clientY); if(!h){ if(S.selected.size) centerSelected(); return; } const [lo,hi]=partsBox([h]); flyTo(lo,hi,null,{pad:2.6,minDist:.05}); });
+  $$('#views button').forEach(b=>b.addEventListener('click',()=>{ const v=b.dataset.view; if(v==='zin'||v==='zout'){ const r=canvas.getBoundingClientRect(); zoomAt(r.left+r.width/2,r.top+r.height/2,v==='zin'?.72:1.39); scheduleVis(); } else setView(v); }));
 }
 function placeLabel(){
   const el=$('#label3d'); if(!labelTarget||S.noLabel){el.style.display='none';return;}
@@ -1569,13 +1687,13 @@ let onPicked=()=>{}; let onRemoved=()=>{};
 function visibleHits(hits){ const sm=SIDE[S.side]||3, mask=RP[S.region]?.mask??0x7ff;
   const f=hits.filter(h=>{const p=E.L[h.layer].def.parts[h.idx]; const sOK=h.side==='M'||((sm>>(h.side==='R'?0:1))&1); return sOK&&(p[5]&mask);}); return f.length?f:hits; }
 function select(hits,{name}={}){
-  S.selected=new Set(hits.map(h=>h.key)); paintAll();
+  S.selected=new Set(hits.map(h=>h.key)); paintAll(); applyScene();
   const vh=visibleHits(hits); const [lo,hi]=partsBox(vh);
   const b=E.L[vh[0].layer].def.parts[vh[0].idx][3];
   labelTarget={name:name||hits[0].name,lo,hi,c:[(b[0]+b[3])/2,(b[1]+b[4])/2,(b[2]+b[5])/2]};
   $('#label3d b').textContent=labelTarget.name; req();
 }
-function clearSelection(){ S.selected=new Set(); labelTarget=null; paintAll(); }
+function clearSelection(){ S.selected=new Set(); labelTarget=null; paintAll(); if(E.ready) applyScene(); }
 function exposeFor(hits){
   const lids=[...new Set(hits.map(h=>h.layer))];
   let peel=null;
@@ -1635,7 +1753,7 @@ function infoHTML(name){
 }
 // ================= UI =================
 const CREDITS=`<p><b>Stratum Anatomy</b> is an educational tool, not a clinical reference. Always confirm details against your course texts.</p>
-<p>3D models: <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0), itself built on <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a> © The Database Center for Life Science (CC BY 4.0). Skin, hair and lips from BodyParts3D 4.0, warped onto the Z-Anatomy skeleton. Female model: <a href="https://humanatlas.io/" target="_blank" rel="noopener">Human Reference Atlas</a> united female reference v1.5 (HuBMAP, CC BY 4.0), with pregnancy structures removed and meshes simplified; her hair, eyebrows, eyelids and lip colour were modelled for this site. Geometry was simplified and re-packed for the browser; the files in <code>/models</code> are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Each model is a single adult reference body and does not show every structure or normal variation; the female dataset covers fewer systems than the male. Rendering by three.js (MIT).</p>`;
+<p>3D models: <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0), itself built on <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a> © The Database Center for Life Science (CC BY 4.0). Skin, hair and lips from BodyParts3D 4.0, warped onto the Z-Anatomy skeleton. Female model: built for this site by fitting the Z-Anatomy musculoskeletal, nervous and vascular systems to female body proportions, with breasts and female reproductive organs from the <a href="https://humanatlas.io/" target="_blank" rel="noopener">Human Reference Atlas</a> united female reference v1.5 (HuBMAP, CC BY 4.0). Geometry was simplified and re-packed for the browser; the files in <code>/models</code> are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Each model is a single adult reference body and does not show every structure or normal variation; the female dataset covers fewer systems than the male. Rendering by three.js (MIT).</p>`;
 const pageState={};
 let current=null;
 
@@ -1660,6 +1778,8 @@ function syncVtools(){
   v.querySelector('[data-vt="xray"]').setAttribute('aria-pressed',!!S.xray);
   v.querySelector('[data-vt="xray"]').disabled=!S.selected.size;
   v.querySelector('[data-vt="remove"]').setAttribute('aria-pressed',!!S.removeMode);
+  v.querySelector('[data-vt="center"]').disabled=!S.selected.size;
+  const lp=$('#lpanel'); if(lp&&!lp.hidden) syncLayers();
   const r=v.querySelector('[data-vt="restore"]'); r.disabled=!S.hidden.size; r.textContent=S.hidden.size?`Restore (${S.hidden.size})`:'Restore';
   $('#modeNote').classList.toggle('on',!!S.removeMode);
 }
@@ -1669,10 +1789,21 @@ function bindVtools(){
     if(t==='xray'){ S.xray=!S.xray; XRAY_PREF=S.xray; applyScene(); }
     else if(t==='remove'){ S.removeMode=!S.removeMode; }
     else if(t==='restore'){ S.hidden=new Set(); paintAll(); applyScene(); }
+    else if(t==='center'){ centerSelected(); }
+    else if(t==='layers'){ const p=$('#lpanel'); p.hidden=!p.hidden; b.setAttribute('aria-pressed',!p.hidden); if(!p.hidden) syncLayers(); }
     syncVtools(); });
+  const lp=$('#lpanel');
+  lp.innerHTML=`<p class="lp-h">Depth</p><div class="lp-depth">${DEPTHS.map((d,i)=>`<button data-lpeel="${i}"><i class="sw" style="background:${d[1]}"></i>${d[0].replace(' & viscera','')}</button>`).join('')}</div>
+    <label class="lp-row"><input type="checkbox" data-lghost>Ghost the removed layer</label>
+    <p class="lp-h">Show</p>${SYSTEMS.map(([id,l,c])=>`<label class="lp-row"><input type="checkbox" data-lsys="${id}"><i class="sw" style="background:${c}"></i>${l}</label>`).join('')}`;
+  lp.addEventListener('click',e=>{ const b=e.target.closest('[data-lpeel]'); if(!b)return; S.peel=+b.dataset.lpeel; S.isolate=null; S.glass.delete('skeleton'); applyScene(); syncLayers(); });
+  lp.addEventListener('change',e=>{ const t=e.target; if(t.dataset.lsys){ t.checked?S.sys.add(t.dataset.lsys):S.sys.delete(t.dataset.lsys); if(t.checked)S.off.delete(t.dataset.lsys); applyScene(); }
+    if(t.dataset.lghost!==undefined){ S.ghost=t.checked; applyScene(); } });
   onRemoved=()=>{ syncVtools(); syncUI(); };
 }
-function coverageNote(){ return E.model==='female'?`<p class="covnote">The female model comes from the Human Reference Atlas. It has skin, breasts, eyes, brain and spinal cord, heart, lungs, abdominal and pelvic organs, the spine, hip bones and knees, plus the vessels that dataset models. It does not include the skull, ribs, arm or foot bones, most muscles, or limb nerves, because no open female dataset with those exists yet.</p>`:''; }
+function syncLayers(){ const lp=$('#lpanel'); if(!lp)return; $$('[data-lpeel]',lp).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lpeel===S.peel)); const g=$('[data-lghost]',lp); if(g) g.checked=!!S.ghost;
+  $$('[data-lsys]',lp).forEach(i=>{ const id=i.dataset.lsys; i.checked=S.sys.has(id)&&!S.off.has(id); i.closest('label').style.display=E.L[id]?'':'none'; }); }
+function coverageNote(){ return E.model==='female'?`<p class="covnote">Female model: her body shape is modelled to typical adult female proportions, and her muscles, bones, nerves and vessels are fitted to it from the complete male reference model. Her breasts, uterus, uterine tubes, ovaries, vagina and their ligaments and vessels come from the Human Reference Atlas female. The bony pelvis is widened from the reference skeleton, so it only approximates a female pelvis.</p>`:''; }
 
 // ---------- tool pages (explore + neuro)
 function toolHTML(mode){
@@ -1813,7 +1944,7 @@ async function quizNext(){
   S.hidden=new Set(); S.selected=new Set(); setScene(sceneForTarget(ans.name)); S.xray=XRAY_PREF;
   S.noLabel=true; const hits=E.byName.get(ans.name);
   await Promise.all([...new Set(hits.map(h=>h.layer))].map(id=>ensure(id)||E.L[id].promise));
-  select(hits,{name:ans.name}); applyScene(); const vh=visibleHits(hits); const [lo,hi]=partsBox(vh); flyTo(lo,hi,null,{pad:3.2,minDist:.35});
+  select(hits,{name:ans.name}); applyScene(); const vh=visibleHits(hits); const [lo,hi]=partsBox(vh); flyTo(lo,hi,null,{pad:3.0,minDist:.12});
   $('#qOpts').innerHTML=opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('');
 }
 function quizAnswer(b){
@@ -1871,7 +2002,7 @@ async function exQuestion(){
   S.hidden=new Set(); S.selected=new Set(); setScene(sceneForTarget(name)); S.xray=XRAY_PREF; S.noLabel=true;
   const hits=E.byName.get(name); await Promise.all([...new Set(hits.map(h=>h.layer))].map(id=>ensure(id)||E.L[id].promise));
   if(EX.qs[EX.i]!==name)return;
-  select(hits,{name}); applyScene(); syncVtools(); const [lo,hi]=partsBox(visibleHits(hits)); flyTo(lo,hi,null,{pad:3.2,minDist:.35});
+  select(hits,{name}); applyScene(); syncVtools(); const [lo,hi]=partsBox(visibleHits(hits)); flyTo(lo,hi,null,{pad:3.0,minDist:.12});
 }
 function exReveal(){
   if(EX.revealed)return; EX.revealed=true; const name=EX.qs[EX.i]; S.noLabel=false; req();
@@ -1931,7 +2062,7 @@ async function route(again){
   $$('.page').forEach(s=>s.classList.toggle('on',s.dataset.page===page));
   $$('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===(page==='lesson'?'atlas':page))); $$('.nav a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
   const prev=current; current=page; autoSpin=false; S.noLabel=false; S.noTip=false; S.noPick=false; S.removeMode=false; $('#lessonInfo')?.classList.remove('on');
-  $('#vtools').style.display=page==='home'?'none':'flex';
+  $('#vtools').style.display=page==='home'?'none':'flex'; $('#lpanel').hidden=true; $('[data-vt="layers"]').setAttribute('aria-pressed','false'); $('#visBadge').className='visb';
   const slot=$(`.stage-slot[data-slot="${page}"]`); if(slot) mountStage(slot);
   $('#views').style.display=page==='home'?'none':'flex'; $('#hint').style.display=page==='home'||page==='explore'?'':'none';
   if(!E.ready){ try{ await engineReady; }catch(e){ return; } }
@@ -1959,6 +2090,13 @@ function boot(){
   $('#cmdInput').addEventListener('input',e=>renderResults($('#cmdResults'),e.target.value));
   $('#cmdInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){const f=$('#cmdResults button'); if(f)f.click();} if(e.key==='Escape')closeCmd(); });
   document.addEventListener('keydown',e=>{ if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();openCmd();} if(e.key==='Escape')closeCmd(); });
+  let deferredInstall=null; const ib=$('#installBtn'); const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(!standalone&&isIOS) ib.hidden=false;
+  addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredInstall=e; if(!standalone) ib.hidden=false; });
+  addEventListener('appinstalled',()=>{ ib.hidden=true; });
+  ib.onclick=async()=>{ if(deferredInstall){ deferredInstall.prompt(); await deferredInstall.userChoice.catch(()=>{}); deferredInstall=null; ib.hidden=true; } else $('#installTip').hidden=false; };
+  $('#installTip').addEventListener('click',e=>{ if(e.target.closest('[data-close]')||e.target.id==='installTip') $('#installTip').hidden=true; });
   bindQuiz(); bindTool($('#tool-explore'),'explore'); bindTool($('#tool-neuro'),'neuro'); bindVtools(); bindExam();
   $('#sexsw').onclick=e=>{ const b=e.target.closest('button'); if(b) switchModel(b.dataset.sex); };
   engineReady=initEngine().then(()=>{ kbInit(); syncSex(); updateCounts(); EX.sync&&EX.sync(); });

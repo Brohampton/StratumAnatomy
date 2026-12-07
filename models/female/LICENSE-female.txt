@@ -1,10 +1,10 @@
 Female model files in this folder (*.mesh.gz, manifest.json)
 
-Derived from the Human Reference Atlas (HRA) united female reference model v1.5,
-HuBMAP / CCF (https://humanatlas.io/), licensed CC BY 4.0
-(https://creativecommons.org/licenses/by/4.0/).
-
-Changes: pregnancy structures and schematic lymph-node interior removed; skin gently smoothed;
-eyelid openings, eyelids, eyelashes, eyebrows, lip colour and a pulled-back hairstyle added;
-overlapping liver, spleen, kidney and bladder surfaces separated; soft shadowing baked in;
-meshes simplified and compressed with meshoptimizer for web display.
+Built for Stratum Anatomy from two sources:
+- Z-Anatomy (https://www.z-anatomy.com/, CC BY-SA 4.0), built on BodyParts3D (DBCLS, CC BY 4.0):
+  skin, muscles, bones, joints, nerves, vessels, brain and organs, reshaped to adult female
+  proportions with a thin-plate-spline warp; male-only structures removed and the groin skin rebuilt.
+- Human Reference Atlas (HRA) united female reference model v1.5, HuBMAP / CCF (https://humanatlas.io/),
+  CC BY 4.0: breast tissue, nipples and areolae, uterus, uterine tubes, ovaries, vagina, their
+  ligaments and vessels, placed by fitting the HRA pelvis to this pelvis.
+Hair, eyebrows and breast shape were modelled for this site. Shared under CC BY-SA 4.0.
