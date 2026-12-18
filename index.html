@@ -6,6 +6,13 @@
 <title>Stratum Anatomy · Interactive 3D human anatomy atlas</title>
 <meta name="description" content="Learn human anatomy in 3D. Peel the body from skin to skeleton, isolate any region, and trace every major nerve and vessel. Free, open anatomical data.">
 <meta name="theme-color" content="#1b2833">
+<script>
+(function(){var M=window.__PREM={};window.__pre=function(u){if(!M[u])M[u]=fetch(u).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status+' '+u);return r.arrayBuffer();}).catch(function(e){delete M[u];throw e;});return M[u];};
+var w='male';try{w=localStorage.getItem('stratumModel')||'male';}catch(e){}if(w!=='female')w='male';
+var B=w==='female'?'models/female/':'models/',F={"male": {"skin": "skin.fa6203e3.smz", "eyes": "eyes.d900dbd4.smz"}, "female": {"skin": "skin.e0ea6a1b.smz", "eyes": "eyes.900cbe40.smz"}}[w];window.__pre(B+'manifest.json');window.__pre(B+F.skin);window.__pre(B+F.eyes);})();
+</script>
+<link rel="modulepreload" href="vendor/three-r160.js">
+
 <link rel="manifest" href="site.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,22 +23,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js">
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-} }
-</script>
 <style>
 :root{
   --ink:#16232e; --ink-2:#3d4d59; --muted:#65737d;
@@ -222,6 +213,18 @@ footer p{max-width:80ch}
 .lesson .stick{position:sticky;top:calc(var(--hdr) + var(--safe-t));height:calc(100svh - var(--hdr) - var(--safe-t))}
 .lesson .stick .stage-slot{height:100%}
 .crumb{font-size:14px;color:var(--muted);margin:0 0 14px}
+.atlas-tabs{max-width:460px;margin:18px 0 0}
+.course-note{color:var(--ink-2);font-size:15px;margin:18px 0 0;max-width:70ch}
+.blockh{font:500 26px/1.2 var(--read);margin:34px 0 10px;letter-spacing:-.01em}
+.blockh small{display:block;font:500 14px/1.4 var(--ui);color:var(--muted);margin-top:4px;letter-spacing:0}
+.lp-all{display:flex;gap:8px;margin:0 0 12px}
+.lp-all button,.lph button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 10px;font-size:12.5px;color:var(--ink)}
+.lpb{margin:0 0 14px}
+.lph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;font:600 12.5px/1.3 var(--ui);color:var(--ink-2)}
+.lph span:last-child{display:flex;gap:4px;flex:none}
+.lph button{padding:2px 8px;font-size:12px}
+.lecpick .chips button{font-size:12.5px;padding:4px 9px}
+.lp-count{font-size:13px;color:var(--muted);margin:2px 0 0}
 .crumb a{color:var(--muted)}
 .lesson h1{font:500 46px/1.04 var(--read);letter-spacing:-.02em;margin:0 0 14px}
 .lesson .intro{font:400 20px/1.5 var(--read);color:var(--ink-2);margin:0 0 30px}
@@ -401,7 +404,9 @@ footer p{max-width:80ch}
         <h1>Atlas</h1>
         <p>Regional anatomy lessons with a live model beside the text. Tap any underlined structure to find it in 3D; use "Show in 3D" on a section to set up the view for that part of the dissection.</p>
       </div>
-      <div class="region-list" id="atlasRegions"></div>
+      <div class="seg atlas-tabs" id="atlasTabs"><button data-v="all">Everything</button><button data-v="course">General Anatomy lectures</button></div>
+      <div id="atlasAll"><div class="region-list" id="atlasRegions" style="margin-top:22px"></div></div>
+      <div id="atlasCourse" hidden></div>
     </div>
     <footer><div class="wrap" id="creditsAtlas"></div></footer>
   </section>
@@ -424,6 +429,14 @@ footer p{max-width:80ch}
     <div class="tool qz">
       <aside class="side">
         <div class="grp show">
+          <h3>Test on</h3>
+          <div class="seg" id="qScope"><button data-v="all">Everything</button><button data-v="lec">Lecture material only</button></div>
+        </div>
+        <div class="grp show" id="qLecGrp" hidden>
+          <h3>Lectures</h3>
+          <div class="lecpick" id="qLec"></div>
+        </div>
+        <div class="grp show" id="qRegionGrp">
           <h3>Region</h3>
           <div class="chips" id="quizRegion"></div>
         </div>
@@ -432,7 +445,7 @@ footer p{max-width:80ch}
           <div class="chips" id="quizType"></div>
         </div>
         <div class="grp show">
-          <p class="help">Structures smaller than about a centimetre are left out so every question is answerable by eye. Both sides count as the same answer.</p>
+          <p class="help" id="qHelp">Structures smaller than about a centimetre are left out so every question is answerable by eye. Both sides count as the same answer.</p>
         </div>
       </aside>
       <div class="stage-slot" data-slot="quiz"></div>
@@ -453,12 +466,21 @@ footer p{max-width:80ch}
     <div class="tool qz">
       <aside class="side">
         <div class="grp show">
+          <h3>Test on</h3>
+          <div class="seg" id="exScope"><button data-v="all">Everything</button><button data-v="lec">Lecture material only</button></div>
+        </div>
+        <div class="grp show" id="exLecGrp" hidden>
+          <h3>Lectures to test</h3>
+          <div class="lecpick" id="exLec"></div>
+          <button class="btn primary" id="exStartLec" style="width:100%;justify-content:center;margin-top:6px">Start exam on these lectures</button>
+        </div>
+        <div class="grp show">
           <h3>Exam type</h3>
           <div class="seg" id="exMode"><button data-v="random">Random 25</button><button data-v="custom">Custom</button></div>
           <p class="help" style="margin-top:10px" id="exModeHelp"></p>
         </div>
         <div class="grp show" id="exBuilder" hidden>
-          <h3>Regions</h3><div class="chips" id="exRegions"></div>
+          <div id="exRegWrap"><h3>Regions</h3><div class="chips" id="exRegions"></div></div>
           <h3 style="margin-top:16px">Structure types</h3><div class="chips" id="exTypes"></div>
           <p class="help" style="margin-top:12px" id="exAvail"></p>
           <button class="btn primary" id="exStartCustom" style="width:100%;justify-content:center">Start custom exam</button>
@@ -497,209 +519,12 @@ footer p{max-width:80ch}
     <div class="views" id="views">
       <button data-view="front">Front</button><button data-view="back">Back</button><button data-view="right">Right</button><button data-view="left">Left</button><button data-view="top">Top</button><button data-view="bottom">Sole</button><button data-view="reset" aria-label="Reset view">Reset</button><button data-view="zin" aria-label="Zoom in">+</button><button data-view="zout" aria-label="Zoom out">&minus;</button>
     </div>
-    <div class="loadbar" id="loadbar"><span id="loadtxt">Loading</span><div class="bar"><i id="loadfill"></i></div></div>
     <div class="stage-hint" id="hint">Drag to rotate · pinch or scroll to zoom · double-tap to center</div>
     <div class="fail" id="fail"><div><p><b>3D view could not start.</b></p><p id="failMsg">This browser does not support WebGL 2. Try the latest Chrome, Safari or Firefox.</p></div></div>
   </div>
 </div>
-<script type="module">// This file is part of meshoptimizer library and is distributed under the terms of MIT License.
-// Copyright (C) 2016-2026, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)
-var MeshoptDecoder = (function () {
-	// Built with clang version 22.1.0-wasi-sdk
-	// Built from meshoptimizer 1.3
-	var wasm_base =
-		'b9H79Tebbbe8Fv9Gbb9Gvuuuuueu9Giuuub9Geueu9Giuuueuixkbeeeddddillviebeoweuecj:Gdkr;Neqo9TW9T9VV95dbH9F9F939H79T9F9J9H229F9Jt9VV7bb8A9TW79O9V9Wt9F9KW9J9V9KW9wWVtW949c919M9MWVbeY9TW79O9V9Wt9F9KW9J9V9KW69U9KW949c919M9MWVbdE9TW79O9V9Wt9F9KW9J9V9KW69U9KW949tWG91W9U9JWbiL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9p9JtblK9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9r919HtbvL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVT949WboY9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVJ9V29VVbrl79IV9Rbwq;X8:kdbk:kYi5ud9:du8Jjjjjbcjq9Rgv8Kjjjjbc9:hodnalTmbcuhoaiRbbgrc;WeGc:Ge9hmbarcsGgwce0mbc9:hoalcufadcd4cbawEgDadfgrcKcaawEgqaraq0Egk6mbaicefhxcj;abad9Uc;WFbGcjdadca0EhmaialfgPar9Rgoadfhsavaoadz:jjjjbgzceVhHcbhOdndninaeaO9nmeaPax9RaD6mdamaeaO9RaOamfgoae6EgAcsfglc9WGhCaAcethXaxaDfhiaOaeaoaeao6E9RhQalcl4cifcd4hLazcjdfaAfhKcbhYabaOad2fg8AhEaHh3incbh5dnawTmbaxaYcd4fRbbh5kcbh8Eazcjdfhqinaih8Fdndndndna5a8Ecet4ciGgoc9:fPdebdkaPa8F9RaA6mrazcjdfa8EaA2fa8FaAz:jjjjb8Aa8FaAfhixdkazcjdfa8EaA2fcbaAz:kjjjb8Aa8FhixekaPa8F9RaL6mva8FaLfhidnaCTmbaPai9RcK6mbaocdtc:q:G:cjbfcj:G:cjbawEhaczhrcbhlinargoc9Wfghaqfhrdndndndndndnaaa8Fahco4fRbbalcoG4ciGcdtfydbPDbedvivvvlvkar9cb83bwar9cb83bbxlkarcbaiRbdai8Xbb9c:c:qj:bw9:9c:q;c1:I1e:d9c:b:c:e1z9:gg9cjjjjjz:dg8J9qE86bbaqaofgrcGfcbaicdfa8J9c8N1:NfghRbbag9cjjjjjw:dg8J9qE86bbarcVfcbaha8J9c8M1:NfghRbbag9cjjjjjl:dg8J9qE86bbarc7fcbaha8J9c8L1:NfghRbbag9cjjjjjd:dg8J9qE86bbarctfcbaha8J9c8K1:NfghRbbag9cjjjjje:dg8J9qE86bbarc91fcbaha8J9c8J1:NfghRbbag9cjjjj;ab:dg8J9qE86bbarc4fcbaha8J9cg1:NfghRbbag9cjjjja:dg8J9qE86bbarc93fcbaha8J9ch1:NfghRbbag9cjjjjz:dgg9qE86bbarc94fcbahag9ca1:NfghRbbai8Xbe9c:c:qj:bw9:9c:q;c1:I1e:d9c:b:c:e1z9:gg9cjjjjjz:dg8J9qE86bbarc95fcbaha8J9c8N1:NfgiRbbag9cjjjjjw:dg8J9qE86bbarc96fcbaia8J9c8M1:NfgiRbbag9cjjjjjl:dg8J9qE86bbarc97fcbaia8J9c8L1:NfgiRbbag9cjjjjjd:dg8J9qE86bbarc98fcbaia8J9c8K1:NfgiRbbag9cjjjjje:dg8J9qE86bbarc99fcbaia8J9c8J1:NfgiRbbag9cjjjj;ab:dg8J9qE86bbarc9:fcbaia8J9cg1:NfgiRbbag9cjjjja:dg8J9qE86bbarcufcbaia8J9ch1:NfgiRbbag9cjjjjz:dgg9qE86bbaiag9ca1:NfhixikaraiRblaiRbbghco4g8Ka8KciSg8KE86bbaqaofgrcGfaiclfa8Kfg8KRbbahcl4ciGg8La8LciSg8LE86bbarcVfa8Ka8Lfg8KRbbahcd4ciGg8La8LciSg8LE86bbarc7fa8Ka8Lfg8KRbbahciGghahciSghE86bbarctfa8Kahfg8KRbbaiRbeghco4g8La8LciSg8LE86bbarc91fa8Ka8Lfg8KRbbahcl4ciGg8La8LciSg8LE86bbarc4fa8Ka8Lfg8KRbbahcd4ciGg8La8LciSg8LE86bbarc93fa8Ka8Lfg8KRbbahciGghahciSghE86bbarc94fa8Kahfg8KRbbaiRbdghco4g8La8LciSg8LE86bbarc95fa8Ka8Lfg8KRbbahcl4ciGg8La8LciSg8LE86bbarc96fa8Ka8Lfg8KRbbahcd4ciGg8La8LciSg8LE86bbarc97fa8Ka8Lfg8KRbbahciGghahciSghE86bbarc98fa8KahfghRbbaiRbigico4g8Ka8KciSg8KE86bbarc99faha8KfghRbbaicl4ciGg8Ka8KciSg8KE86bbarc9:faha8KfghRbbaicd4ciGg8Ka8KciSg8KE86bbarcufaha8KfgrRbbaiciGgiaiciSgiE86bbaraifhixdkaraiRbwaiRbbghcl4g8Ka8KcsSg8KE86bbaqaofgrcGfaicwfa8Kfg8KRbbahcsGghahcsSghE86bbarcVfa8KahfghRbbaiRbeg8Kcl4g8La8LcsSg8LE86bbarc7faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarctfaha8KfghRbbaiRbdg8Kcl4g8La8LcsSg8LE86bbarc91faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc4faha8KfghRbbaiRbig8Kcl4g8La8LcsSg8LE86bbarc93faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc94faha8KfghRbbaiRblg8Kcl4g8La8LcsSg8LE86bbarc95faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc96faha8KfghRbbaiRbvg8Kcl4g8La8LcsSg8LE86bbarc97faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc98faha8KfghRbbaiRbog8Kcl4g8La8LcsSg8LE86bbarc99faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc9:faha8KfghRbbaiRbrgicl4g8Ka8KcsSg8KE86bbarcufaha8KfgrRbbaicsGgiaicsSgiE86bbaraifhixekarai8Pbw83bwarai8Pbb83bbaiczfhikdnaoaC9pmbalcdfhlaoczfhraPai9RcL0mekkaoaC6moaimexokaCmva8FTmvkaqaAfhqa8Ecefg8Ecl9hmbkdndndndnawTmbasaYcd4fRbbgociGPlbedrbkaATmdazaYfh8Fazcjdfhhcbh8EaEhaina8FRbbhraahocbhlinaoahalfRbbgqce4cbaqceG9R7arfgr86bbaoadfhoaAalcefgl9hmbkaacefhaa8Fcefh8FahaAfhha8Ecefg8Ecl9hmbxikkaATmeazaYfhaazcjdfhhcbhoceh8EaKh8FinaEaofhlaa8Vbbhrcbhoinala8FaofRbbcwtahaofRbbgqVc;:FiGce4cbaqceG9R7arfgr87bbaladfhlaQaocefgofmbka8FaXfh8FcdhoaacdfhaahaXfhha8EceGhlcbh8EalmbxdkkaATmbaocl4h8EazaYfRbbhqcwhoa3hlinalRbbaotaqVhqalcefhlaocwfgoca9hmbkcbhhaEh8FaKhainazcjdfahfRbbhrcwhoaahlinalRbbaotarVhralaAfhlaocwfgoca9hmbkara8E94aq7hqcbhoa8Fhlinalaqao486bbalcefhlaocwfgoca9hmbka8Fadfh8FaacefhaahcefghaA9hmbkkaEclfhEa3clfh3aYclfgYad6mbkaza8AaAcufad2fadz:jjjjb8AaAaOfhOaihxaimbkc9:hoxdkcbc99aPax9RakSEhoxekc9:hokavcjqf8Kjjjjbaok:bsesu8Jjjjjbc;ae9Rgv8Kjjjjbc9:hodnalaeci9UgrcHf6mbcuhoaiRbbgwc;WeGc;Ge9hmbawcsGgwce0mbavc;abfcFecjez:kjjjb8Aav9cu83iUav9cu83i8Wav9cu83iyav9cu83iaav9cu83iKav9cu83izav9cu83iwav9cu83ibaialfc9WfhDaicefgiarfhqdndnaeci9pmbaqhexekcmcsawceSEhkcbhxcbhmaqhecbhlcbhoindndnaiRbbgrc;Ve0mbavc;abfaoarcu7gPcl4fcsGcitfgwydlhsawydbhzdndnarcsGgwak9pmbavalaPfcsGcdtfydbaxawEhraxawTgHfhxxekdnaeaD9nmbc9:hoxokdndnawcsSmbcehHamawcetfcWfhrxekaecefhrae8SbbgwcFeGhPdndnawcu9mmbarhexekaecvfheaPcFbGhPcrhwdninar8SbbgHcFbGawtaPVhPaHcu9kmearcefhrawcrfgwc8J9hmbxdkkarcefhekcehHaPce4cbaPceG9R7amfhrkarhmkavc;abfaocitfgwarBdbawasBdlavalcdtfarBdbavc;abfaocefcsGcitfgwazBdbawarBdlaocdfhoaHalfhldnadcd9hmbabar87elabas87edabaz87ebabcofhbxdkabarBdwabasBdlabazBdbabcxfhbxekdnarcpe0mbavalaDarcsGfRbbgwcl4gP9RcsGcdtfydbaxcefgsaPEhravalaw9RcsGcdtfydbasaPTgzfgsawcsGgPEhwaPThPdndnadcd9hmbabaw87elabar87edabax87ebcohHxekabawBdwabarBdlabaxBdbcxhHkavalcdtfaxBdbavc;abfaocitfgOarBdbaOaxBdlavalcefglcsGcdtfarBdbavc;abfaocefcsGcitfgOawBdbaOarBdlavalazfglcsGcdtfawBdbavc;abfaocdfcsGcitfgraxBdbarawBdlaocifhoabaHfhbalaPfhlasaPfhxxekdnaeaD9nmbc9:hoxlkaxcbaeRbbgwEgHarc;:eSgrfhsawcsGhOdndnawcl4gAmbascefhzxekashzavalaA9RcsGcdtfydbhskdndnaOmbazcefhxxekazhxavalaw9RcsGcdtfydbhzkdndnarTmbaecefhrxekaecdfhrae8SbegPcFeGhwdnaPcu9kmbaecofhHawcFbGhwcrhedninar8SbbgPcFbGaetawVhwaPcu9kmearcefhraecrfgec8J9hmbkaHhrxekarcefhrkawce4cbawceG9R7amfgmhHkdndnaAcsSmbarhwxekarcefhwar8SbbgecFeGhPdnaecu9kmbarcvfhsaPcFbGhPcrhedninaw8SbbgrcFbGaetaPVhParcu9kmeawcefhwaecrfgec8J9hmbkashwxekawcefhwkaPce4cbaPceG9R7amfgmhskdndnaOcsSmbawhexekawcefheaw8SbbgrcFeGhPdnarcu9kmbawcvfhzaPcFbGhPcrhrdninae8SbbgwcFbGartaPVhPawcu9kmeaecefhearcrfgrc8J9hmbkazhexekaecefhekaPce4cbaPceG9R7amfgmhzkdndnadcd9hmbabaz87elabas87edabaH87ebcohrxekabazBdwabasBdlabaHBdbcxhrkavc;abfaocitfgwasBdbawaHBdlavalcdtfaHBdbavc;abfaocefcsGcitfgwazBdbawasBdlavalcefglcsGcdtfasBdbavc;abfaocdfcsGcitfgwaHBdbawazBdlavalaATaAcsSVfglcsGcdtfazBdbalaOTaOcsSVfhlaocifhoabarfhbkaocsGhoalcsGhlaicefgiaq6mbkkcbc99aeaDSEhokavc;aef8Kjjjjbaok:clevu8Jjjjjbcz9Rhvdnalaecvf9pmbc9:skdnaiRbbc;:eGc;qeSmbcuskav9cb83iwaicefhoaialfc98fhrdnaeTmbdnadcdSmbcbhwindnaoar6mbc9:skaocefhlao8SbbgicFeGhddndnaicu9mmbalhoxekaocvfhoadcFbGhdcrhidninal8SbbgDcFbGaitadVhdaDcu9kmealcefhlaicrfgic8J9hmbxdkkalcefhokabawcdtfadc8Etc8F91adcd47avcwfadceGcdtVglydbfgiBdbalaiBdbawcefgwae9hmbxdkkcbhwindnaoar6mbc9:skaocefhlao8SbbgicFeGhddndnaicu9mmbalhoxekaocvfhoadcFbGhdcrhidninal8SbbgDcFbGaitadVhdaDcu9kmealcefhlaicrfgic8J9hmbxdkkalcefhokabawcetfadc8Etc8F91adcd47avcwfadceGcdtVglydbfgi87ebalaiBdbawcefgwae9hmbkkcbc99aoarSEk:Lvoeue99dud99eud99dndnadcl9hmbaeTmeindndnabcdfgd8Sbb:Yab8Sbbgi:Ygl:l:tabcefgv8Sbbgo:Ygr:l:tgwJbb;:9cawawNJbbbbawawJbbbb9GgDEgq:mgkaqaicb9iEalMgwawNakaqaocb9iEarMgqaqNMM:r:vglNJbbbZJbbb:;aDEMgr:lJbbb9p9DTmbar:Ohixekcjjjj94hikadai86bbdndnaqalNJbbbZJbbb:;aqJbbbb9GEMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkavad86bbdndnawalNJbbbZJbbb:;awJbbbb9GEMgw:lJbbb9p9DTmbaw:Ohdxekcjjjj94hdkabad86bbabclfhbaecufgembxdkkaeTmbindndnabclfgd8Ueb:Yab8Uebgi:Ygl:l:tabcdfgv8Uebgo:Ygr:l:tgwJb;:FSawawNJbbbbawawJbbbb9GgDEgq:mgkaqaicb9iEalMgwawNakaqaocb9iEarMgqaqNMM:r:vglNJbbbZJbbb:;aDEMgr:lJbbb9p9DTmbar:Ohixekcjjjj94hikadai87ebdndnaqalNJbbbZJbbb:;aqJbbbb9GEMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkavad87ebdndnawalNJbbbZJbbb:;awJbbbb9GEMgw:lJbbb9p9DTmbaw:Ohdxekcjjjj94hdkabad87ebabcwfhbaecufgembkkk:4ioiue99dud99dud99dnaeTmbcbhiabhlindndnal8Uebgv:YgoJ:ji:1Salcof8UebgrciVgw:Y:vgDNJbbbZJbbb:;avcu9kEMgq:lJbbb9p9DTmbaq:Ohkxekcjjjj94hkkalclf8Uebhvalcdf8UebhxalarcefciGcetfak87ebdndnax:YgqaDNJbbbZJbbb:;axcu9kEMgm:lJbbb9p9DTmbam:Ohxxekcjjjj94hxkabaiarciGgkfcd7cetfax87ebdndnav:YgmaDNJbbbZJbbb:;avcu9kEMgP:lJbbb9p9DTmbaP:Ohvxekcjjjj94hvkalarcufciGcetfav87ebdndnawaw2:ZgPaPMaoaoN:taqaqN:tamamN:tgoJbbbbaoJbbbb9GE:raDNJbbbZMgD:lJbbb9p9DTmbaD:Ohrxekcjjjj94hrkalakcetfar87ebalcwfhlaiclfhiaecufgembkkk9mbdnadcd4ae2gdTmbinababydbgecwtcw91:Yaece91cjjj98Gcjjj;8if::NUdbabclfhbadcufgdmbkkk:Tvirud99eudndnadcl9hmbaeTmeindndnabRbbgiabcefgl8Sbbgvabcdfgo8Sbbgrf9R:YJbbuJabcifgwRbbgdce4adVgDcd4aDVgDcl4aDVgD:Z:vgqNJbbbZMgk:lJbbb9p9DTmbak:Ohxxekcjjjj94hxkaoax86bbdndnaraif:YaqNJbbbZMgk:lJbbb9p9DTmbak:Ohoxekcjjjj94hokalao86bbdndnavaifar9R:YaqNJbbbZMgk:lJbbb9p9DTmbak:Ohixekcjjjj94hikabai86bbdndnaDadcetGadceGV:ZaqNJbbbZMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkawad86bbabclfhbaecufgembxdkkaeTmbindndnab8Vebgiabcdfgl8Uebgvabclfgo8Uebgrf9R:YJbFu9habcofgw8Vebgdce4adVgDcd4aDVgDcl4aDVgDcw4aDVgD:Z:vgqNJbbbZMgk:lJbbb9p9DTmbak:Ohxxekcjjjj94hxkaoax87ebdndnaraif:YaqNJbbbZMgk:lJbbb9p9DTmbak:Ohoxekcjjjj94hokalao87ebdndnavaifar9R:YaqNJbbbZMgk:lJbbb9p9DTmbak:Ohixekcjjjj94hikabai87ebdndnaDadcetGadceGV:ZaqNJbbbZMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkawad87ebabcwfhbaecufgembkkk9teiucbcbyd:K:G:cjbgeabcifc98GfgbBd:K:G:cjbdndnabZbcztgd9nmbcuhiabad9RcFFifcz4nbcuSmekaehikaik;LeeeudndnaeabVciGTmbabhixekdndnadcz9pmbabhixekabhiinaiaeydbBdbaiclfaeclfydbBdbaicwfaecwfydbBdbaicxfaecxfydbBdbaeczfheaiczfhiadc9Wfgdcs0mbkkadcl6mbinaiaeydbBdbaeclfheaiclfhiadc98fgdci0mbkkdnadTmbinaiaeRbb86bbaicefhiaecefheadcufgdmbkkabk;aeedudndnabciGTmbabhixekaecFeGc:b:c:ew2hldndnadcz9pmbabhixekabhiinaialBdbaicxfalBdbaicwfalBdbaiclfalBdbaiczfhiadc9Wfgdcs0mbkkadcl6mbinaialBdbaiclfhiadc98fgdci0mbkkdnadTmbinaiae86bbaicefhiadcufgdmbkkabkk83dbcj:Gdk8Kbbbbdbbblbbbwbbbbbbbebbbdbbblbbbwbbbbc:K:Gdkl8W:qbb'; // embed! base
-	var wasm_simd =
-		'b9H79TebbbeKl9Gbb9Gvuuuuueu9Giuuub9Geueuixkbbebeeddddilve9Weeeviebeoweuecj:Gdkr;Neqo9TW9T9VV95dbH9F9F939H79T9F9J9H229F9Jt9VV7bb8A9TW79O9V9Wt9F9KW9J9V9KW9wWVtW949c919M9MWVbdY9TW79O9V9Wt9F9KW9J9V9KW69U9KW949c919M9MWVblE9TW79O9V9Wt9F9KW9J9V9KW69U9KW949tWG91W9U9JWbvL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9p9JtboK9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9r919HtbrL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVT949WbwY9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVJ9V29VVbDl79IV9Rbqq:I9Dklbzik94evu8Jjjjjbcz9Rhbcbheincbhdcbhiinabcwfadfaicjuaead4ceGglE86bbaialfhiadcefgdcw9hmbkaeai86b:q:W:cjbaecitab8Piw83i:q:G:cjbaecefgecjd9hmbkk:SBlEud97dur978Jjjjjbcj;kb9Rgv8Kjjjjbc9:hodnalTmbcuhoaiRbbgrc;WeGc:Ge9hmbarcsGgwce0mbc9:hoalcufadcd4cbawEgDadfgrcKcaawEgqaraq0Egk6mbaialfgxar9RhodnadTgmmbavaoad;8qbbkaicefhPcj;abad9Uc;WFbGcjdadca0EhsdndndnadTmbaoadfhzcbhHinaeaH9nmdaxaP9RaD6miabaHad2fgOavcjdfasaeaH9RaHasfae6EgAaAcsfgoc9WGgCSEhXaPaDfhQaocl4cifcd4hLavcj;cbfaCcetfhKavcj;cbfaCci2fhYavcj;cbfaCfh8AcbhEaoc;ab6h3incbh5dnawTmbaPaEcd4fRbbh5kcbh8Eavcj;cbfh8Findndndndna5a8Ecet4ciGgoc9:fPdebdkaxaQ9RaC6mwdnaCTmbavcj;cbfa8EaC2faQaC;8qbbkaQaAfhQxdkaCTmeavcj;cbfa8EaC2fcbaC;8kbxekaxaQ9RaL6moaoclVcbawEhraQaLfhocbhidna3mbaxao9Rc;Gb6mbcbhlina8FalfhidndndndndndnaQalco4fRbbgqciGarfPDbedibledibkaipxbbbbbbbbbbbbbbbbpklbxlkaiaopbblaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLgacdp:meaapmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9oghpxiiiiiiiiiiiiiiiip8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Nggcitpbi:q:G:cjbagRb:q:W:cjbggpsaap5e9cjF;8;4;W;G;ab9:9cU1:Ng8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spklbagaoclffa8JRb:q:W:cjbfhoxikaiaopbbwaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLpxssssssssssssssssp9oghpxssssssssssssssssp8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Nggcitpbi:q:G:cjbagRb:q:W:cjbggpsaap5e9cjF;8;4;W;G;ab9:9cU1:Ng8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spklbagaocwffa8JRb:q:W:cjbfhoxdkaiaopbbbpklbaoczfhoxekaiaopbbdaoRbbggcitpbi:q:G:cjbagRb:q:W:cjbggpsaoRbeg8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPpklbagaocdffa8JRb:q:W:cjbfhokdndndndndndnaqcd4ciGarfPDbedibledibkaiczfpxbbbbbbbbbbbbbbbbpklbxlkaiczfaopbblaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLgacdp:meaapmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9oghpxiiiiiiiiiiiiiiiip8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Nggcitpbi:q:G:cjbagRb:q:W:cjbggpsaap5e9cjF;8;4;W;G;ab9:9cU1:Ng8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spklbagaoclffa8JRb:q:W:cjbfhoxikaiczfaopbbwaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLpxssssssssssssssssp9oghpxssssssssssssssssp8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Nggcitpbi:q:G:cjbagRb:q:W:cjbggpsaap5e9cjF;8;4;W;G;ab9:9cU1:Ng8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spklbagaocwffa8JRb:q:W:cjbfhoxdkaiczfaopbbbpklbaoczfhoxekaiczfaopbbdaoRbbggcitpbi:q:G:cjbagRb:q:W:cjbggpsaoRbeg8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPpklbagaocdffa8JRb:q:W:cjbfhokdndndndndndnaqcl4ciGarfPDbedibledibkaicafpxbbbbbbbbbbbbbbbbpklbxlkaicafaopbblaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLgacdp:meaapmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9oghpxiiiiiiiiiiiiiiiip8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Nggcitpbi:q:G:cjbagRb:q:W:cjbggpsaap5e9cjF;8;4;W;G;ab9:9cU1:Ng8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spklbagaoclffa8JRb:q:W:cjbfhoxikaicafaopbbwaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLpxssssssssssssssssp9oghpxssssssssssssssssp8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Nggcitpbi:q:G:cjbagRb:q:W:cjbggpsaap5e9cjF;8;4;W;G;ab9:9cU1:Ng8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spklbagaocwffa8JRb:q:W:cjbfhoxdkaicafaopbbbpklbaoczfhoxekaicafaopbbdaoRbbggcitpbi:q:G:cjbagRb:q:W:cjbggpsaoRbeg8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPpklbagaocdffa8JRb:q:W:cjbfhokdndndndndndnaqco4arfPDbedibledibkaic8Wfpxbbbbbbbbbbbbbbbbpklbxlkaic8Wfaopbblaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLgacdp:meaapmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9oghpxiiiiiiiiiiiiiiiip8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Ngicitpbi:q:G:cjbaiRb:q:W:cjbgipsaap5e9cjF;8;4;W;G;ab9:9cU1:Ngqcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spklbaiaoclffaqRb:q:W:cjbfhoxikaic8Wfaopbbwaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLpxssssssssssssssssp9oghpxssssssssssssssssp8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Ngicitpbi:q:G:cjbaiRb:q:W:cjbgipsaap5e9cjF;8;4;W;G;ab9:9cU1:Ngqcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spklbaiaocwffaqRb:q:W:cjbfhoxdkaic8Wfaopbbbpklbaoczfhoxekaic8WfaopbbdaoRbbgicitpbi:q:G:cjbaiRb:q:W:cjbgipsaoRbegqcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPpklbaiaocdffaqRb:q:W:cjbfhokalc;abfhialcjefaC0meaihlaxao9Rc;Fb0mbkkdnaiaC9pmbaici4hlinaxao9RcK6mwa8FaifhqdndndndndndnaQaico4fRbbalcoG4ciGarfPDbedibledibkaqpxbbbbbbbbbbbbbbbbpkbbxlkaqaopbblaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLgacdp:meaapmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9oghpxiiiiiiiiiiiiiiiip8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Nggcitpbi:q:G:cjbagRb:q:W:cjbggpsaap5e9cjF;8;4;W;G;ab9:9cU1:Ng8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spkbbagaoclffa8JRb:q:W:cjbfhoxikaqaopbbwaopbbbgaclp:meaapmbzeHdOiAlCvXoQrLpxssssssssssssssssp9oghpxssssssssssssssssp8Jgap5b9cjF;8;4;W;G;ab9:9cU1:Nggcitpbi:q:G:cjbagRb:q:W:cjbggpsaap5e9cjF;8;4;W;G;ab9:9cU1:Ng8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPahaap9spkbbagaocwffa8JRb:q:W:cjbfhoxdkaqaopbbbpkbbaoczfhoxekaqaopbbdaoRbbggcitpbi:q:G:cjbagRb:q:W:cjbggpsaoRbeg8Jcitpbi:q:G:cjbp9UpmbedilvorzHOACXQLpPpkbbagaocdffa8JRb:q:W:cjbfhokalcdfhlaiczfgiaC6mbkkaohQaoTmoka8FaCfh8Fa8Ecefg8Ecl9hmbkdndndndnawTmbazaEcd4fRbbglciGPlbedwbkaCTmdaXaEfhlavaEfpbdbh8Kcbhoinalavcj;cbfaofpblbg8La8Aaofpblbg8MpmbzeHdOiAlCvXoQrLg8NaKaofpblbgyaYaofpblbg8PpmbzeHdOiAlCvXoQrLgIpmbezHdiOAlvCXorQLgacep9Taapxeeeeeeeeeeeeeeeeghp9op9Hp9rgaa8Kp9Ug8Kp9Abbbaladfgla8Kaaaapmlvorlvorlvorlvorp9Ug8Kp9Abbbaladfgla8KaaaapmwDqkwDqkwDqkwDqkp9Ug8Kp9Abbbaladfgla8KaaaapmxmPsxmPsxmPsxmPsp9Ug8Kp9Abbbaladfgla8Ka8NaIpmwDKYqk8AExm35Ps8E8Fgacep9Taaahp9op9Hp9rgap9Ug8Kp9Abbbaladfgla8Kaaaapmlvorlvorlvorlvorp9Ug8Kp9Abbbaladfgla8KaaaapmwDqkwDqkwDqkwDqkp9Ug8Kp9Abbbaladfgla8KaaaapmxmPsxmPsxmPsxmPsp9Ug8Kp9Abbbaladfgla8Ka8La8MpmwKDYq8AkEx3m5P8Es8Fg8Laya8PpmwKDYq8AkEx3m5P8Es8Fg8MpmbezHdiOAlvCXorQLgacep9Taaahp9op9Hp9rgap9Ug8Kp9Abbbaladfgla8Kaaaapmlvorlvorlvorlvorp9Ug8Kp9Abbbaladfgla8KaaaapmwDqkwDqkwDqkwDqkp9Ug8Kp9Abbbaladfgla8KaaaapmxmPsxmPsxmPsxmPsp9Ug8Kp9Abbbaladfgla8Ka8La8MpmwDKYqk8AExm35Ps8E8Fgacep9Taaahp9op9Hp9rgap9Ughp9Abbbaladfglahaaaapmlvorlvorlvorlvorp9Ughp9AbbbaladfglahaaaapmwDqkwDqkwDqkwDqkp9Ughp9AbbbaladfglahaaaapmxmPsxmPsxmPsxmPsp9Ug8Kp9AbbbaladfhlaoczfgoaC6mbxikkaCTmeaXaEfhlavaEfpbdbh8Kcbhoinalavcj;cbfaofpblbg8La8Aaofpblbg8MpmbzeHdOiAlCvXoQrLg8NaKaofpblbgyaYaofpblbg8PpmbzeHdOiAlCvXoQrLgIpmbezHdiOAlvCXorQLgacep:neaapxebebebebebebebebghp9op:bep9rgaa8Kp:oeg8Kp9Abbbaladfgla8Kaaaapmlvorlvorlvorlvorp:oeg8Kp9Abbbaladfgla8KaaaapmwDqkwDqkwDqkwDqkp:oeg8Kp9Abbbaladfgla8KaaaapmxmPsxmPsxmPsxmPsp:oeg8Kp9Abbbaladfgla8Ka8NaIpmwDKYqk8AExm35Ps8E8Fgacep:neaaahp9op:bep9rgap:oeg8Kp9Abbbaladfgla8Kaaaapmlvorlvorlvorlvorp:oeg8Kp9Abbbaladfgla8KaaaapmwDqkwDqkwDqkwDqkp:oeg8Kp9Abbbaladfgla8KaaaapmxmPsxmPsxmPsxmPsp:oeg8Kp9Abbbaladfgla8Ka8La8MpmwKDYq8AkEx3m5P8Es8Fg8Laya8PpmwKDYq8AkEx3m5P8Es8Fg8MpmbezHdiOAlvCXorQLgacep:neaaahp9op:bep9rgap:oeg8Kp9Abbbaladfgla8Kaaaapmlvorlvorlvorlvorp:oeg8Kp9Abbbaladfgla8KaaaapmwDqkwDqkwDqkwDqkp:oeg8Kp9Abbbaladfgla8KaaaapmxmPsxmPsxmPsxmPsp:oeg8Kp9Abbbaladfgla8Ka8La8MpmwDKYqk8AExm35Ps8E8Fgacep:neaaahp9op:bep9rgap:oeghp9Abbbaladfglahaaaapmlvorlvorlvorlvorp:oeghp9AbbbaladfglahaaaapmwDqkwDqkwDqkwDqkp:oeghp9AbbbaladfglahaaaapmxmPsxmPsxmPsxmPsp:oeg8Kp9AbbbaladfhlaoczfgoaC6mbxdkkaCTmbaXaEfhrcbhocbalcl4gl9Rc8FGhiavaEfpbdbhhinaravcj;cbfaofpblbg8Ka8Aaofpblbg8LpmbzeHdOiAlCvXoQrLg8MaKaofpblbg8NaYaofpblbgypmbzeHdOiAlCvXoQrLg8PpmbezHdiOAlvCXorQLgaaip:Reaaalp:Tep9qgaahp9rghp9Abbbaradfgrahaaaapmlvorlvorlvorlvorp9rghp9AbbbaradfgrahaaaapmwDqkwDqkwDqkwDqkp9rghp9AbbbaradfgrahaaaapmxmPsxmPsxmPsxmPsp9rghp9Abbbaradfgraha8Ma8PpmwDKYqk8AExm35Ps8E8Fgaaip:Reaaalp:Tep9qgap9rghp9Abbbaradfgrahaaaapmlvorlvorlvorlvorp9rghp9AbbbaradfgrahaaaapmwDqkwDqkwDqkwDqkp9rghp9AbbbaradfgrahaaaapmxmPsxmPsxmPsxmPsp9rghp9Abbbaradfgraha8Ka8LpmwKDYq8AkEx3m5P8Es8Fg8Ka8NaypmwKDYq8AkEx3m5P8Es8Fg8LpmbezHdiOAlvCXorQLgaaip:Reaaalp:Tep9qgap9rghp9Abbbaradfgrahaaaapmlvorlvorlvorlvorp9rghp9AbbbaradfgrahaaaapmwDqkwDqkwDqkwDqkp9rghp9AbbbaradfgrahaaaapmxmPsxmPsxmPsxmPsp9rghp9Abbbaradfgraha8Ka8LpmwDKYqk8AExm35Ps8E8Fgaaip:Reaaalp:Tep9qgap9rghp9Abbbaradfgrahaaaapmlvorlvorlvorlvorp9rghp9AbbbaradfgrahaaaapmwDqkwDqkwDqkwDqkp9rghp9AbbbaradfgrahaaaapmxmPsxmPsxmPsxmPsp9rghp9AbbbaradfhraoczfgoaC6mbkkaEclfgEad6mbkdnaXavcjdf9hmbaAad2goTmbaOavcjdfao;8qbbkdnammbavaXaAcufad2fad;8qbbkaAaHfhHc9:hoaQhPaQmbxlkkaeTmbaDalfhrcbhocuhlinaralaD9RglfaD6mdasaeao9Raoasfae6Eaofgoae6mbkaial9RhPkcbc99axaP9RakSEhoxekc9:hokavcj;kbf8Kjjjjbaokwbz:bjjjbkpPesu8Jjjjjbc;ae9Rgv8Kjjjjbc9:hodnalaeci9UgrcHf6mbcuhoaiRbbgwc;WeGc;Ge9hmbawcsGgwce0mbavc;abfcFecje;8kbav9cu83iUav9cu83i8Wav9cu83iyav9cu83iaav9cu83iKav9cu83izav9cu83iwav9cu83ibaialfc9WfhDaicefgiarfhqdndnaeci9pmbaqhexekcmcsawceSEhkcbhxcbhmaqhecbhlcbhoindndnaiRbbgrc;Ve0mbavc;abfaoarcu7gPcl4fcsGcitfgwydlhsawydbhzdndnarcsGgwak9pmbavalaPfcsGcdtfydbaxawEhraxawTgHfhxxekdnaeaD9nmbc9:hoxokdndnawcsSmbcehHamawcetfcWfhrxekaecefhrae8SbbgwcFeGhPdndnawcu9mmbarhexekaecvfheaPcFbGhPcrhwdninar8SbbgHcFbGawtaPVhPaHcu9kmearcefhrawcrfgwc8J9hmbxdkkarcefhekcehHaPce4cbaPceG9R7amfhrkarhmkavc;abfaocitfgwarBdbawasBdlavalcdtfarBdbavc;abfaocefcsGcitfgwazBdbawarBdlaocdfhoaHalfhldnadcd9hmbabar87elabas87edabaz87ebabcofhbxdkabarBdwabasBdlabazBdbabcxfhbxekdnarcpe0mbavalaDarcsGfRbbgwcl4gP9RcsGcdtfydbaxcefgsaPEhravalaw9RcsGcdtfydbasaPTgzfgsawcsGgPEhwaPThPdndnadcd9hmbabaw87elabar87edabax87ebcohHxekabawBdwabarBdlabaxBdbcxhHkavalcdtfaxBdbavc;abfaocitfgOarBdbaOaxBdlavalcefglcsGcdtfarBdbavc;abfaocefcsGcitfgOawBdbaOarBdlavalazfglcsGcdtfawBdbavc;abfaocdfcsGcitfgraxBdbarawBdlaocifhoabaHfhbalaPfhlasaPfhxxekdnaeaD9nmbc9:hoxlkaxcbaeRbbgwEgHarc;:eSgrfhsawcsGhOdndnawcl4gAmbascefhzxekashzavalaA9RcsGcdtfydbhskdndnaOmbazcefhxxekazhxavalaw9RcsGcdtfydbhzkdndnarTmbaecefhrxekaecdfhrae8SbegPcFeGhwdnaPcu9kmbaecofhHawcFbGhwcrhedninar8SbbgPcFbGaetawVhwaPcu9kmearcefhraecrfgec8J9hmbkaHhrxekarcefhrkawce4cbawceG9R7amfgmhHkdndnaAcsSmbarhwxekarcefhwar8SbbgecFeGhPdnaecu9kmbarcvfhsaPcFbGhPcrhedninaw8SbbgrcFbGaetaPVhParcu9kmeawcefhwaecrfgec8J9hmbkashwxekawcefhwkaPce4cbaPceG9R7amfgmhskdndnaOcsSmbawhexekawcefheaw8SbbgrcFeGhPdnarcu9kmbawcvfhzaPcFbGhPcrhrdninae8SbbgwcFbGartaPVhPawcu9kmeaecefhearcrfgrc8J9hmbkazhexekaecefhekaPce4cbaPceG9R7amfgmhzkdndnadcd9hmbabaz87elabas87edabaH87ebcohrxekabazBdwabasBdlabaHBdbcxhrkavc;abfaocitfgwasBdbawaHBdlavalcdtfaHBdbavc;abfaocefcsGcitfgwazBdbawasBdlavalcefglcsGcdtfasBdbavc;abfaocdfcsGcitfgwaHBdbawazBdlavalaATaAcsSVfglcsGcdtfazBdbalaOTaOcsSVfhlaocifhoabarfhbkaocsGhoalcsGhlaicefgiaq6mbkkcbc99aeaDSEhokavc;aef8Kjjjjbaok:clevu8Jjjjjbcz9Rhvdnalaecvf9pmbc9:skdnaiRbbc;:eGc;qeSmbcuskav9cb83iwaicefhoaialfc98fhrdnaeTmbdnadcdSmbcbhwindnaoar6mbc9:skaocefhlao8SbbgicFeGhddndnaicu9mmbalhoxekaocvfhoadcFbGhdcrhidninal8SbbgDcFbGaitadVhdaDcu9kmealcefhlaicrfgic8J9hmbxdkkalcefhokabawcdtfadc8Etc8F91adcd47avcwfadceGcdtVglydbfgiBdbalaiBdbawcefgwae9hmbxdkkcbhwindnaoar6mbc9:skaocefhlao8SbbgicFeGhddndnaicu9mmbalhoxekaocvfhoadcFbGhdcrhidninal8SbbgDcFbGaitadVhdaDcu9kmealcefhlaicrfgic8J9hmbxdkkalcefhokabawcetfadc8Etc8F91adcd47avcwfadceGcdtVglydbfgi87ebalaiBdbawcefgwae9hmbkkcbc99aoarSEk;Toio97eue97aec98Ghedndnadcl9hmbaeTmecbhdinababpbbbgicKp:RecKp:Sep;6eglaicwp:RecKp:Sep;6ealp;Geaiczp:RecKp:Sep;6egvp;Gep;Kep;Legopxbbbbbbbbbbbbbbbbp:2egralpxbbbjbbbjbbbjbbbjgwp9op9rp;Keglpxbb;:9cbb;:9cbb;:9cbb;:9calalp;Meaoaop;Meavaravawp9op9rp;Keglalp;Mep;Kep;Kep;Jep;Negvp;Mepxbbn0bbn0bbn0bbn0grp;KepxFbbbFbbbFbbbFbbbp9oaipxbbbFbbbFbbbFbbbFp9op9qalavp;Mearp;Kecwp:RepxbFbbbFbbbFbbbFbbp9op9qaoavp;Mearp;Keczp:RepxbbFbbbFbbbFbbbFbp9op9qpkbbabczfhbadclfgdae6mbxdkkaeTmbcbhdinabczfgDaDpbbbgipxbbbbbbFFbbbbbbFFgwp9oabpbbbgoaipmbediwDqkzHOAKY8AEgvczp:Reczp:Sep;6eglaoaipmlvorxmPsCXQL358E8FpxFubbFubbFubbFubbp9op;6eavczp:Sep;6egvp;Gealp;Gep;Kep;Legipxbbbbbbbbbbbbbbbbp:2egralpxbbbjbbbjbbbjbbbjgqp9op9rp;Keglpxb;:FSb;:FSb;:FSb;:FSalalp;Meaiaip;Meavaravaqp9op9rp;Keglalp;Mep;Kep;Kep;Jep;Negvp;Mepxbbn0bbn0bbn0bbn0grp;KepxFFbbFFbbFFbbFFbbp9oaiavp;Mearp;Keczp:Rep9qgialavp;Mearp;KepxFFbbFFbbFFbbFFbbp9oglpmwDKYqk8AExm35Ps8E8Fp9qpkbbabaoawp9oaialpmbezHdiOAlvCXorQLp9qpkbbabcafhbadclfgdae6mbkkk;2ileue97euo97dnaec98GgiTmbcbheinabcKfpx:ji:1S:ji:1S:ji:1S:ji:1SabpbbbglabczfgvpbbbgopmlvorxmPsCXQL358E8Fgrczp:Segwpxibbbibbbibbbibbbp9qp;6egDp;NegqaDaDp;MegDaDp;KealaopmbediwDqkzHOAKY8AEgDczp:Reczp:Sep;6eglalp;MeaDczp:Sep;6egoaop;Mearczp:Reczp:Sep;6egrarp;Mep;Kep;Kep;Lepxbbbbbbbbbbbbbbbbp:4ep;Jep;Mepxbbn0bbn0bbn0bbn0gDp;KepxFFbbFFbbFFbbFFbbgkp9oaqaop;MeaDp;Keczp:Rep9qgoaqalp;MeaDp;Keakp9oaqarp;MeaDp;Keczp:Rep9qgDpmwDKYqk8AExm35Ps8E8Fglp5eawclp:RegqpEi:T:j83ibavalp5baqpEd:T:j83ibabcwfaoaDpmbezHdiOAlvCXorQLgDp5eaqpEe:T:j83ibabaDp5baqpEb:T:j83ibabcafhbaeclfgeai6mbkkkuee97dnadcd4ae2c98GgeTmbcbhdinababpbbbgicwp:Recwp:Sep;6eaicep:SepxbbjFbbjFbbjFbbjFp9opxbbjZbbjZbbjZbbjZp:Uep;Mepkbbabczfhbadclfgdae6mbkkk:Sodw97euaec98Ghedndnadcl9hmbaeTmecbhdinabpxbbuJbbuJbbuJbbuJabpbbbgicKp:TeglaicYp:Tep9qgvcdp:Teavp9qgvclp:Teavp9qgop;6ep;Negvaicwp:RecKp:SegraipxFbbbFbbbFbbbFbbbgwp9ogDp:Uep;6ep;Mepxbbn0bbn0bbn0bbn0gqp;Kecwp:RepxbFbbbFbbbFbbbFbbp9oavaDarp:Xeaiczp:RecKp:Segip:Uep;6ep;Meaqp;Keawp9op9qavaDaraip:Uep:Xep;6ep;Meaqp;Keczp:RepxbbFbbbFbbbFbbbFbp9op9qavaoalcep:Rep9oalpxebbbebbbebbbebbbp9op9qp;6ep;Meaqp;KecKp:Rep9qpkbbabczfhbadclfgdae6mbxdkkaeTmbcbhdinabczfgkpxbFu9hbFu9hbFu9hbFu9habpbbbglakpbbbgrpmlvorxmPsCXQL358E8Fgvczp:TegqavcHp:Tep9qgicdp:Teaip9qgiclp:Teaip9qgicwp:Teaip9qgop;6ep;NegialarpmbediwDqkzHOAKY8AEgDpxFFbbFFbbFFbbFFbbglp9ograDczp:Segwp:Ueavczp:Reczp:SegDp:Xep;6ep;Mepxbbn0bbn0bbn0bbn0gvp;Kealp9oaiarawaDp:Uep:Xep;6ep;Meavp;Keczp:Rep9qgwaiaoaqcep:Rep9oaqpxebbbebbbebbbebbbp9op9qp;6ep;Meavp;Keczp:ReaiaDarp:Uep;6ep;Meavp;Kealp9op9qgipmwDKYqk8AExm35Ps8E8FpkbbabawaipmbezHdiOAlvCXorQLpkbbabcafhbadclfgdae6mbkkk9teiucbcbydj:G:cjbgeabcifc98GfgbBdj:G:cjbdndnabZbcztgd9nmbcuhiabad9RcFFifcz4nbcuSmekaehikaikkxebcj:Gdklz:zbb'; // embed! simd
-
-	var detector = new Uint8Array([
-		0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 3, 2, 0, 0, 5, 3, 1, 0, 1, 12, 1, 0, 10, 22, 2, 12, 0, 65, 0, 65, 0, 65, 0, 252, 10, 0, 0,
-		11, 7, 0, 65, 0, 253, 15, 26, 11,
-	]);
-	var wasmpack = new Uint8Array([
-		32, 0, 65, 2, 1, 106, 34, 33, 3, 128, 11, 4, 13, 64, 6, 253, 10, 7, 15, 116, 127, 5, 8, 12, 40, 16, 19, 54, 20, 9, 27, 255, 113, 17, 42, 67,
-		24, 23, 146, 148, 18, 14, 22, 45, 70, 69, 56, 114, 101, 21, 25, 63, 75, 136, 108, 28, 118, 29, 73, 115,
-	]);
-
-	if (typeof WebAssembly !== 'object') {
-		return {
-			supported: false,
-		};
-	}
-
-	var wasm = WebAssembly.validate(detector) ? unpack(wasm_simd) : unpack(wasm_base);
-
-	var instance;
-
-	var ready = WebAssembly.instantiate(wasm, {}).then(function (result) {
-		instance = result.instance;
-		instance.exports.__wasm_call_ctors();
-	});
-
-	function unpack(data) {
-		var result = new Uint8Array(data.length);
-		for (var i = 0; i < data.length; ++i) {
-			var ch = data.charCodeAt(i);
-			result[i] = ch > 96 ? ch - 97 : ch > 64 ? ch - 39 : ch + 4;
-		}
-		var write = 0;
-		for (var i = 0; i < data.length; ++i) {
-			result[write++] = result[i] < 60 ? wasmpack[result[i]] : (result[i] - 60) * 64 + result[++i];
-		}
-		return result.buffer.slice(0, write);
-	}
-
-	function decode(instance, fun, target, count, size, source, filter) {
-		var sbrk = instance.exports.sbrk;
-		var count4 = (count + 3) & ~3;
-		var tp = sbrk(count4 * size);
-		var sp = sbrk(source.length);
-		var heap = new Uint8Array(instance.exports.memory.buffer);
-		heap.set(source, sp);
-		var res = fun(tp, count, size, sp, source.length);
-		if (res == 0 && filter) {
-			filter(tp, count4, size);
-		}
-		target.set(heap.subarray(tp, tp + count * size));
-		sbrk(tp - sbrk(0));
-		if (res != 0) {
-			throw new Error('Malformed buffer data: ' + res);
-		}
-	}
-
-	var filters = {
-		NONE: '',
-		OCTAHEDRAL: 'meshopt_decodeFilterOct',
-		QUATERNION: 'meshopt_decodeFilterQuat',
-		EXPONENTIAL: 'meshopt_decodeFilterExp',
-		COLOR: 'meshopt_decodeFilterColor',
-	};
-
-	var decoders = {
-		ATTRIBUTES: 'meshopt_decodeVertexBuffer',
-		TRIANGLES: 'meshopt_decodeIndexBuffer',
-		INDICES: 'meshopt_decodeIndexSequence',
-	};
-
-	var workers = [];
-	var requestId = 0;
-
-	function createWorker(url) {
-		var worker = {
-			object: new Worker(url),
-			pending: 0,
-			requests: {},
-		};
-
-		worker.object.onmessage = function (event) {
-			var data = event.data;
-
-			worker.pending -= data.count;
-			worker.requests[data.id][data.action](data.value);
-			delete worker.requests[data.id];
-		};
-
-		return worker;
-	}
-
-	function initWorkers(count) {
-		var source =
-			'self.ready = WebAssembly.instantiate(new Uint8Array([' +
-			new Uint8Array(wasm) +
-			']), {})' +
-			'.then(function(result) { result.instance.exports.__wasm_call_ctors(); return result.instance; });' +
-			'self.onmessage = ' +
-			workerProcess.name +
-			';' +
-			decode.toString() +
-			workerProcess.toString();
-
-		var blob = new Blob([source], { type: 'text/javascript' });
-		var url = URL.createObjectURL(blob);
-
-		for (var i = workers.length; i < count; ++i) {
-			workers[i] = createWorker(url);
-		}
-
-		for (var i = count; i < workers.length; ++i) {
-			workers[i].object.postMessage({});
-		}
-
-		workers.length = count;
-
-		URL.revokeObjectURL(url);
-	}
-
-	function decodeWorker(count, size, source, mode, filter) {
-		var worker = workers[0];
-
-		for (var i = 1; i < workers.length; ++i) {
-			if (workers[i].pending < worker.pending) {
-				worker = workers[i];
-			}
-		}
-
-		return new Promise(function (resolve, reject) {
-			var data = new Uint8Array(source);
-			var id = ++requestId;
-
-			worker.pending += count;
-			worker.requests[id] = { resolve: resolve, reject: reject };
-			worker.object.postMessage({ id: id, count: count, size: size, source: data, mode: mode, filter: filter }, [data.buffer]);
-		});
-	}
-
-	function workerProcess(event) {
-		var data = event.data;
-		self.ready.then(function (instance) {
-			if (!data.id) {
-				return self.close();
-			}
-			try {
-				var target = new Uint8Array(data.count * data.size);
-				decode(instance, instance.exports[data.mode], target, data.count, data.size, data.source, instance.exports[data.filter]);
-				self.postMessage({ id: data.id, count: data.count, action: 'resolve', value: target }, [target.buffer]);
-			} catch (error) {
-				self.postMessage({ id: data.id, count: data.count, action: 'reject', value: error });
-			}
-		});
-	}
-
-	return {
-		ready: ready,
-		supported: true,
-		useWorkers: function (count) {
-			initWorkers(count);
-		},
-		decodeVertexBuffer: function (target, count, size, source, filter) {
-			decode(instance, instance.exports.meshopt_decodeVertexBuffer, target, count, size, source, instance.exports[filters[filter]]);
-		},
-		decodeIndexBuffer: function (target, count, size, source) {
-			decode(instance, instance.exports.meshopt_decodeIndexBuffer, target, count, size, source);
-		},
-		decodeIndexSequence: function (target, count, size, source) {
-			decode(instance, instance.exports.meshopt_decodeIndexSequence, target, count, size, source);
-		},
-		decodeGltfBuffer: function (target, count, size, source, mode, filter) {
-			decode(instance, instance.exports[decoders[mode]], target, count, size, source, instance.exports[filters[filter]]);
-		},
-		decodeGltfBufferAsync: function (count, size, source, mode, filter) {
-			if (workers.length > 0) {
-				return decodeWorker(count, size, source, decoders[mode], filters[filter]);
-			}
-
-			return ready.then(function () {
-				var target = new Uint8Array(count * size);
-				decode(instance, instance.exports[decoders[mode]], target, count, size, source, instance.exports[filters[filter]]);
-				return target;
-			});
-		},
-	};
-})();
-
-
-
-
+<script src="course.js" defer></script>
+<script type="module">
 // ================= KNOWLEDGE BASE =================
 // M(origin, insertion, innervation, action, clinical)  N(roots/source, supplies, clinical)
 // A(from, supplies, clinical)  V(drains, into, clinical)  D(description, clinical)
@@ -1329,7 +1154,7 @@ const SIDE={both:3,right:1,left:2};
 const VIEWDIR={front:[0,0,1],back:[0,0,-1],right:[-1,0,0],left:[1,0,0],top:[0,1,.18],bottom:[0,-1,.18]};
 
 let THREE_, OrbitControls_;
-const EARLY={}; (()=>{ let w='male'; try{ w=localStorage.getItem('stratumModel')||'male'; }catch(e){} const u=(w==='female'?'models/female/':'models/')+'manifest.json'; EARLY[u]=fetch(u,{cache:'no-cache'}).catch(()=>null); })();
+
 const MODELS={male:{label:'Male',manifest:'models/manifest.json'},female:{label:'Female',manifest:'models/female/manifest.json'}};
 const E={man:null,L:{},order:[],ready:false,byName:new Map(),names:[],model:'male',gen:0};
 function defaultState(){return {peel:0,ghost:true,sys:new Set(['cns','ligaments']),glass:new Set(),off:new Set(),region:'all',side:'both',isolate:null,isoLayers:null,selected:new Set(),hidden:new Set(),noLabel:false,noTip:false,noPick:false,xray:false,removeMode:false};}
@@ -1342,9 +1167,7 @@ const V3=()=>new THREE_.Vector3();
 
 async function initEngine(){
   stageEl=$('#stage'); canvas=$('#gl');
-  const THREE=THREE_=await import('three'); await MeshoptDecoder.ready;
-  ({OrbitControls:OrbitControls_}=await import('three/addons/controls/OrbitControls.js'));
-  const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  const VND=await import('./vendor/three-r160.js'); const THREE=THREE_=VND; OrbitControls_=VND.OrbitControls; const RoomEnvironment=VND.RoomEnvironment; GUNZIP=VND.gunzipSync;
   try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'}); }
   catch(e){ fail('WebGL could not be started on this device.'); throw e; }
   if(!renderer.capabilities.isWebGL2){ fail('This browser does not support WebGL 2. Update Safari or Chrome and try again.'); throw new Error('no webgl2'); }
@@ -1381,53 +1204,67 @@ void main(){ if(texture2D(tMask,vUv).r>0.5) discard; float a=0.0,b=0.0;
   let want='male'; try{ want=localStorage.getItem('stratumModel')||'male'; }catch(e){}
   await loadModel(MODELS[want]?want:'male');
   frameRegion('all','front',true);
+  setTimeout(warmOther,1500);
 }
+const MST={}; let CUR=null; let GUNZIP=null;
+const MBASE={male:'models/',female:'models/female/'};
+async function getBuf(u){ const b=window.__pre?await window.__pre(u):await fetch(u).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status+' '+u); return r.arrayBuffer(); }); if(window.__PREM) delete window.__PREM[u]; return b; }
+function getState(sex){
+  if(MST[sex]) return MST[sex].p;
+  const st={sex,base:MBASE[sex],L:{},order:[],byName:new Map(),names:[],skinMat:null,ready:false}; MST[sex]=st;
+  st.p=(async()=>{
+    let buf; for(let k=0;;k++){ try{ buf=await getBuf(st.base+'manifest.json'); break; }catch(e){ if(k>=3){ delete MST[sex]; throw e; } await new Promise(r=>setTimeout(r,400*(k+1))); } }
+    const man=JSON.parse(new TextDecoder().decode(buf)); st.man=man;
+    man.layers.forEach((d,i)=>{ st.L[d.id]={def:d,i,st,status:'idle',mesh:null,pick:null,tex:null,data:null}; st.order.push(d.id);
+      d.parts.forEach((p,j)=>{ const k=d.id+':'+j; let a=st.byName.get(p[0]); if(!a){a=[];st.byName.set(p[0],a);st.names.push(p[0]);} a.push({layer:d.id,idx:j,key:k,side:p[1]}); }); });
+    st.names.sort((a,b)=>a.localeCompare(b)); st.ready=true; return st; })();
+  return st.p;
+}
+function attachState(st,on){ for(const id of st.order){ const l=st.L[id]; if(!l.mesh) continue; for(const [o,sc] of [[l.mesh,scene],[l.hi,ovScene],[l.mask,maskScene],[l.pick,pickScene]]){ if(on) sc.add(o); else sc.remove(o); } } }
 async function loadModel(sex){
-  E.gen++; const gen=E.gen; E.ready=false; queue.length=0;
-  for(const id of E.order){ const l=E.L[id]; if(l._res) l._res(); for(const o of [l.mesh,l.pick,l.hi]){ if(!o)continue; (o===l.pick?pickScene:scene).remove(o); } if(l.mesh){ l.mesh.geometry.dispose(); l.mat.dispose(); l.hi.material.dispose(); l.pick.material.dispose(); l.tex.dispose(); } }
-  E.L={}; E.order=[]; E.byName=new Map(); E.names=[]; E.skinMat=null; LINKRE=null; labelTarget=null;
-  const url=MODELS[sex].manifest; const res=(EARLY[url]&&await EARLY[url])||await fetch(url,{cache:'no-cache'}); delete EARLY[url];
-  if(!res.ok){fail('Could not load '+url+'. Upload the whole models folder (including models/female) next to index.html.');throw new Error('manifest');}
-  const man=await res.json(); if(gen!==E.gen) return;
-  E.man=man; E.model=sex; try{ localStorage.setItem('stratumModel',sex); }catch(e){}
-  E.man.layers.forEach((d,i)=>{E.L[d.id]={def:d,i,status:'idle',mesh:null,pick:null,tex:null,data:null}; E.order.push(d.id);
-    d.parts.forEach((p,j)=>{const k=d.id+':'+j; let a=E.byName.get(p[0]); if(!a){a=[];E.byName.set(p[0],a);E.names.push(p[0]);} a.push({layer:d.id,idx:j,key:k,side:p[1]});});});
-  E.names.sort((a,b)=>a.localeCompare(b));
+  E.gen++; const gen=E.gen; let st;
+  try{ st=await getState(sex); }catch(e){ fail('The model files could not be found. Upload the whole models folder (including models/female) next to index.html.'); throw e; }
+  if(gen!==E.gen) return;
+  if(CUR&&CUR!==st) attachState(CUR,false);
+  if(CUR!==st) attachState(st,true);
+  CUR=st; E.model=sex; E.man=st.man; E.L=st.L; E.order=st.order; E.byName=st.byName; E.names=st.names; E.skinMat=st.skinMat; LINKRE=null; labelTarget=null;
+  try{ localStorage.setItem('stratumModel',sex); }catch(e){}
   S.selected=new Set(); S.hidden=new Set(); S.isolate=null;
-  E.ready=true; kbInit(); applyScene();
+  E.ready=true; kbInit(); paintAll(); applyScene();
 }
+function warmOther(){ const c=navigator.connection; if(c&&c.saveData) return; const other=E.model==='male'?'female':'male';
+  getState(other).then(st=>{ for(const id of ['skin','eyes']) if(st.L[id]) ensureL(st.L[id]); }).catch(()=>{}); }
 function fail(msg){$('#failMsg').textContent=msg;$('#fail').classList.add('on');}
 function resize(){ if(!renderer)return; const r=stageEl.getBoundingClientRect(); if(r.width<2||r.height<2)return; renderer.setSize(r.width,r.height,false); stageEl.classList.toggle('narrow',r.width<760); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); req(); }
 function req(){needs=true;}
 
 // ---------- loading
-const queue=[]; let loadingNow=null; let LINKRE=null;
-function ensure(id){ const l=E.L[id]; if(!l||l.status!=='idle')return l&&l.promise; l.status='queued'; l.promise=new Promise(res=>{l._res=res;}); queue.push(id); pump(); return l.promise; }
-function prioritise(ids){ for(const id of ids){const i=queue.indexOf(id); if(i>0){queue.splice(i,1);queue.unshift(id);}} }
-async function pump(){
-  if(loadingNow||!queue.length)return; const id=queue.shift(); loadingNow=id; const l=E.L[id]; l.status='loading';
-  const gen=E.gen; const bar=$('#loadbar'),txt=$('#loadtxt'),fill=$('#loadfill'); bar.classList.add('on'); txt.textContent='Loading '+l.def.label.toLowerCase(); fill.style.width='0%';
-  try{
-    const buf=await fetchLayer(l.def,p=>{fill.style.width=Math.round(p*100)+'%';});
-    if(gen!==E.gen){ loadingNow=null; pump(); return; }
-    build(l,buf);
-    try{ l.mesh.visible=true; if(renderer.extensions.has('KHR_parallel_shader_compile')) await Promise.race([renderer.compileAsync(l.mesh,camera,scene),new Promise(r=>setTimeout(r,1500))]); else renderer.compile(l.mesh,camera,scene); }catch(e){}
-    if(gen!==E.gen){ loadingNow=null; pump(); return; }
-    l.status='ready'; applyScene(); l._res();
-  }catch(e){ console.error(e); l.status='error'; txt.textContent='Could not load '+l.def.label.toLowerCase(); setTimeout(()=>bar.classList.remove('on'),4000); loadingNow=null; pump(); return; }
-  loadingNow=null; if(!queue.length) bar.classList.remove('on'); pump();
+const queue=[]; let active=0; let LINKRE=null;
+function ensure(id){ const l=E.L[id]; return l?ensureL(l):undefined; }
+function ensureL(l){ if(l.status!=='idle') return l.promise; l.status='queued'; l.promise=new Promise(res=>{l._res=res;}); queue.push(l); pump(); return l.promise; }
+function prioritise(ids){ for(const id of ids){ const l=E.L[id]; const i=queue.indexOf(l); if(i>0){ queue.splice(i,1); queue.unshift(l); } } }
+function pump(){
+  while(active<3&&queue.length){
+    let qi=queue.findIndex(l=>l.st===CUR); if(qi<0) qi=0; const l=queue.splice(qi,1)[0]; active++; l.status='loading';
+    (async()=>{
+      try{
+        let buf; for(let k=0;;k++){ try{ buf=await fetchLayer(l); break; }catch(e){ if(k>=3) throw e; await new Promise(r=>setTimeout(r,500*(k+1))); } }
+        build(l,buf);
+        if(l.st===CUR){ try{ l.mesh.visible=true; if(renderer.extensions.has('KHR_parallel_shader_compile')) await Promise.race([renderer.compileAsync(l.mesh,camera,scene),new Promise(r=>setTimeout(r,1500))]); else renderer.compile(l.mesh,camera,scene); }catch(e){} }
+        l.status='ready'; if(l.st===CUR) applyScene(); l._res();
+      }catch(e){ console.error(e); l.status='idle'; l._res(); }
+      active--; pump();
+    })();
+  }
 }
-async function fetchLayer(def,onP){
-  const res=await fetch(def.file+(E.man.v?'?v='+E.man.v:'')); if(!res.ok) throw new Error('HTTP '+res.status+' '+def.file);
-  const total=+res.headers.get('content-length')||def.bytes; let u8;
-  if(res.body&&res.body.getReader){ const rd=res.body.getReader(),chunks=[]; let got=0; for(;;){const {done,value}=await rd.read(); if(done)break; chunks.push(value); got+=value.length; onP(Math.min(1,got/total));} u8=new Uint8Array(got); let o=0; for(const c of chunks){u8.set(c,o);o+=c.length;} }
-  else u8=new Uint8Array(await res.arrayBuffer());
+async function fetchLayer(l){
+  let u8=new Uint8Array(await getBuf(l.st.base+l.def.file));
   if(u8[0]===0x1f&&u8[1]===0x8b) u8=await gunzip(u8);
-  return u8.buffer.byteLength===u8.byteLength?u8.buffer:u8.slice().buffer;
+  return u8;
 }
 async function gunzip(u8){
-  if('DecompressionStream' in window){ const s=new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip')); return new Uint8Array(await new Response(s).arrayBuffer()); }
-  const pako=await import('https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.esm.mjs'); return pako.ungzip(u8);
+  if('DecompressionStream' in window){ try{ const s2=new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip')); return new Uint8Array(await new Response(s2).arrayBuffer()); }catch(e){} }
+  return GUNZIP(u8);
 }
 function makeMat(d,uPart,only){
   const THREE=THREE_;
@@ -1457,13 +1294,15 @@ float aoS=mix(1.0,smoothstep(0.0,0.92,vAO),uAOs); reflectedLight.indirectDiffuse
   return m;
 }
 function build(l,buf){
-  const THREE=THREE_, d=l.def, o=d.off, nv=d.nv;
+  const THREE=THREE_, d=l.def, nv=d.nv, ni=d.ni;
   const g=new THREE.BufferGeometry();
-  const u8=new Uint8Array(buf);
-  const P=new Uint8Array(nv*8); MeshoptDecoder.decodeVertexBuffer(P,nv,8,u8.subarray(o[0],o[0]+o[1]));
-  const Q=new Uint8Array(nv*8); MeshoptDecoder.decodeVertexBuffer(Q,nv,8,u8.subarray(o[2],o[2]+o[3]));
-  const I=new Uint32Array(d.ni); MeshoptDecoder.decodeIndexBuffer(new Uint8Array(I.buffer),d.ni,4,u8.subarray(o[4],o[4]+o[5]));
-  const ip=new THREE.InterleavedBuffer(new Uint16Array(P.buffer),4), iq=new THREE.InterleavedBuffer(new Int8Array(Q.buffer),8);
+  const u8=buf; let o=0;
+  const P=new Uint16Array(nv*4);
+  for(let c=0;c<4;c++){ let pv=0; for(let i=0;i<nv;i++){ pv=(pv+(u8[o+i]|(u8[o+nv+i]<<8)))&65535; P[i*4+c]=pv; } o+=2*nv; }
+  const Q=new Int8Array(nv*8);
+  for(let c=0;c<5;c++){ let pv=0; for(let i=0;i<nv;i++){ pv=(pv+u8[o+i])&255; Q[i*8+c]=pv; } o+=nv; }
+  const I=new Uint32Array(ni); { let pv=0; for(let i=0;i<ni;i++){ const z=(u8[o+i]|(u8[o+ni+i]<<8)|(u8[o+2*ni+i]<<16)|(u8[o+3*ni+i]<<24))>>>0; pv=(pv+((z>>>1)^-(z&1)))|0; I[i]=pv; } }
+  const ip=new THREE.InterleavedBuffer(P,4), iq=new THREE.InterleavedBuffer(Q,8);
   g.setAttribute('position',new THREE.InterleavedBufferAttribute(ip,3,0,true));
   g.setAttribute('aPid',new THREE.InterleavedBufferAttribute(ip,1,3,false));
   g.setAttribute('normal',new THREE.InterleavedBufferAttribute(iq,3,0,true));
@@ -1485,7 +1324,7 @@ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); if(pd.a<0.02) g
     fragmentShader:`uniform float uLayer; varying float vVis; varying float vId;
 void main(){ if(vVis<0.999) discard; float id=floor(vId+.5); gl_FragColor=vec4(uLayer/255.,floor(id/256.)/255.,mod(id,256.)/255.,1.0); }`});
   const pmesh=new THREE.Mesh(g,pm); pmesh.position.copy(mesh.position); pmesh.scale.copy(mesh.scale); pmesh.frustumCulled=false; pmesh.visible=false;
-  if(d.id==='skin'){ m.polygonOffset=true; m.polygonOffsetFactor=-1; E.skinMat=m; }
+  if(d.id==='skin'){ m.polygonOffset=true; m.polygonOffsetFactor=-1; l.st.skinMat=m; if(l.st===CUR) E.skinMat=m; }
   const hiM=new THREE.Mesh(g,hm); hiM.position.copy(mesh.position); hiM.scale.copy(mesh.scale); hiM.frustumCulled=false; hiM.renderOrder=60; hiM.visible=false;
   const mm=new THREE.ShaderMaterial({uniforms:{uPart,uReg:U.uReg,uSide:U.uSide},side:THREE.DoubleSide,
     vertexShader:`attribute float aPid; attribute float aReg; uniform sampler2D uPart; uniform int uReg; uniform int uSide; varying float vVis;
@@ -1494,7 +1333,7 @@ if(sd==1) ok=ok&&((uSide&1)==1); else if(sd==2) ok=ok&&((uSide&2)==2); vVis=ok?1
 gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); if(!(pd.a>0.7&&pd.a<0.9)) gl_Position=vec4(2.0,2.0,2.0,1.0); }`,
     fragmentShader:`varying float vVis; void main(){ if(vVis<0.999) discard; gl_FragColor=vec4(1.0); }`});
   const mk=new THREE.Mesh(g,mm); mk.position.copy(mesh.position); mk.scale.copy(mesh.scale); mk.frustumCulled=false; mk.visible=false;
-  hiM.renderOrder=0; scene.add(mesh); ovScene.add(hiM); maskScene.add(mk); pickScene.add(pmesh); l.mesh=mesh; l.pick=pmesh; l.mat=m; l.hi=hiM; l.mask=mk;
+  hiM.renderOrder=0; if(l.st===CUR){ scene.add(mesh); ovScene.add(hiM); maskScene.add(mk); pickScene.add(pmesh); } l.mesh=mesh; l.pick=pmesh; l.mat=m; l.hi=hiM; l.mask=mk;
   paintLayer(l);
 }
 
@@ -1540,7 +1379,7 @@ function applyScene(){
 }
 function prefetch(ids){ for(const id of ids) ensure(id); }
 function idlePrefetch(ids){ const c=navigator.connection; if(c&&(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||'')))return; const gen=E.gen;
-  const go=()=>{ if(gen!==E.gen)return; if(queue.length||loadingNow){ setTimeout(go,700); return; } const id=ids.find(i=>E.L[i]&&E.L[i].status==='idle'); if(!id)return; ensure(id); setTimeout(go,300); };
+  const go=()=>{ if(gen!==E.gen)return; if(queue.length||active){ setTimeout(go,700); return; } const id=ids.find(i=>E.L[i]&&E.L[i].status==='idle'); if(!id)return; ensure(id); setTimeout(go,300); };
   setTimeout(()=>(window.requestIdleCallback||(f=>setTimeout(f,1)))(go,{timeout:3000}),1200); }
 
 // ---------- camera
@@ -1900,25 +1739,66 @@ onPicked=h=>{ if(current==='lesson'){ lessonInfo(h?h.name:null); return;} if(cur
 function openCmd(){ $('#cmd').classList.add('on'); const i=$('#cmdInput'); i.value=''; $('#cmdResults').innerHTML=''; setTimeout(()=>i.focus(),20); }
 function closeCmd(){ $('#cmd').classList.remove('on'); }
 
+// ---------- course material (General Anatomy lectures), loaded from course.js
+const COURSE=window.STRATUM_COURSE||null;
+const CLESS=COURSE?COURSE.lessons:[];
+const LSTORE={get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }};
+const lecDefault=()=>CLESS.map(l=>l.id);
+function lecSet(key){ const ids=new Set(CLESS.map(l=>l.id)); const saved=LSTORE.get(key,null); const st=new Set((saved||lecDefault()).filter(x=>ids.has(x)));
+  if(saved){ const known=new Set(LSTORE.get(key+'Known',[])); for(const id of ids) if(!known.has(id)) st.add(id); } // lectures added later start switched on
+  return st; }
+function lecSave(key,set){ LSTORE.set(key,[...set]); LSTORE.set(key+'Known',CLESS.map(l=>l.id)); }
+function lecNames(set){ const n=new Set(); for(const l of CLESS) if(set.has(l.id)) for(const x of l.s) n.add(x); return n; }
+function lecPicker(el,set,onChange){
+  if(!COURSE){ el.innerHTML='<p class="empty">Course material not found. Upload course.js next to index.html.</p>'; return ()=>{}; }
+  el.innerHTML=`<div class="lp-all"><button data-a="all">Select all</button><button data-a="none">Clear</button></div>`+COURSE.blocks.map(b=>`<div class="lpb"><div class="lph"><span>${esc(b.title)} · ${esc(b.sub)}</span><span><button data-a="ball" data-b="${b.id}">All</button><button data-a="bnone" data-b="${b.id}">None</button></span></div><div class="chips">${CLESS.filter(l=>l.block===b.id).map(l=>`<button data-l="${l.id}" title="${esc(l.title)}">${esc(l.short)}</button>`).join('')}</div></div>`).join('')+'<p class="lp-count"></p>';
+  const sync=()=>{ $$('[data-l]',el).forEach(b=>b.setAttribute('aria-pressed',set.has(b.dataset.l))); const n=set.size; el.querySelector('.lp-count').textContent=`${n} of ${CLESS.length} lectures selected`; };
+  el.onclick=e=>{ const b=e.target.closest('button'); if(!b)return; const a=b.dataset.a;
+    if(b.dataset.l){ set.has(b.dataset.l)?set.delete(b.dataset.l):set.add(b.dataset.l); }
+    else if(a==='all') CLESS.forEach(l=>set.add(l.id)); else if(a==='none') set.clear();
+    else if(a==='ball') CLESS.filter(l=>l.block===b.dataset.b).forEach(l=>set.add(l.id)); else if(a==='bnone') CLESS.filter(l=>l.block===b.dataset.b).forEach(l=>set.delete(l.id));
+    sync(); onChange(); };
+  sync(); return sync;
+}
+let ATLAS_TAB=LSTORE.get('stratumAtlasTab','all');
+function lessonLink(ls){ return `<a href="#/atlas/${ls.id}"><b>${esc(ls.title)}${ls.model==='female'?'<span class="tag">Female model</span>':''}</b><em>${(ls.sections.map(s=>s.body).join('').match(/\[\[/g)||[]).length} linked structures</em><small>${esc(ls.blurb)}</small></a>`; }
+function courseListHTML(){
+  if(!COURSE) return '<p class="course-note">Course material not found. Upload course.js next to index.html.</p>';
+  return `<p class="course-note">${esc(COURSE.name)} · ${esc(COURSE.school)} · ${esc(COURSE.term)}. One lesson for every lecture, in course order, each linked to the model. The Quiz and Exams pages can test only these lectures with the "Lecture material only" switch.</p>`+
+    COURSE.blocks.map(b=>`<h2 class="blockh">${esc(b.title)}<small>${esc(b.sub)}</small></h2><div class="region-list">${CLESS.filter(l=>l.block===b.id).map(lessonLink).join('')}</div>`).join('');
+}
+function renderAtlas(){
+  if(!$('#atlasRegions').innerHTML) $('#atlasRegions').innerHTML=regionListHTML();
+  if(!$('#atlasCourse').innerHTML) $('#atlasCourse').innerHTML=courseListHTML();
+  $$('#atlasTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ATLAS_TAB));
+  $('#atlasAll').hidden=ATLAS_TAB!=='all'; $('#atlasCourse').hidden=ATLAS_TAB!=='course';
+}
+async function lessonChip(n){
+  if(!E.byName.has(n)){ const o=E.model==='male'?'female':'male'; try{ const st=await getState(o); if(st.byName.has(n)) await switchModel(o,true); }catch(e){} }
+  await selectName(n); lessonInfo(n);
+}
+
 // ---------- lessons
 function lessonCount(ls){ const s=ls.body_count; return s; }
 function regionListHTML(){ return LESSONS.map(ls=>`<a href="#/atlas/${ls.id}"><b>${esc(ls.title)}${ls.model==='female'?'<span class="tag">Female model</span>':''}</b><em>${(ls.sections.map(s=>s.body).join('').match(/\[\[/g)||[]).length} linked structures</em><small>${esc(ls.blurb)}</small></a>`).join(''); }
 async function renderLesson(id){
-  const i=LESSONS.findIndex(l=>l.id===id); const ls=LESSONS[i]; if(!ls){location.hash='#/atlas';return;}
-  const need=ls.model||'male'; if(E.model!==need){ await switchModel(need,true); }
+  const inC=CLESS.some(l=>l.id===id), LIST=inC?CLESS:LESSONS; const i=LIST.findIndex(l=>l.id===id); const ls=LIST[i]; if(!ls){location.hash='#/atlas';return;}
+  if(inC&&ATLAS_TAB!=='course'){ ATLAS_TAB='course'; LSTORE.set('stratumAtlasTab',ATLAS_TAB); }
+  const need=ls.sections[0].model||ls.model||'male'; if(E.model!==need){ await switchModel(need,true); }
   const chip=s=>s.replace(/\[\[(.+?)\]\]/g,(m,x)=>{const [n,l]=x.split('|'); return `<button class="s" data-s="${esc(n)}">${esc(l||n)}</button>`;});
-  const prev=LESSONS[i-1], next=LESSONS[i+1];
-  $('#lessonBody').innerHTML=`<p class="crumb"><a href="#/atlas">Atlas</a> / ${esc(ls.title)}<span class="tag">${need==='female'?'Female model':'Male model'}</span></p><h1>${esc(ls.title)}</h1><p class="intro">${esc(ls.intro)}</p>
+  const prev=LIST[i-1], next=LIST[i+1]; const blk=inC&&COURSE.blocks.find(b=>b.id===ls.block); const mods=new Set(ls.sections.map(x=>x.model||ls.model||'male'));
+  $('#lessonBody').innerHTML=`<p class="crumb"><a href="#/atlas">Atlas</a> / ${inC?`General Anatomy / ${esc(blk.title)} / `:''}${esc(ls.title)}<span class="tag">${mods.size>1?'Male and female models':need==='female'?'Female model':'Male model'}</span></p><h1>${esc(ls.title)}</h1><p class="intro">${esc(ls.intro)}</p>
    ${ls.sections.map((s,k)=>`<section><h2>${esc(s.h)}<button class="show3d" data-sec="${k}">Show in 3D</button></h2>${chip(s.body)}</section>`).join('')}
    ${ls.clin?`<section><h2>Clinical notes</h2>${ls.clin.map(c=>`<div class="clin"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join('')}</section>`:''}
    <div class="next">${prev?`<a class="btn" href="#/atlas/${prev.id}">${esc(prev.title)}</a>`:'<span></span>'}${next?`<a class="btn primary" href="#/atlas/${next.id}">${esc(next.title)}</a>`:''}</div>`;
   const body=$('#lessonBody'); body.onclick=e=>{ const b=e.target.closest('button'); if(!b)return;
     if(b.dataset.sec!==undefined){ applySection(ls,+b.dataset.sec); }
-    else if(b.dataset.s){ $$('.s.act',body).forEach(x=>x.classList.remove('act')); b.classList.add('act'); selectName(b.dataset.s); lessonInfo(b.dataset.s); } };
+    else if(b.dataset.s){ $$('.s.act',body).forEach(x=>x.classList.remove('act')); b.classList.add('act'); lessonChip(b.dataset.s); } };
   applySection(ls,0,true); window.scrollTo(0,0);
 }
-function applySection(ls,k,first){
-  const s=ls.sections[k].scene; clearSelection(); lessonInfo(null);
+async function applySection(ls,k,first){
+  const sec=ls.sections[k], need=sec.model||ls.model||'male'; if(E.model!==need) await switchModel(need,true);
+  const s=sec.scene; clearSelection(); lessonInfo(null);
   setScene({ghost:false,glass:[],...s,sys:s.sys||[]}); frameRegion(s.frame||s.region||ls.region,s.view||'front',first);
   $$('#lessonBody .show3d').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sec===k));
 }
@@ -1933,12 +1813,14 @@ function lessonInfo(name){
 // ---------- quiz
 const QZ={region:'lower',type:'muscles',score:0,streak:0,best:+(()=>{try{return localStorage.getItem('stratumBest')||0}catch(e){return 0}})(),answer:null,locked:false};
 const QTYPES=[['muscles','Muscles',['muscles_superficial','muscles_deep']],['skeleton','Bones',['skeleton']],['nerves','Nerves',['nerves']],['arteries','Arteries',['arteries']],['veins','Veins',['veins']]];
-function quizPool(){ const t=QTYPES.find(x=>x[0]===QZ.type), m=RP[QZ.region].mask, out=new Map();
-  for(const id of t[2]) E.L[id]?.def.parts.forEach((p,j)=>{ const b=p[3], diag=Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2]); if(!(p[5]&m)||diag<.012||DEF_HIDE.has(p[0]))return; if(!out.has(p[0])) out.set(p[0],{name:p[0],layer:id}); });
+QTYPES.push(['organs','Organs',['organs','eyes','cns']],['ligaments','Ligaments',['ligaments']],['any','All tissues',['muscles_superficial','muscles_deep','skeleton','nerves','arteries','veins','organs','eyes','cns','ligaments','fascia','lymph']]);
+QZ.scope=COURSE?LSTORE.get('stratumQuizScope','all'):'all'; QZ.lecs=lecSet('stratumQuizLecs'); QZ.type=LSTORE.get('stratumQuizType',QZ.type); if(!QTYPES.some(t=>t[0]===QZ.type)) QZ.type='muscles';
+function quizPool(){ const t=QTYPES.find(x=>x[0]===QZ.type), lec=QZ.scope==='lec', names=lec?lecNames(QZ.lecs):null, m=lec?0x7ff:RP[QZ.region].mask, minD=lec?.006:.012, out=new Map();
+  for(const id of t[2]) E.L[id]?.def.parts.forEach((p,j)=>{ const b=p[3], diag=Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2]); if(!(p[5]&m)||diag<minD||DEF_HIDE.has(p[0]))return; if(names&&!names.has(p[0]))return; if(!out.has(p[0])) out.set(p[0],{name:p[0],layer:id}); });
   return [...out.values()]; }
 async function quizNext(){
   const pool=quizPool(); $('#qFeedback').innerHTML=''; QZ.locked=false;
-  if(pool.length<4){ $('#qOpts').innerHTML='<p class="empty">Not enough structures of this type in this region. Pick another combination.</p>'; return; }
+  if(pool.length<4){ $('#qOpts').innerHTML=QZ.scope==='lec'?`<p class="empty">${QZ.lecs.size?`Only ${pool.length} ${esc(QTYPES.find(x=>x[0]===QZ.type)[1].toLowerCase())} from the lectures you picked are in the ${E.model} model.`:'No lectures are selected.'} Pick more lectures, or choose All tissues.</p>`:'<p class="empty">Not enough structures of this type in this region. Pick another combination.</p>'; return; }
   const ans=pool[Math.floor(Math.random()*pool.length)]; QZ.answer=ans.name;
   const opts=[ans.name]; while(opts.length<4){ const o=pool[Math.floor(Math.random()*pool.length)].name; if(!opts.includes(o))opts.push(o); } opts.sort(()=>Math.random()-.5);
   S.hidden=new Set(); S.selected=new Set(); setScene(sceneForTarget(ans.name)); S.xray=XRAY_PREF;
@@ -1963,18 +1845,28 @@ function bindQuiz(){
   $('#quizType').onclick=e=>{const b=e.target.closest('button'); if(b){QZ.type=b.dataset.t;sync();quizNext();}};
   $('#qOpts').onclick=e=>{const b=e.target.closest('button'); if(b)quizAnswer(b);};
   $('#qNext').onclick=quizNext; $('#qBest').textContent=QZ.best; sync();
+  const help=()=>QZ.scope==='lec'?'Only structures your lectures teach are asked, from the lectures picked above. Small ones are included, so zoom in if needed. Both sides count as the same answer.':'Structures smaller than about a centimetre are left out so every question is answerable by eye. Both sides count as the same answer.';
+  const syncScope=()=>{ $$('#qScope button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===QZ.scope)); $('#qLecGrp').hidden=QZ.scope!=='lec'; $('#qRegionGrp').hidden=QZ.scope==='lec'; $('#qHelp').textContent=help(); };
+  $('#qScope').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.dataset.v===QZ.scope)return; QZ.scope=b.dataset.v; LSTORE.set('stratumQuizScope',QZ.scope); if(QZ.scope==='lec'&&!['any','muscles','skeleton','nerves','arteries','veins','organs','ligaments'].includes(QZ.type)) QZ.type='any'; sync(); syncScope(); if(current==='quiz') quizNext(); };
+  $('#quizType').addEventListener('click',()=>LSTORE.set('stratumQuizType',QZ.type));
+  let qT=0; lecPicker($('#qLec'),QZ.lecs,()=>{ lecSave('stratumQuizLecs',QZ.lecs); clearTimeout(qT); qT=setTimeout(()=>{ if(current==='quiz') quizNext(); },350); });
+  syncScope();
 }
 
 // ---------- exams
 const EX_TYPES=[['muscles','Muscles',['muscles_superficial','muscles_deep']],['skeleton','Bones',['skeleton']],['ligaments','Ligaments & joints',['ligaments']],['nerves','Nerves',['nerves']],['arteries','Arteries',['arteries']],['veins','Veins',['veins']],['organs','Organs',['organs','eyes']],['cns','Brain & spinal cord',['cns']]];
 const EX_REGIONS=['headneck','thorax','abdomen','pelvis','upper','hand','lower','foot'];
-const EX={mode:'random',qs:[],i:0,res:[],revealed:false,prev:new Set(),regions:new Set(EX_REGIONS),types:new Set(EX_TYPES.map(t=>t[0])),done:false};
+const LEC_TYPES=[...EX_TYPES,['fascia','Fascia, omenta & bursae',['fascia']],['lymph','Lymph nodes',['lymph']]];
+const EX={mode:'random',qs:[],i:0,res:[],revealed:false,prev:new Set(),regions:new Set(EX_REGIONS),types:new Set(LEC_TYPES.map(t=>t[0])),done:false};
+EX.scope=COURSE?LSTORE.get('stratumExamScope','all'):'all'; EX.lecs=lecSet('stratumExamLecs');
+const exTypeList=()=>EX.scope==='lec'?LEC_TYPES:EX_TYPES;
+const exNames=()=>EX.scope==='lec'?lecNames(EX.lecs):null;
 function exHist(){ try{return JSON.parse(localStorage.getItem('stratumExams')||'[]')}catch(e){return []} }
-function exPool(regionMask,types){
-  const out=new Map();
-  for(const [tid,,layers] of EX_TYPES){ if(!types.has(tid))continue;
+function exPool(regionMask,types,names){
+  const out=new Map(), minD=names?.006:.012;
+  for(const [tid,,layers] of exTypeList()){ if(!types.has(tid))continue;
     for(const id of layers){ const l=E.L[id]; if(!l)continue;
-      l.def.parts.forEach(p=>{ const b=p[3], diag=Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2]); if(!(p[5]&regionMask)||diag<.012||DEF_HIDE.has(p[0]))return;
+      l.def.parts.forEach(p=>{ const b=p[3], diag=Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2]); if(!(p[5]&regionMask)||diag<minD||DEF_HIDE.has(p[0]))return; if(names&&!names.has(p[0]))return;
         const key=p[0].replace(/^(Left|Right) /,''); if(!out.has(key)) out.set(key,{name:p[0],type:tid,kb:!!kbFor(p[0]),size:diag}); }); } }
   return [...out.values()];
 }
@@ -1989,13 +1881,13 @@ function makeExam(pool,n=25){
 }
 function exMask(){ return [...EX.regions].reduce((m,r)=>m|RP[r].mask,0); }
 function exStart(mode){
-  EX.mode=mode; const pool=mode==='random'?exPool(0x7ff,new Set(EX_TYPES.map(t=>t[0]))):exPool(exMask(),EX.types);
-  if(pool.length<5){ $('#exPanel').innerHTML=`<p class="empty">Only ${pool.length} structures match that selection in the ${E.model} model. Add more regions or structure types.</p>`; return; }
+  EX.mode=mode; const lec=EX.scope==='lec', names=exNames(); const pool=mode==='random'?exPool(0x7ff,new Set(exTypeList().map(t=>t[0])),names):exPool(lec?0x7ff:exMask(),EX.types,names);
+  if(pool.length<5){ $('#exPanel').innerHTML=lec?`<p class="empty">${EX.lecs.size?`Only ${pool.length} structures from the lectures you picked match in the ${E.model} model.`:'No lectures are selected.'} Pick more lectures${mode==='custom'?' or structure types':''}.</p>`:`<p class="empty">Only ${pool.length} structures match that selection in the ${E.model} model. Add more regions or structure types.</p>`; return; }
   EX.qs=makeExam(pool,25); EX.i=0; EX.res=[]; EX.done=false; EX.prev=new Set(EX.qs); exQuestion();
 }
 async function exQuestion(){
   EX.revealed=false; const name=EX.qs[EX.i]; const n=EX.qs.length;
-  $('#exPanel').innerHTML=`<div class="ex-count">${EX.mode==='random'?'Random exam':'Custom exam'} · Question ${EX.i+1} of ${n}</div><div class="ex-prog"><i style="width:${EX.i/n*100}%"></i></div>
+  $('#exPanel').innerHTML=`<div class="ex-count">${EX.scope==='lec'?'Lecture ':''}${EX.mode==='random'?'Random exam':'Custom exam'} · Question ${EX.i+1} of ${n}</div><div class="ex-prog"><i style="width:${EX.i/n*100}%"></i></div>
     <p class="quiz-q">Name the highlighted structure</p><p class="help" style="color:var(--muted);font-size:14px;margin:-6px 0 14px">Recall it, then reveal. If something is in the way, use See-through or Remove parts on the model.</p>
     <button class="btn primary ex-big" id="exReveal">Reveal answer</button><div id="exAns"></div>`;
   $('#exReveal').onclick=exReveal;
@@ -2015,7 +1907,7 @@ function exReveal(){
 }
 function exFinish(){
   EX.done=true; const ok=EX.res.filter(r=>r.ok).length, n=EX.res.length, pct=Math.round(ok/n*100);
-  const h=exHist(); h.unshift({ok,n,mode:EX.mode,model:E.model,t:Date.now()}); try{localStorage.setItem('stratumExams',JSON.stringify(h.slice(0,12)))}catch(e){}
+  const h=exHist(); h.unshift({ok,n,mode:EX.mode,scope:EX.scope,model:E.model,t:Date.now()}); try{localStorage.setItem('stratumExams',JSON.stringify(h.slice(0,12)))}catch(e){}
   const missed=EX.res.filter(r=>!r.ok);
   clearSelection(); S.noLabel=false;
   $('#exPanel').innerHTML=`<div class="ex-count">Exam complete</div><div class="ex-score">${ok}/${n}</div><p style="margin:0 0 12px;color:var(--ink-2)">${pct}% identified correctly.</p>
@@ -2026,28 +1918,34 @@ function exFinish(){
   $('#exPanel .missed').onclick=async e=>{ const b=e.target.closest('[data-s]'); if(!b)return; setScene(sceneForTarget(b.dataset.s)); S.xray=XRAY_PREF; await selectName(b.dataset.s,{expose:false}); applyScene(); };
   renderExHist();
 }
-function renderExHist(){ const h=exHist(); $('#exHist').innerHTML=h.length?h.map(r=>`<li><span>${r.mode==='random'?'Random':'Custom'} · ${r.model==='female'?'F':'M'} · ${new Date(r.t).toLocaleDateString()}</span><b>${r.ok}/${r.n}</b></li>`).join(''):'<li><span>No exams yet</span></li>'; }
+function renderExHist(){ const h=exHist(); $('#exHist').innerHTML=h.length?h.map(r=>`<li><span>${r.scope==='lec'?'Lectures · ':''}${r.mode==='random'?'Random':'Custom'} · ${r.model==='female'?'F':'M'} · ${new Date(r.t).toLocaleDateString()}</span><b>${r.ok}/${r.n}</b></li>`).join(''):'<li><span>No exams yet</span></li>'; }
 function bindExam(){
   $('#exRegions').innerHTML=EX_REGIONS.map(r=>`<button data-r="${r}">${RP[r].label}</button>`).join('');
-  $('#exTypes').innerHTML=EX_TYPES.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
+  const renderTypes=()=>{ $('#exTypes').innerHTML=exTypeList().map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join(''); };
+  renderTypes();
   const sync=()=>{ $$('#exMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===EX.mode));
+    const lec=EX.scope==='lec'; $$('#exScope button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===EX.scope)); $('#exLecGrp').hidden=!lec; $('#exRegWrap').hidden=lec;
     $('#exBuilder').hidden=EX.mode!=='custom';
-    $('#exModeHelp').textContent=EX.mode==='random'?'25 structures drawn from every region and tissue type. A fresh set is generated each time you finish.':'Choose the regions and structure types to test. Each exam draws up to 25 from your selection.';
+    $('#exModeHelp').textContent=lec?(EX.mode==='random'?'25 structures drawn from the lectures you picked, across every tissue type. A fresh set is generated each time you finish.':'Choose structure types; every question comes from the lectures you picked.'):(EX.mode==='random'?'25 structures drawn from every region and tissue type. A fresh set is generated each time you finish.':'Choose the regions and structure types to test. Each exam draws up to 25 from your selection.');
     $$('#exRegions button').forEach(b=>b.setAttribute('aria-pressed',EX.regions.has(b.dataset.r)));
     $$('#exTypes button').forEach(b=>b.setAttribute('aria-pressed',EX.types.has(b.dataset.t)));
-    if(E.ready){ const n=exPool(exMask(),EX.types).length; $('#exAvail').textContent=`${n} structures available in this selection (${E.model} model).`; } };
+    if(E.ready){ const n=exPool(lec?0x7ff:exMask(),EX.types,exNames()).length; $('#exAvail').textContent=`${n} structures available in this selection (${E.model} model).`; } };
   $('#exMode').onclick=e=>{const b=e.target.closest('button'); if(!b)return; EX.mode=b.dataset.v; sync(); if(EX.mode==='random') exStart('random'); else $('#exPanel').innerHTML='<p class="empty">Pick regions and structure types on the left, then start the exam.</p>'+coverageNote(); };
   $('#exRegions').onclick=e=>{const b=e.target.closest('button'); if(!b)return; const r=b.dataset.r; EX.regions.has(r)?EX.regions.delete(r):EX.regions.add(r); sync();};
   $('#exTypes').onclick=e=>{const b=e.target.closest('button'); if(!b)return; const t=b.dataset.t; EX.types.has(t)?EX.types.delete(t):EX.types.add(t); sync();};
   $('#exStartCustom').onclick=()=>exStart('custom');
+  $('#exScope').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.dataset.v===EX.scope)return; EX.scope=b.dataset.v; LSTORE.set('stratumExamScope',EX.scope); renderTypes(); sync();
+    if(current!=='exam')return; if(EX.mode==='random') exStart('random'); else $('#exPanel').innerHTML='<p class="empty">'+(EX.scope==='lec'?'Pick lectures and structure types on the left, then start the exam.':'Pick regions and structure types on the left, then start the exam.')+'</p>'+coverageNote(); };
+  lecPicker($('#exLec'),EX.lecs,()=>{ lecSave('stratumExamLecs',EX.lecs); sync(); });
+  $('#exStartLec').onclick=()=>exStart(EX.mode);
   EX.sync=sync; sync(); renderExHist();
 }
 
 // ---------- model switching
 async function switchModel(sex,quiet){
-  if(E.model===sex&&E.ready)return; const bar=$('#loadbar'); bar.classList.add('on'); $('#loadtxt').textContent='Loading '+MODELS[sex].label.toLowerCase()+' model';
+  if(E.model===sex&&E.ready)return;
   for(const k in pageState) delete pageState[k];
-  await loadModel(sex); syncSex(); updateCounts();
+  await loadModel(sex); syncSex(); updateCounts(); setTimeout(warmOther,800);
   if(!quiet) route(true);
 }
 function syncSex(){ $$('#sexsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sex===E.model)); }
@@ -2073,7 +1971,7 @@ async function route(again){
   else if(page==='lesson'){ S=defaultState(); await renderLesson(arg); }
   else if(page==='quiz'){ S=defaultState(); S.noTip=true; S.noPick=true; await quizNext(); }
   else if(page==='exam'){ S=defaultState(); S.noTip=true; S.noPick=true; EX.sync(); if(!EX.qs.length||EX.done||again){ if(EX.mode==='random') exStart('random'); else $('#exPanel').innerHTML='<p class="empty">Pick regions and structure types on the left, then start the exam.</p>'+coverageNote(); } else exQuestion(); }
-  else if(page==='atlas'){ $('#atlasRegions').innerHTML=regionListHTML(); }
+  else if(page==='atlas'){ renderAtlas(); }
   syncVtools(); resize();
 }
 
@@ -2082,7 +1980,8 @@ function heroFrame(){ const [lo,hi]=regionBox('all','both'); flyTo([lo[0],lo[1]-
 let engineReady;
 function boot(){
   $('#creditsHome').innerHTML=CREDITS; $('#creditsAtlas').innerHTML=CREDITS;
-  $('#homeRegions').innerHTML=regionListHTML(); $('#atlasRegions').innerHTML=regionListHTML();
+  $('#homeRegions').innerHTML=regionListHTML(); renderAtlas();
+  $('#atlasTabs').onclick=e=>{ const b=e.target.closest('button'); if(!b)return; ATLAS_TAB=b.dataset.v; LSTORE.set('stratumAtlasTab',ATLAS_TAB); renderAtlas(); };
   $('#menuBtn').onclick=()=>{const n=$('#nav'); n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded',n.classList.contains('open'));};
   const hp=$('#heroPeel'), ticks=$$('#heroTicks span'); const upd=()=>ticks.forEach((t,i)=>t.classList.toggle('cur',i===+hp.value));
   hp.addEventListener('input',()=>{ S.peel=+hp.value; S.isolate=null; autoSpin=false; applyScene(); upd(); }); upd();
