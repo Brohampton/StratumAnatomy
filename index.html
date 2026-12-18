@@ -7,7 +7,7 @@
 <meta name="description" content="Learn human anatomy in 3D. Peel the body from skin to skeleton, isolate any region, and trace every major nerve and vessel. Free, open anatomical data.">
 <meta name="theme-color" content="#1b2833">
 <script>
-(function(){var M=window.__PREM={};window.__pre=function(u){if(!M[u])M[u]=fetch(u).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status+' '+u);return r.arrayBuffer();}).catch(function(e){delete M[u];throw e;});return M[u];};
+(function(){var M=window.__PREM={};window.__pre=function(u){if(!M[u])M[u]=fetch(u,/\.json$/.test(u)?{cache:'no-cache'}:undefined).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status+' '+u);return r.arrayBuffer();}).catch(function(e){delete M[u];throw e;});return M[u];};
 var w='male';try{w=localStorage.getItem('stratumModel')||'male';}catch(e){}if(w!=='female')w='male';
 var B=w==='female'?'models/female/':'models/',F={"male": {"skin": "skin.fa6203e3.smz", "eyes": "eyes.d900dbd4.smz"}, "female": {"skin": "skin.e0ea6a1b.smz", "eyes": "eyes.900cbe40.smz"}}[w];window.__pre(B+'manifest.json');window.__pre(B+F.skin);window.__pre(B+F.eyes);})();
 </script>
@@ -100,6 +100,7 @@ a{color:var(--accent)}
 .loadbar .bar{width:110px;height:4px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden}
 .loadbar .bar i{display:block;height:100%;width:0;background:var(--hi);transition:width .15s}
 .stage-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:12.5px;color:rgba(233,240,238,.72);pointer-events:none;white-space:nowrap}
+.fail-det{font-size:11px;opacity:.6;word-break:break-word;margin-top:10px}
 .fail{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;font-size:15px;background:rgba(12,20,27,.85)}
 .fail.on{display:grid}
 
@@ -225,6 +226,32 @@ footer p{max-width:80ch}
 .lph button{padding:2px 8px;font-size:12px}
 .lecpick .chips button{font-size:12.5px;padding:4px 9px}
 .lp-count{font-size:13px;color:var(--muted);margin:2px 0 0}
+.sdraw{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--panel);border-left:1px solid var(--line);z-index:70;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.18);padding-top:var(--safe-t)}
+.sd-head{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sd-head div{flex:1;min-width:0}.sd-head b{display:block;font:600 15px/1.3 var(--ui)}.sd-head span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.xbtn{border:1px solid var(--line);background:var(--paper);border-radius:999px;width:32px;height:32px;font-size:18px;line-height:1;color:var(--ink);flex:none}
+.sd-body{overflow:auto;padding:14px 16px 40px;flex:1;-webkit-overflow-scrolling:touch}
+.sfig{margin:0 0 16px}.sfig img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:zoom-in}
+.sfig img.ld{aspect-ratio:auto}.sfig figcaption{font-size:12.5px;color:var(--muted);margin-top:5px}
+.szoom{position:fixed;inset:0;z-index:90;background:rgba(6,10,14,.94);display:flex;flex-direction:column}
+.szoom img{flex:1;min-height:0;width:100%;object-fit:contain;padding:12px}
+.sz-bar{display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + var(--safe-b));color:#e9efed;font-size:13.5px}
+.sz-bar span{flex:1;text-align:center}.sz-bar .xbtn{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)}
+.sl-empty{font-size:14px;color:var(--ink-2);line-height:1.5}.sl-empty .btn{margin-top:10px}
+.slref{margin:12px 0 0;font-size:13.5px;color:var(--ink-2)}
+.slstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 4px}.slstrip img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff;border:1px solid var(--line);border-radius:6px;cursor:zoom-in}
+.linkbtn{border:0;background:none;padding:0;color:var(--accent);font:600 13.5px var(--ui);text-decoration:underline;cursor:pointer}
+.lview{max-width:340px;margin:0 0 18px}
+.lslides{height:100%;overflow:auto;background:var(--paper);padding:16px 18px 40px;border-left:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.lslides h3{font:600 15px/1.3 var(--ui);margin:0 0 4px}.lslides .sub{font-size:13px;color:var(--muted);margin:0 0 14px}
+.lslides .stack-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.lslides .stack-btns button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 11px;font-size:13px}
+.stick.slides .stage-slot{display:none}.stick.slides .lesson-info{display:none}
+.sp-prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:12px 0 6px}.sp-prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.lres{max-height:320px;overflow:auto}
+#spDlg:not([hidden]),#installTip:not([hidden]){display:flex;z-index:95}
+.slopt{display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:14px;color:var(--ink-2)}
+@media (max-width:900px){.sdraw{width:100vw}}
 .crumb a{color:var(--muted)}
 .lesson h1{font:500 46px/1.04 var(--read);letter-spacing:-.02em;margin:0 0 14px}
 .lesson .intro{font:400 20px/1.5 var(--read);color:var(--ink-2);margin:0 0 30px}
@@ -407,6 +434,7 @@ footer p{max-width:80ch}
       <div class="seg atlas-tabs" id="atlasTabs"><button data-v="all">Everything</button><button data-v="course">General Anatomy lectures</button></div>
       <div id="atlasAll"><div class="region-list" id="atlasRegions" style="margin-top:22px"></div></div>
       <div id="atlasCourse" hidden></div>
+      <p class="slref" id="atlasSlNote"></p>
     </div>
     <footer><div class="wrap" id="creditsAtlas"></div></footer>
   </section>
@@ -415,7 +443,7 @@ footer p{max-width:80ch}
   <section class="page" data-page="lesson">
     <div class="lesson">
       <article id="lessonBody"></article>
-      <div class="stick"><div class="stage-slot" data-slot="lesson"></div><div class="lesson-info" id="lessonInfo"></div></div>
+      <div class="stick" id="lessonStick"><div class="stage-slot" data-slot="lesson"></div><div class="lesson-info" id="lessonInfo"></div><div class="lslides" id="lessonSlides" hidden></div></div>
     </div>
   </section>
 
@@ -456,6 +484,7 @@ footer p{max-width:80ch}
           <div class="opts" id="qOpts"></div>
           <div class="feedback" id="qFeedback"></div>
           <div class="acts" style="margin-top:14px;display:flex;gap:8px"><button class="btn primary" id="qNext">Next question</button></div>
+          <label class="slopt" id="qSlWrap"><input type="checkbox" id="qSlOpt"> Show my lecture slides with each answer</label>
         </div>
       </aside>
     </div>
@@ -485,6 +514,7 @@ footer p{max-width:80ch}
           <p class="help" style="margin-top:12px" id="exAvail"></p>
           <button class="btn primary" id="exStartCustom" style="width:100%;justify-content:center">Start custom exam</button>
         </div>
+        <div class="grp show" id="exSlGrp"><h3>Lecture slides</h3><label class="slopt" style="margin-top:0"><input type="checkbox" id="exSlOpt"> Show my lecture slides with each answer</label></div>
         <div class="grp show"><h3>Recent results</h3><ul class="hist" id="exHist"></ul></div>
       </aside>
       <div class="stage-slot" data-slot="exam"></div>
@@ -493,6 +523,14 @@ footer p{max-width:80ch}
   </section>
 </main>
 
+<div class="sdraw" id="sdraw" hidden role="dialog" aria-label="Lecture slides"><div class="sd-head"><div><b id="sdTitle">Lecture slides</b><span id="sdSub"></span></div><button class="xbtn" id="sdClose" aria-label="Close">×</button></div><div class="sd-body" id="sdBody"></div></div>
+<div class="szoom" id="szoom" hidden role="dialog" aria-label="Slide"><img id="szImg" alt=""><div class="sz-bar"><button class="xbtn" id="szPrev" aria-label="Previous slide">‹</button><span id="szCap"></span><button class="xbtn" id="szNext" aria-label="Next slide">›</button><button class="xbtn" id="szClose" aria-label="Close">×</button></div></div>
+<div class="cmd" id="spDlg" hidden role="dialog" aria-modal="true" aria-label="Lecture slides"><div class="cmd-box tipbox">
+  <h3>Your lecture slides</h3>
+  <div id="spBody"></div>
+  <input type="file" id="spFile" accept=".zip,application/zip" hidden>
+  <div class="sp-prog" id="spProg" hidden><i></i></div><p class="help" id="spMsg" style="font-size:13px;color:var(--muted)"></p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="spPick">Choose the slide pack file</button><button class="btn" id="spDel" hidden>Remove from this device</button><button class="btn" data-close>Close</button></div></div></div>
 <div class="cmd" id="installTip" hidden role="dialog" aria-modal="true" aria-label="Install Stratum Anatomy"><div class="cmd-box tipbox">
   <h3>Add Stratum to your home screen</h3>
   <p><b>iPhone and iPad (Safari):</b> tap the Share button, then <b>Add to Home Screen</b>.</p>
@@ -520,7 +558,7 @@ footer p{max-width:80ch}
       <button data-view="front">Front</button><button data-view="back">Back</button><button data-view="right">Right</button><button data-view="left">Left</button><button data-view="top">Top</button><button data-view="bottom">Sole</button><button data-view="reset" aria-label="Reset view">Reset</button><button data-view="zin" aria-label="Zoom in">+</button><button data-view="zout" aria-label="Zoom out">&minus;</button>
     </div>
     <div class="stage-hint" id="hint">Drag to rotate · pinch or scroll to zoom · double-tap to center</div>
-    <div class="fail" id="fail"><div><p><b>3D view could not start.</b></p><p id="failMsg">This browser does not support WebGL 2. Try the latest Chrome, Safari or Firefox.</p></div></div>
+    <div class="fail" id="fail"><div><p><b>3D view could not start.</b></p><p id="failMsg">This browser does not support WebGL 2. Try the latest Chrome, Safari or Firefox.</p><p><button class="btn primary" id="failFix" type="button">Repair and reload</button></p><p class="fail-det" id="failDet"></p></div></div>
   </div>
 </div>
 <script src="course.js" defer></script>
@@ -1223,7 +1261,7 @@ function getState(sex){
 function attachState(st,on){ for(const id of st.order){ const l=st.L[id]; if(!l.mesh) continue; for(const [o,sc] of [[l.mesh,scene],[l.hi,ovScene],[l.mask,maskScene],[l.pick,pickScene]]){ if(on) sc.add(o); else sc.remove(o); } } }
 async function loadModel(sex){
   E.gen++; const gen=E.gen; let st;
-  try{ st=await getState(sex); }catch(e){ fail('The model files could not be found. Upload the whole models folder (including models/female) next to index.html.'); throw e; }
+  try{ st=await getState(sex); }catch(e){ if(!selfHeal()) fail('The model files could not be found. Upload the whole models folder (including models/female) next to index.html.',String(e&&e.message||e)); throw e; }
   if(gen!==E.gen) return;
   if(CUR&&CUR!==st) attachState(CUR,false);
   if(CUR!==st) attachState(st,true);
@@ -1234,7 +1272,11 @@ async function loadModel(sex){
 }
 function warmOther(){ const c=navigator.connection; if(c&&c.saveData) return; const other=E.model==='male'?'female':'male';
   getState(other).then(st=>{ for(const id of ['skin','eyes']) if(st.L[id]) ensureL(st.L[id]); }).catch(()=>{}); }
-function fail(msg){$('#failMsg').textContent=msg;$('#fail').classList.add('on');}
+function fail(msg,det){$('#failMsg').textContent=msg; $('#failDet').textContent=(det?det+' · ':'')+navigator.userAgent.replace(/^Mozilla\/5\.0 /,''); $('#fail').classList.add('on');}
+async function repairReload(){ try{ const rs=await navigator.serviceWorker?.getRegistrations(); if(rs) await Promise.all(rs.map(r=>r.unregister())); }catch(e){} try{ const ks=await caches.keys(); await Promise.all(ks.map(k=>caches.delete(k))); }catch(e){} location.replace(location.pathname+'?v='+Date.now()+location.hash); }
+function selfHeal(){ // a missing file usually means an old copy of the page is cached: reload a fresh one once
+  let done=false; try{ done=sessionStorage.getItem('stratumHealed')==='1'; if(!done) sessionStorage.setItem('stratumHealed','1'); }catch(e){ done=true; }
+  if(!done){ location.replace(location.pathname+'?v='+Date.now()+location.hash); return true; } return false; }
 function resize(){ if(!renderer)return; const r=stageEl.getBoundingClientRect(); if(r.width<2||r.height<2)return; renderer.setSize(r.width,r.height,false); stageEl.classList.toggle('narrow',r.width<760); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); req(); }
 function req(){needs=true;}
 
@@ -1251,8 +1293,8 @@ function pump(){
         let buf; for(let k=0;;k++){ try{ buf=await fetchLayer(l); break; }catch(e){ if(k>=3) throw e; await new Promise(r=>setTimeout(r,500*(k+1))); } }
         build(l,buf);
         if(l.st===CUR){ try{ l.mesh.visible=true; if(renderer.extensions.has('KHR_parallel_shader_compile')) await Promise.race([renderer.compileAsync(l.mesh,camera,scene),new Promise(r=>setTimeout(r,1500))]); else renderer.compile(l.mesh,camera,scene); }catch(e){} }
-        l.status='ready'; if(l.st===CUR) applyScene(); l._res();
-      }catch(e){ console.error(e); l.status='idle'; l._res(); }
+        l.status='ready'; if(l.st===CUR) applyScene(); l._res(); if(l.def.id==='skin'){ try{ sessionStorage.removeItem('stratumHealed'); }catch(e){} }
+      }catch(e){ console.error(e); l.status='idle'; l._res(); if(l.st===CUR&&(l.def.id==='skin'||l.def.id==='eyes'||/HTTP 404/.test(String(e)))){ if(!(/HTTP 404/.test(String(e))&&selfHeal())) fail('A model file could not be loaded.',String(e&&e.message||e)); } }
       active--; pump();
     })();
   }
@@ -1661,9 +1703,17 @@ function toolHTML(mode){
       <div class="row" style="margin-top:8px">Muscles</div><div class="seg" data-ctx="muscles"><button data-v="glass">Glass</button><button data-v="off">Off</button></div>
       <div class="row" style="margin-top:8px">Skin</div><div class="seg" data-ctx="skin"><button data-v="glass">Glass</button><button data-v="off">Off</button></div>
       <div class="row" style="margin-top:8px">Organs</div><div class="seg" data-ctx="organs"><button data-v="solid">Solid</button><button data-v="off">Off</button></div></div>`;
+  const lec=COURSE?`<div class="grp" data-tab="lec"><h3>Lecture material</h3>
+      <div class="seg" data-lscope><button data-v="all">Everything</button><button data-v="lec">Lecture material only</button></div>
+      <div data-lwrap hidden style="margin-top:12px">
+        <div class="lecpick" data-lpick></div>
+        <label class="row" style="margin-top:6px"><input type="checkbox" data-lonly>Show only these structures on the model</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px"><button class="btn" data-act="lslides" style="padding:8px 12px;font-size:13.5px">Lecture slides</button></div>
+        <h3 data-lcount>Structures in these lectures</h3><input type="search" data-lq placeholder="Filter this list" style="width:100%;margin:0 0 6px"><ul class="results lres" data-lres></ul>
+      </div></div>`:'';
   return `
-  <div class="tabs" role="tablist">${mode==='explore'?'<button data-t="depth">Depth</button><button data-t="systems">Systems</button>':'<button data-t="systems">Show</button><button data-t="depth">Context</button>'}<button data-t="region">Region</button><button data-t="search">Find</button><button data-t="info">Details</button></div>
-  <aside class="side">${left}
+  <div class="tabs" role="tablist">${COURSE?'<button data-t="lec">Lectures</button>':''}${mode==='explore'?'<button data-t="depth">Depth</button><button data-t="systems">Systems</button>':'<button data-t="systems">Show</button><button data-t="depth">Context</button>'}<button data-t="region">Region</button><button data-t="search">Find</button><button data-t="info">Details</button></div>
+  <aside class="side">${lec}${left}
     <div class="grp" data-tab="region"><h3>Region</h3><div class="chips">${regionChips}</div>
       <h3 style="margin-top:16px">Side</h3><div class="seg" data-side><button data-v="both">Both</button><button data-v="right">Right</button><button data-v="left">Left</button></div></div>
   </aside>
@@ -1689,12 +1739,15 @@ function bindTool(root,mode){
       const ids=c==='muscles'?['muscles_superficial','muscles_deep']:[c];
       ids.forEach(id=>{S.glass.delete(id);S.off.delete(id); if(v==='glass')S.glass.add(id); if(v==='off')S.off.add(id);}); applyScene(); }
     else if(b.dataset.act){ const a=b.dataset.act;
+      if(a==='lslides'){ const T=root._lec; const items=[...T.set].flatMap(slLecture); openSlides('Lecture slides',`${T.set.size} lecture${T.set.size===1?'':'s'} selected`,items,T.set.size>1); return; }
       if(a==='isolate')isolateSelected(); else if(a==='hide'){hideSelected(); showInfo(null);} else if(a==='clear'){clearSelection(); showInfo(null);}
       else if(a==='exit')exitIsolate(); else if(a==='unhide')showHidden();
       else if(a==='focus'&&labelTarget) flyTo(labelTarget.lo,labelTarget.hi,null,{pad:2.2});
       syncUI(); }
+    else if(b.dataset.ls){ const n=b.dataset.ls; if(S.isolate&&S.isolate._lec){ selectName(n,{expose:false}).then(()=>showInfo(n)); } else goSelect(n); }
     else if(b.dataset.s){ goSelect(b.dataset.s); }
   });
+  if(COURSE) bindToolLec(root,mode);
   root.addEventListener('change',e=>{ const t=e.target;
     if(t.dataset.sys){ t.checked?S.sys.add(t.dataset.sys):S.sys.delete(t.dataset.sys); if(t.checked)S.off.delete(t.dataset.sys); applyScene(); }
     if(t.dataset.ghost!==undefined){ S.ghost=t.checked; applyScene(); } });
@@ -1702,9 +1755,30 @@ function bindTool(root,mode){
   q.addEventListener('input',()=>renderResults(res,q.value));
   q.addEventListener('keydown',e=>{ if(e.key==='Enter'){const f=$('button',res); if(f)f.click();} });
 }
+function lecIsolate(root){ const T=root._lec; const keys=new Set(), lay=new Set();
+  for(const n of T.names){ const hs=E.byName.get(n); if(!hs)continue; for(const h of hs){ if(h.layer==='skin')continue; keys.add(h.key); lay.add(h.layer); } }
+  if(!keys.size){ exitIsolate(); return; } keys._lec=true; S.isolate=keys; S.isoLayers=lay; lay.forEach(id=>ensure(id)); clearSelection(); applyScene(); paintAll(); }
+function bindToolLec(root,mode){
+  const K='stratumTool_'+mode, T=root._lec={scope:LSTORE.get(K+'Scope','all'),only:LSTORE.get(K+'Only',false),set:lecSet(K+'Lecs'),names:new Set()};
+  const res=$('[data-res]',root), lres=$('[data-lres]',root), lq=$('[data-lq]',root);
+  const list=()=>{ const q=lq.value.trim().toLowerCase(); const ns=[...T.names].filter(n=>E.byName.has(n)&&(!q||n.toLowerCase().includes(q))).sort((a,b)=>a.localeCompare(b));
+    $('[data-lcount]',root).textContent=`Structures in these lectures (${[...T.names].filter(n=>E.byName.has(n)).length})`;
+    lres.innerHTML=ns.slice(0,400).map(n=>{ const h=E.byName.get(n)[0]; return `<li><button data-ls="${esc(n)}">${esc(n)}<small>${esc(LAYERLBL(h.layer))}</small></button></li>`; }).join('')||'<li class="empty" style="padding:8px">No structures.</li>'; };
+  const apply=()=>{ const on=T.scope==='lec'; T.names=on?lecNames(T.set):new Set(); res._only=on?T.names:null;
+    $$('[data-lscope] button',root).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===T.scope)); $('[data-lwrap]',root).hidden=!on; $('[data-lonly]',root).checked=on&&T.only;
+    if(on) list(); if(current===mode&&E.ready){ if(on&&T.only) lecIsolate(root); else if(S.isolate&&S.isolate._lec) exitIsolate(); }
+    const q=$('[data-q]',root); if(q.value) renderResults(res,q.value); };
+  root._lecApply=apply;
+  $('[data-lscope]',root).onclick=e=>{ const b=e.target.closest('button'); if(!b)return; T.scope=b.dataset.v; LSTORE.set(K+'Scope',T.scope); apply(); };
+  $('[data-lonly]',root).onchange=e=>{ T.only=e.target.checked; LSTORE.set(K+'Only',T.only); apply(); };
+  lq.oninput=list;
+  let tm=0; lecPicker($('[data-lpick]',root),T.set,()=>{ lecSave(K+'Lecs',T.set); clearTimeout(tm); tm=setTimeout(apply,250); });
+  apply();
+}
 function showInfo(name){
   const root=current&&$('#tool-'+current); if(!root||!root.innerHTML)return;
   $('[data-info]',root).innerHTML=name?infoHTML(name):coverageNote()+'<p class="empty">Tap or click any structure on the model to identify it. Search to jump straight to one.</p>';
+  if(name&&COURSE) slStrip($('[data-info]',root),name,root._lec&&root._lec.scope==='lec'?root._lec.set:null);
   syncUI();
   if(name&&matchMedia('(max-width:900px)').matches&&root._setTab) root._setTab('info');
 }
@@ -1720,11 +1794,13 @@ function syncUI(){
   const acts=$('[data-acts]',root); if(acts) acts.hidden=!S.selected.size||!!S.isolate;
   const iso=$('[data-iso]',root); if(iso) iso.hidden=!S.isolate;
   const hid=$('[data-hid]',root); if(hid) hid.hidden=!S.hidden.size;
+  const lo=$('[data-lonly]',root); if(lo&&root._lec) lo.checked=root._lec.scope==='lec'&&!!(S.isolate&&S.isolate._lec);
 }
 function renderResults(ul,qv){
   const q=qv.trim().toLowerCase(); if(!q){ul.innerHTML='';return;}
   const toks=q.split(/\s+/); const out=[];
-  for(const n of E.names){ const l=n.toLowerCase(); if(!toks.every(t=>l.includes(t)))continue;
+  const only=ul._only;
+  for(const n of E.names){ if(only&&!only.has(n))continue; const l=n.toLowerCase(); if(!toks.every(t=>l.includes(t)))continue;
     const score=(l.startsWith(q)?0:l.split(/[\s(]/).some(w=>w.startsWith(toks[0]))?1:2)*1000+n.length; out.push([score,n]); }
   out.sort((a,b)=>a[0]-b[0]);
   ul.innerHTML=out.slice(0,40).map(([,n])=>{const h=E.byName.get(n)[0]; return `<li><button data-s="${esc(n)}">${esc(n)}<small>${esc(LAYERLBL(h.layer))}</small></button></li>`;}).join('')||'<li class="empty" style="padding:8px">No match. Try a shorter word.</li>';
@@ -1775,7 +1851,101 @@ function renderAtlas(){
 }
 async function lessonChip(n){
   if(!E.byName.has(n)){ const o=E.model==='male'?'female':'male'; try{ const st=await getState(o); if(st.byName.has(n)) await switchModel(o,true); }catch(e){} }
+  if(LV.mode==='slides'&&LV.ls&&CLESS.includes(LV.ls)){ LV.name=n; renderLessonSlides(); }
   await selectName(n); lessonInfo(n);
+}
+
+// ---------- lecture slides: a private pack the user imports on each device (never part of the website)
+const SL={db:null,meta:null,ready:false,url:new Map(),byName:null};
+function slOpen(){ return new Promise((res,rej)=>{ if(!('indexedDB' in window)) return rej(new Error('no indexedDB')); const r=indexedDB.open('stratum-slides',1); r.onupgradeneeded=()=>{ const d=r.result; if(!d.objectStoreNames.contains('img')) d.createObjectStore('img'); if(!d.objectStoreNames.contains('meta')) d.createObjectStore('meta'); }; r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+function slGet(store,key){ return new Promise((res,rej)=>{ const q=SL.db.transaction(store).objectStore(store).get(key); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); }
+function slIndex(){ SL.byName=new Map(); for(const [lid,L] of Object.entries(SL.meta.lectures)) for(const x of L.slides) for(const n of x.s){ let a=SL.byName.get(n); if(!a){a=[];SL.byName.set(n,a);} a.push({lid,p:x.p}); } }
+async function slInit(){ try{ SL.db=await slOpen(); const m=await slGet('meta','index'); if(m&&m.lectures){ SL.meta=m; SL.ready=true; slIndex(); } }catch(e){} slSync(); }
+async function slURL(lid,p){ const k=lid+'/'+p; if(SL.url.has(k)) return SL.url.get(k); const b=await slGet('img',k).catch(()=>null); if(!b) return ''; const u=URL.createObjectURL(b); SL.url.set(k,u); return u; }
+function slTitle(lid){ const l=CLESS.find(x=>x.id===lid); return l?l.short:lid; }
+function slSlide(lid,p){ const L=SL.meta&&SL.meta.lectures[lid]; return L&&L.slides.find(x=>x.p===p); }
+const slIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>{ for(const e of es){ if(!e.isIntersecting)continue; const im=e.target; slIO.unobserve(im); slURL(im.dataset.lid,+im.dataset.p).then(u=>{ if(u){ im.src=u; im.classList.add('ld'); } }); } },{rootMargin:'400px'}):null;
+function slFill(root){ $$('img[data-lid]',root).forEach(im=>{ if(im.src)return; if(slIO) slIO.observe(im); else slURL(im.dataset.lid,+im.dataset.p).then(u=>{ if(u)im.src=u; }); }); }
+function slFigs(items,withLec){ return items.map((it,i)=>{ const x=slSlide(it.lid,it.p); return `<figure class="sfig"><img alt="" data-lid="${it.lid}" data-p="${it.p}" data-i="${i}"><figcaption>${withLec?esc(slTitle(it.lid))+' · ':''}Slide ${it.p}${x&&x.t?' · '+esc(x.t):''}</figcaption></figure>`; }).join(''); }
+function slNeed(){ return `<div class="sl-empty"><p>Your lecture slides are not on this device yet. Load the slide pack once and they appear here, in Atlas, 3D body, Nerves & vessels, Quiz and Exams.</p><button class="btn primary" data-slides-load>Load lecture slides</button></div>`; }
+let SZ={items:[],i:0};
+function slBind(root,items){ root.onclick=e=>{ const im=e.target.closest('img[data-lid]'); if(im){ slZoom(items,+im.dataset.i); return; } }; slFill(root); }
+function openSlides(title,sub,items,withLec){
+  const d=$('#sdraw'); $('#sdTitle').textContent=title; $('#sdSub').textContent=sub||''; d.hidden=false;
+  const b=$('#sdBody'); if(!SL.ready){ b.innerHTML=slNeed(); return; }
+  b.innerHTML=items.length?slFigs(items,withLec):'<p class="empty">No slides match this.</p>'; b.scrollTop=0; slBind(b,items);
+}
+async function slZoom(items,i){ SZ={items,i}; $('#szoom').hidden=false; await slZoomShow(); }
+async function slZoomShow(){ const it=SZ.items[SZ.i]; if(!it)return; const x=slSlide(it.lid,it.p); $('#szCap').textContent=`${slTitle(it.lid)} · slide ${it.p}${x&&x.t?' · '+x.t:''} (${SZ.i+1}/${SZ.items.length})`; $('#szImg').src=await slURL(it.lid,it.p); }
+function slForName(name,prefer){ if(!SL.ready)return []; const a=(SL.byName.get(name)||[]).slice(); const pr=prefer||new Set(); a.sort((x,y)=>(pr.has(y.lid)-pr.has(x.lid))||0); return a; }
+function slLecture(lid){ const L=SL.meta&&SL.meta.lectures[lid]; return L?L.slides.map(x=>({lid,p:x.p})):[]; }
+function slStrip(el,name,prefer){
+  if(!el||!COURSE)return; if(!SL.ready){ el.insertAdjacentHTML('beforeend',`<p class="slref"><button class="linkbtn" data-slides-load>Load your lecture slides</button> to see this structure in them.</p>`); return; }
+  const a=slForName(name,prefer); if(!a.length){ el.insertAdjacentHTML('beforeend','<p class="slref">Not shown by name in your lecture slides.</p>'); return; }
+  const w=document.createElement('div'); w.className='slref'; w.innerHTML=`In your lecture slides (${a.length}):<div class="slstrip">${a.slice(0,3).map((it,i)=>`<img alt="" data-lid="${it.lid}" data-p="${it.p}" data-i="${i}">`).join('')}</div>${a.length>3?`<button class="linkbtn">See all ${a.length}</button>`:''}`;
+  el.appendChild(w); w.onclick=e=>{ const im=e.target.closest('img[data-lid]'); if(im){ slZoom(a,+im.dataset.i); return; } if(e.target.closest('.linkbtn')) openSlides(name,`${a.length} slides that name it`,a,true); }; slFill(w);
+}
+function slSync(){
+  const n=$('#atlasSlNote'); if(n&&COURSE) n.innerHTML=SL.ready?`Lecture slides are loaded on this device (${Object.values(SL.meta.lectures).reduce((t,l)=>t+l.n,0).toLocaleString()} slides). Open a lecture lesson and switch to "Lecture slides". <button class="linkbtn" data-slides-load>Manage</button>`:`<button class="linkbtn" data-slides-load>Load your lecture slides</button> to learn from them beside each lesson (stays private on this device).`;
+  if(current==='lesson'&&LV.ls) renderLessonSlides();
+  const b=$('#spBody'); if(b) b.innerHTML=SL.ready?`<p>Loaded on this device: ${Object.values(SL.meta.lectures).reduce((t,l)=>t+l.n,0).toLocaleString()} slides from ${Object.keys(SL.meta.lectures).length} lectures.</p><p class="help" style="font-size:13px;color:var(--muted)">To update them, choose a newer slide pack file.</p>`:`<p>Choose the file <b>stratum-lecture-slides.zip</b>. It is read on this device and stored here only; it is never uploaded to your website. Do this once on each device you use.</p>`;
+  const del=$('#spDel'); if(del) del.hidden=!SL.ready; const pk=$('#spPick'); if(pk) pk.textContent=SL.ready?'Choose a newer slide pack':'Choose the slide pack file';
+}
+function zipEntries(u8){ // reads a zip's central directory (stored or deflated entries)
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength); let e=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-66000);i--){ if(dv.getUint32(i,true)===0x06054b50){ e=i; break; } }
+  if(e<0) throw new Error('This is not a zip file.');
+  const n=dv.getUint16(e+10,true); let o=dv.getUint32(e+16,true); const out=[]; const td=new TextDecoder();
+  for(let k=0;k<n;k++){ if(dv.getUint32(o,true)!==0x02014b50) throw new Error('Damaged zip file.');
+    const meth=dv.getUint16(o+10,true), cs=dv.getUint32(o+20,true), nl=dv.getUint16(o+28,true), xl=dv.getUint16(o+30,true), cl=dv.getUint16(o+32,true), lo=dv.getUint32(o+42,true);
+    const name=td.decode(u8.subarray(o+46,o+46+nl)); const lnl=dv.getUint16(lo+26,true), lxl=dv.getUint16(lo+28,true); const st=lo+30+lnl+lxl;
+    out.push({name,meth,data:u8.subarray(st,st+cs)}); o+=46+nl+xl+cl; }
+  return out;
+}
+async function zipData(en){ if(en.meth===0) return en.data; if(en.meth===8&&'DecompressionStream' in window){ const st=new Blob([en.data]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return new Uint8Array(await new Response(st).arrayBuffer()); } throw new Error('Unsupported zip compression.'); }
+async function slImport(file){
+  const msg=$('#spMsg'), pr=$('#spProg'), bar=pr.querySelector('i'); pr.hidden=false; bar.style.width='2%'; msg.textContent='Reading the file…';
+  try{
+    if(!SL.db) SL.db=await slOpen();
+    const u8=new Uint8Array(await file.arrayBuffer()); const ens=zipEntries(u8); const ie=ens.find(x=>x.name==='index.json'); if(!ie) throw new Error('This zip is not a Stratum slide pack.');
+    const meta=JSON.parse(new TextDecoder().decode(await zipData(ie))); if(!meta.lectures) throw new Error('This zip is not a Stratum slide pack.');
+    const imgs=ens.filter(x=>/^img\/.+\.(webp|jpe?g|png)$/i.test(x.name));
+    await new Promise((res,rej)=>{ const t=SL.db.transaction('img','readwrite'); t.objectStore('img').clear(); t.oncomplete=res; t.onerror=()=>rej(t.error); });
+    for(let i=0;i<imgs.length;i+=120){ const chunk=imgs.slice(i,i+120); const datas=await Promise.all(chunk.map(zipData));
+      await new Promise((res,rej)=>{ const t=SL.db.transaction('img','readwrite'), os=t.objectStore('img'); chunk.forEach((en,j)=>{ const m=en.name.match(/^img\/(.+)\/(\d+)\.(\w+)$/); if(m) os.put(new Blob([datas[j]],{type:m[3]==='webp'?'image/webp':m[3]==='png'?'image/png':'image/jpeg'}),m[1]+'/'+m[2]); }); t.oncomplete=res; t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error||new Error('Storage is full.')); });
+      bar.style.width=Math.round((i+chunk.length)/imgs.length*96+2)+'%'; msg.textContent=`Saving slides… ${Math.min(i+chunk.length,imgs.length)} of ${imgs.length}`; }
+    await new Promise((res,rej)=>{ const t=SL.db.transaction('meta','readwrite'); t.objectStore('meta').put(meta,'index'); t.oncomplete=res; t.onerror=()=>rej(t.error); });
+    SL.url.forEach(u=>URL.revokeObjectURL(u)); SL.url.clear(); SL.meta=meta; SL.ready=true; slIndex();
+    try{ await navigator.storage?.persist?.(); }catch(e){}
+    bar.style.width='100%'; msg.textContent=`Done: ${imgs.length.toLocaleString()} slides saved on this device.`; slSync();
+  }catch(e){ msg.textContent='Could not load the slides: '+(e&&e.message||e); bar.style.width='0'; }
+}
+async function slRemove(){ try{ await new Promise((res,rej)=>{ const t=SL.db.transaction(['img','meta'],'readwrite'); t.objectStore('img').clear(); t.objectStore('meta').clear(); t.oncomplete=res; t.onerror=()=>rej(t.error); }); }catch(e){} SL.url.forEach(u=>URL.revokeObjectURL(u)); SL.url.clear(); SL.meta=null; SL.ready=false; SL.byName=null; $('#spMsg').textContent='Removed from this device.'; slSync(); }
+function bindSlides(){
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-slides-load]'); if(b){ e.preventDefault(); $('#spMsg').textContent=''; $('#spProg').hidden=true; slSync(); $('#spDlg').hidden=false; } });
+  $('#spDlg').addEventListener('click',e=>{ if(e.target.closest('[data-close]')||e.target.id==='spDlg') $('#spDlg').hidden=true; });
+  $('#spPick').onclick=()=>$('#spFile').click(); $('#spFile').onchange=e=>{ const f=e.target.files[0]; if(f) slImport(f); e.target.value=''; };
+  $('#spDel').onclick=slRemove; $('#sdClose').onclick=()=>{ $('#sdraw').hidden=true; };
+  $('#szClose').onclick=()=>{ $('#szoom').hidden=true; }; $('#szPrev').onclick=()=>{ if(SZ.i>0){SZ.i--; slZoomShow();} }; $('#szNext').onclick=()=>{ if(SZ.i<SZ.items.length-1){SZ.i++; slZoomShow();} };
+  $('#szImg').onclick=()=>{ $('#szoom').hidden=true; };
+  document.addEventListener('keydown',e=>{ if($('#szoom').hidden)return; if(e.key==='Escape')$('#szoom').hidden=true; if(e.key==='ArrowLeft')$('#szPrev').click(); if(e.key==='ArrowRight')$('#szNext').click(); });
+  let tx=null; $('#szoom').addEventListener('touchstart',e=>{ tx=e.touches[0].clientX; },{passive:true}); $('#szoom').addEventListener('touchend',e=>{ if(tx===null)return; const dx=e.changedTouches[0].clientX-tx; tx=null; if(Math.abs(dx)>50) (dx<0?$('#szNext'):$('#szPrev')).click(); });
+  slInit();
+}
+// ---------- lesson view: 3D model or lecture slides
+const LV={mode:LSTORE.get('stratumLessonView','model'),ls:null,k:0,name:null};
+function setLessonView(v){ LV.mode=v; LSTORE.set('stratumLessonView',v); syncLessonView(); }
+function syncLessonView(){ const inC=LV.ls&&CLESS.includes(LV.ls); const sl=inC&&LV.mode==='slides'; $('#lessonStick').classList.toggle('slides',sl); $('#lessonSlides').hidden=!sl; $$('#lessonView button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(sl?'slides':'model'))); if(sl) renderLessonSlides(); else requestAnimationFrame(resize); }
+function renderLessonSlides(){
+  const el=$('#lessonSlides'), ls=LV.ls; if(!ls||el.hidden)return; if(!SL.ready){ el.innerHTML=slNeed(); return; }
+  const L=SL.meta.lectures[ls.id]; if(!L){ el.innerHTML='<p class="empty">No slides for this lecture in the slide pack.</p>'; return; }
+  let items,h,sub;
+  if(LV.name){ items=L.slides.filter(x=>x.s.includes(LV.name)).map(x=>({lid:ls.id,p:x.p})); h=LV.name; sub=items.length?`${items.length} slide${items.length>1?'s':''} in this lecture name it`:'Not named on any slide of this lecture'; if(!items.length){ items=slForName(LV.name).slice(0,12); if(items.length) sub+=' · from your other lectures'; } }
+  else if(LV.k===-1){ items=slLecture(ls.id); h='All slides'; sub=`${items.length} slides`; }
+  else { const sec=ls.sections[LV.k]; items=(L.sec[LV.k]||[]).map(p=>({lid:ls.id,p})); h=sec.h; sub=items.length?`${items.length} slides for this section`:'No slide matched this section'; if(!items.length){ items=slLecture(ls.id); sub+=' · showing all slides'; } }
+  el.innerHTML=`<h3>${esc(h)}</h3><p class="sub">${esc(sub)}</p><div class="stack-btns">${LV.k!==-1||LV.name?`<button data-lsall>All ${L.n} slides</button>`:''}${LV.name?'<button data-lssec>Back to this section</button>':''}</div>${slFigs(items,items.some(x=>x.lid!==ls.id))}`;
+  el.scrollTop=0; el.onclick=e=>{ if(e.target.closest('[data-lsall]')){ LV.name=null; LV.k=-1; renderLessonSlides(); return; } if(e.target.closest('[data-lssec]')){ LV.name=null; LV.k=LV.lastK||0; renderLessonSlides(); return; } const im=e.target.closest('img[data-lid]'); if(im) slZoom(items,+im.dataset.i); };
+  slFill(el);
 }
 
 // ---------- lessons
@@ -1787,17 +1957,20 @@ async function renderLesson(id){
   const need=ls.sections[0].model||ls.model||'male'; if(E.model!==need){ await switchModel(need,true); }
   const chip=s=>s.replace(/\[\[(.+?)\]\]/g,(m,x)=>{const [n,l]=x.split('|'); return `<button class="s" data-s="${esc(n)}">${esc(l||n)}</button>`;});
   const prev=LIST[i-1], next=LIST[i+1]; const blk=inC&&COURSE.blocks.find(b=>b.id===ls.block); const mods=new Set(ls.sections.map(x=>x.model||ls.model||'male'));
-  $('#lessonBody').innerHTML=`<p class="crumb"><a href="#/atlas">Atlas</a> / ${inC?`General Anatomy / ${esc(blk.title)} / `:''}${esc(ls.title)}<span class="tag">${mods.size>1?'Male and female models':need==='female'?'Female model':'Male model'}</span></p><h1>${esc(ls.title)}</h1><p class="intro">${esc(ls.intro)}</p>
+  LV.ls=ls; LV.k=0; LV.lastK=0; LV.name=null;
+  $('#lessonBody').innerHTML=`<p class="crumb"><a href="#/atlas">Atlas</a> / ${inC?`General Anatomy / ${esc(blk.title)} / `:''}${esc(ls.title)}<span class="tag">${mods.size>1?'Male and female models':need==='female'?'Female model':'Male model'}</span></p>${inC?'<div class="seg lview" id="lessonView"><button data-v="model">3D model</button><button data-v="slides">Lecture slides</button></div>':''}<h1>${esc(ls.title)}</h1><p class="intro">${esc(ls.intro)}</p>
    ${ls.sections.map((s,k)=>`<section><h2>${esc(s.h)}<button class="show3d" data-sec="${k}">Show in 3D</button></h2>${chip(s.body)}</section>`).join('')}
    ${ls.clin?`<section><h2>Clinical notes</h2>${ls.clin.map(c=>`<div class="clin"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join('')}</section>`:''}
    <div class="next">${prev?`<a class="btn" href="#/atlas/${prev.id}">${esc(prev.title)}</a>`:'<span></span>'}${next?`<a class="btn primary" href="#/atlas/${next.id}">${esc(next.title)}</a>`:''}</div>`;
   const body=$('#lessonBody'); body.onclick=e=>{ const b=e.target.closest('button'); if(!b)return;
+    if(b.parentElement&&b.parentElement.id==='lessonView'){ setLessonView(b.dataset.v); return; }
     if(b.dataset.sec!==undefined){ applySection(ls,+b.dataset.sec); }
     else if(b.dataset.s){ $$('.s.act',body).forEach(x=>x.classList.remove('act')); b.classList.add('act'); lessonChip(b.dataset.s); } };
-  applySection(ls,0,true); window.scrollTo(0,0);
+  syncLessonView(); applySection(ls,0,true); window.scrollTo(0,0);
 }
 async function applySection(ls,k,first){
   const sec=ls.sections[k], need=sec.model||ls.model||'male'; if(E.model!==need) await switchModel(need,true);
+  LV.k=k; LV.lastK=k; LV.name=null; if(LV.mode==='slides'&&CLESS.includes(ls)) renderLessonSlides();
   const s=sec.scene; clearSelection(); lessonInfo(null);
   setScene({ghost:false,glass:[],...s,sys:s.sys||[]}); frameRegion(s.frame||s.region||ls.region,s.view||'front',first);
   $$('#lessonBody .show3d').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sec===k));
@@ -1836,6 +2009,7 @@ function quizAnswer(b){
   $('#qScore').textContent=QZ.score; $('#qStreak').textContent=QZ.streak; $('#qBest').textContent=QZ.best;
   S.noLabel=false; req(); const k=kbFor(QZ.answer);
   $('#qFeedback').innerHTML=(ok?'<b>Correct.</b> ':`<b>It is ${esc(QZ.answer)}.</b> `)+(k?esc(k.e.t==='m'?(k.e.a||''):(k.e.d||k.e.s||'')):'');
+  if(QZ.slides) slStrip($('#qFeedback'),QZ.answer,QZ.scope==='lec'?QZ.lecs:null);
 }
 function bindQuiz(){
   $('#quizRegion').innerHTML=['all','headneck','thorax','abdomen','pelvis','upper','hand','lower','foot'].map(r=>`<button data-r="${r}">${RP[r].label}</button>`).join('');
@@ -1845,6 +2019,7 @@ function bindQuiz(){
   $('#quizType').onclick=e=>{const b=e.target.closest('button'); if(b){QZ.type=b.dataset.t;sync();quizNext();}};
   $('#qOpts').onclick=e=>{const b=e.target.closest('button'); if(b)quizAnswer(b);};
   $('#qNext').onclick=quizNext; $('#qBest').textContent=QZ.best; sync();
+  QZ.slides=LSTORE.get('stratumQuizSlides',false); if(!COURSE) $('#qSlWrap').hidden=true; $('#qSlOpt').checked=QZ.slides; $('#qSlOpt').onchange=e=>{ QZ.slides=e.target.checked; LSTORE.set('stratumQuizSlides',QZ.slides); };
   const help=()=>QZ.scope==='lec'?'Only structures your lectures teach are asked, from the lectures picked above. Small ones are included, so zoom in if needed. Both sides count as the same answer.':'Structures smaller than about a centimetre are left out so every question is answerable by eye. Both sides count as the same answer.';
   const syncScope=()=>{ $$('#qScope button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===QZ.scope)); $('#qLecGrp').hidden=QZ.scope!=='lec'; $('#qRegionGrp').hidden=QZ.scope==='lec'; $('#qHelp').textContent=help(); };
   $('#qScope').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.dataset.v===QZ.scope)return; QZ.scope=b.dataset.v; LSTORE.set('stratumQuizScope',QZ.scope); if(QZ.scope==='lec'&&!['any','muscles','skeleton','nerves','arteries','veins','organs','ligaments'].includes(QZ.type)) QZ.type='any'; sync(); syncScope(); if(current==='quiz') quizNext(); };
@@ -1903,6 +2078,7 @@ function exReveal(){
   $('#exReveal').remove();
   $('#exAns').innerHTML=`<div class="ex-answer"><b>${esc(name)}</b><span>${esc(LAYERLBL(h.layer))} · ${esc(regionsOf(mask).join(', '))}</span>${line?`<p>${esc(line)}</p>`:''}</div>
     <p style="margin:0 0 8px;font-weight:600;font-size:14px">Did you name it correctly?</p><div class="ex-grade"><button class="btn ok" data-g="1">I got it</button><button class="btn no" data-g="0">I missed it</button></div>`;
+  if(EX.slides) slStrip($('#exAns .ex-answer'),name,EX.scope==='lec'?EX.lecs:null);
   $('#exAns').onclick=e=>{ const b=e.target.closest('[data-g]'); if(!b)return; EX.res.push({name,ok:b.dataset.g==='1'}); EX.i++; if(EX.i>=EX.qs.length) exFinish(); else exQuestion(); };
 }
 function exFinish(){
@@ -1938,6 +2114,7 @@ function bindExam(){
     if(current!=='exam')return; if(EX.mode==='random') exStart('random'); else $('#exPanel').innerHTML='<p class="empty">'+(EX.scope==='lec'?'Pick lectures and structure types on the left, then start the exam.':'Pick regions and structure types on the left, then start the exam.')+'</p>'+coverageNote(); };
   lecPicker($('#exLec'),EX.lecs,()=>{ lecSave('stratumExamLecs',EX.lecs); sync(); });
   $('#exStartLec').onclick=()=>exStart(EX.mode);
+  EX.slides=LSTORE.get('stratumExamSlides',false); if(!COURSE) $('#exSlGrp').hidden=true; $('#exSlOpt').checked=EX.slides; $('#exSlOpt').onchange=e=>{ EX.slides=e.target.checked; LSTORE.set('stratumExamSlides',EX.slides); };
   EX.sync=sync; sync(); renderExHist();
 }
 
@@ -1966,8 +2143,8 @@ async function route(again){
   if(!E.ready){ try{ await engineReady; }catch(e){ return; } }
   if(page!=='home'&&page!=='atlas'&&page!=='lesson') window.scrollTo(0,0);
   if(page==='home'){ if(!restoreState('home')){ S=defaultState(); S.peel=+$('#heroPeel').value; applyScene(); clearSelection(); heroFrame();} autoSpin=true; S.noPick=true; S.noTip=true; prefetch(['skin','eyes']); idlePrefetch(['muscles_superficial','muscles_deep','organs','skeleton']); }
-  else if(page==='explore'){ const r=$('#tool-explore'); if(!r.innerHTML)bindTool(r,'explore'); if(!restoreState('explore')){ S=defaultState(); applyScene(); clearSelection(); frameRegion('all','front',prev===null); } syncUI(); prefetch(['skin','eyes']); idlePrefetch(['muscles_superficial','skeleton','muscles_deep','organs']); }
-  else if(page==='neuro'){ const r=$('#tool-neuro'); if(!r.innerHTML)bindTool(r,'neuro'); if(!restoreState('neuro')){ S=defaultState(); S.peel=4; S.ghost=false; S.sys=new Set(['arteries','veins','nerves','cns']); S.glass=new Set(['skeleton']); S.off=new Set(['organs']); applyScene(); clearSelection(); frameRegion('all','front',true); } syncUI(); }
+  else if(page==='explore'){ const r=$('#tool-explore'); if(!r.innerHTML)bindTool(r,'explore'); if(!restoreState('explore')){ S=defaultState(); applyScene(); clearSelection(); frameRegion('all','front',prev===null); if(r._lecApply) r._lecApply(); } syncUI(); prefetch(['skin','eyes']); idlePrefetch(['muscles_superficial','skeleton','muscles_deep','organs']); }
+  else if(page==='neuro'){ const r=$('#tool-neuro'); if(!r.innerHTML)bindTool(r,'neuro'); if(!restoreState('neuro')){ S=defaultState(); S.peel=4; S.ghost=false; S.sys=new Set(['arteries','veins','nerves','cns']); S.glass=new Set(['skeleton']); S.off=new Set(['organs']); applyScene(); clearSelection(); frameRegion('all','front',true); if(r._lecApply) r._lecApply(); } syncUI(); }
   else if(page==='lesson'){ S=defaultState(); await renderLesson(arg); }
   else if(page==='quiz'){ S=defaultState(); S.noTip=true; S.noPick=true; await quizNext(); }
   else if(page==='exam'){ S=defaultState(); S.noTip=true; S.noPick=true; EX.sync(); if(!EX.qs.length||EX.done||again){ if(EX.mode==='random') exStart('random'); else $('#exPanel').innerHTML='<p class="empty">Pick regions and structure types on the left, then start the exam.</p>'+coverageNote(); } else exQuestion(); }
@@ -1996,12 +2173,14 @@ function boot(){
   addEventListener('appinstalled',()=>{ ib.hidden=true; });
   ib.onclick=async()=>{ if(deferredInstall){ deferredInstall.prompt(); await deferredInstall.userChoice.catch(()=>{}); deferredInstall=null; ib.hidden=true; } else $('#installTip').hidden=false; };
   $('#installTip').addEventListener('click',e=>{ if(e.target.closest('[data-close]')||e.target.id==='installTip') $('#installTip').hidden=true; });
-  bindQuiz(); bindTool($('#tool-explore'),'explore'); bindTool($('#tool-neuro'),'neuro'); bindVtools(); bindExam();
+  bindSlides(); bindQuiz(); bindTool($('#tool-explore'),'explore'); bindTool($('#tool-neuro'),'neuro'); bindVtools(); bindExam();
   $('#sexsw').onclick=e=>{ const b=e.target.closest('button'); if(b) switchModel(b.dataset.sex); };
-  engineReady=initEngine().then(()=>{ kbInit(); syncSex(); updateCounts(); EX.sync&&EX.sync(); });
-  engineReady.catch(()=>{});
+  engineReady=initEngine().then(()=>{ kbInit(); syncSex(); updateCounts(); EX.sync&&EX.sync(); $$('.tool').forEach(r=>r._lecApply&&r._lecApply()); });
+  engineReady.catch(e=>{ console.error(e); if(!$('#fail').classList.contains('on')) fail('The 3D engine could not start.',String(e&&e.message||e)); });
+  $('#failFix').onclick=repairReload;
+  setTimeout(()=>{ const sk=E.L&&E.L.skin; if(!$('#fail').classList.contains('on')&&!(sk&&sk.status==='ready')) fail('The 3D model is taking unusually long to load. Check the connection, then tap Repair and reload.','skin: '+(sk?sk.status:'no manifest')); },30000);
   addEventListener('hashchange',route); route();
-  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')) addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 }
 boot();
 </script>

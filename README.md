@@ -34,6 +34,13 @@ Quiz and Exams can ask about when "Lecture material only" is switched on. If the
 change, send the new lecture files and course.js will be regenerated; replace only course.js
 (and index.html if it changed).
 
+## Lecture slides (private, NOT part of the website)
+
+stratum-lecture-slides.zip holds your lecture slides. Do not upload it to GitHub: anything in the
+repository is public. Instead, on each device open the site, go to Atlas and tap "Load your lecture
+slides", then choose the zip. The slides are stored on that device only and power the "Lecture
+slides" views in Atlas, 3D body, Nerves & vessels, Quiz and Exams.
+
 ## Test locally (optional)
 
 Opening index.html by double-click will NOT load the models (browsers block file:// fetches).
