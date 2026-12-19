@@ -1356,7 +1356,7 @@ function build(l,buf){
   l.tex=new THREE.DataTexture(l.data,n,1,THREE.RGBAFormat,THREE.UnsignedByteType); l.tex.colorSpace=THREE.SRGBColorSpace; l.tex.magFilter=l.tex.minFilter=THREE.NearestFilter; l.tex.generateMipmaps=false;
   const uPart={value:l.tex};
   const m=makeMat(d,uPart,0), hm=makeMat(d,uPart,1);
-  const mesh=new THREE.Mesh(g,m); const lo=E.man.bbox[0],hi=E.man.bbox[1];
+  const mesh=new THREE.Mesh(g,m); const bb=(l.st||CUR).man.bbox, lo=bb[0],hi=bb[1];
   mesh.position.set(lo[0],lo[1],lo[2]); mesh.scale.set(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2]); mesh.frustumCulled=false; mesh.renderOrder=DEPTH_OF[d.id]??2; mesh.visible=false;
   const pm=new THREE.ShaderMaterial({uniforms:{uPart,uReg:U.uReg,uSide:U.uSide,uLayer:{value:l.i+1}},side:THREE.DoubleSide,
     vertexShader:`attribute float aPid; attribute float aReg; uniform sampler2D uPart; uniform int uReg; uniform int uSide; varying float vVis; varying float vId;
